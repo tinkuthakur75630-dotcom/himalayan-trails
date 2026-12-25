@@ -88,6 +88,8 @@ footer{background:#071d36;color:white;text-align:center;padding:28px}
   <h2 class="section-title">Your Account</h2>
   <p class="sub">Create an account or sign in.</p>
   <form id="authForm">
+    <label>Full Name</label>
+<input id="fullName" type="text" placeholder="Enter your full name">
     <label>Email address</label>
     <input id="email" type="email" placeholder="Enter your email" required>
     <label>Password</label>
@@ -125,19 +127,36 @@ if (SUPABASE_URL.startsWith("https://") &&
   supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 }
 
-document.getElementById("authForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
+
+document.getElementById("signup").addEventListener("click", async function() {
   if (!supabaseClient) {
-    message.textContent = "Supabase setup is not complete yet. We will connect it next.";
+    message.textContent = "Supabase setup is not complete yet.";
     return;
   }
-  const {data,error} = await supabaseClient.auth.signInWithPassword({
-    email: document.getElementById("email").value,
-    password: document.getElementById("password").value
-  });
-  message.textContent = error ? error.message : "Signed in successfully!";
-});
 
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!fullName) {
+    message.textContent = "Please enter your full name.";
+    return;
+  }
+
+  const {data,error} = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {
+        full_name: fullName
+      }
+    }
+  });
+
+  message.textContent = error
+    ? error.message
+    : "Account created. Check your email if confirmation is required.";
+});
 document.getElementById("signup").addEventListener("click", async function() {
   if (!supabaseClient) {
     message.textContent = "Supabase setup is not complete yet. We will connect it next.";
