@@ -5,65 +5,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Himalayan Trails | Explore Experience Enlighten</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f9ff;color:#102b49}
-header{background:#092746;color:white;padding:18px;text-align:center}
-nav{background:#123d60;padding:14px;text-align:center}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
-.hero{min-height:480px;background:linear-gradient(#071d3580,#071d35a6),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:30px}
-.hero h1{font-size:42px}
-.btn{display:inline-block;background:#d8b66a;color:#092746;padding:13px 22px;border-radius:5px;text-decoration:none;margin:8px;font-weight:bold}
-section{padding:45px 20px;text-align:center}
-.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
-.card{background:white;border-radius:10px;padding:20px;width:280px;box-shadow:0 3px 12px #0002}
-.card img{width:100%;height:160px;object-fit:cover;border-radius:7px}
-footer{background:#092746;color:white;text-align:center;padding:25px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f8fc;color:#142b46;line-height:1.6}
+header{background:#071d36;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:21px;font-weight:bold;letter-spacing:1px}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{min-height:480px;padding:90px 7%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(3,20,40,.85),rgba(3,20,40,.2)),url('https://images.unsplash.com/photo- Himalaya') center/cover;background-image:linear-gradient(90deg,rgba(3,20,40,.85),rgba(3,20,40,.2)),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85')}
+.hero div{max-width:650px}
+.hero h1{font-size:clamp(35px,6vw,58px);line-height:1.12;margin-bottom:18px}
+.hero p{font-size:18px;margin-bottom:25px}
+.btn{display:inline-block;background:#d9ad62;color:#102943;padding:12px 22px;border:0;border-radius:5px;text-decoration:none;font-weight:bold;cursor:pointer;margin:5px}
+.btn.secondary{background:white;color:#102943}
+section{padding:55px 7%}
+.section-title{text-align:center;font-size:30px;margin-bottom:12px}
+.sub{text-align:center;color:#65768a;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 5px 20px #10294312}
+.card h3{margin-bottom:8px;color:#12385e}
+.card p{color:#64758a}
+.band{background:#e8f1fa;text-align:center}
+form{max-width:480px;margin:20px auto;background:white;padding:24px;border-radius:12px;box-shadow:0 5px 20px #10294312}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccd6e2;border-radius:5px;font:inherit}
+label{font-weight:bold;font-size:14px}
+#message{max-width:480px;margin:12px auto;text-align:center}
+footer{background:#071d36;color:white;text-align:center;padding:28px}
+.hidden{display:none}
 </style>
 </head>
 <body>
 <header>
-<h2>🏔️ HIMALAYAN TRAILS</h2>
-<p>Explore • Experience • Enlighten</p>
+  <div class="logo">🏔 HIMALAYAN TRAILS</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#tours">Tours</a>
+    <a href="#partner">Partners</a>
+    <a href="#contact">Contact</a>
+    <a href="#account">Login</a>
+  </nav>
 </header>
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#packages">Packages</a>
-<a href="#partners">Partners</a>
-<a href="#contact">Contact</a>
-</nav>
-<div class="hero" id="home">
-<div>
-<h1>Discover the Magic of the Himalayas</h1>
-<p>Adventure, Spirituality and Unforgettable Mountain Experiences.</p>
-<a class="btn" href="#packages">Explore Packages</a>
-<a class="btn" href="#contact">Book Your Journey</a>
-</div>
-</div>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <h1>Discover the Magic of the Himalayas</h1>
+    <p>Adventure, Spirituality and Unforgettable Mountain Experiences.</p>
+    <a class="btn" href="#tours">Explore Packages</a>
+    <a class="btn secondary" href="#contact">Enquire Now</a>
+  </div>
+</section>
+
 <section id="about">
-<h2>Welcome to Himalayan Trails</h2>
-<p>Discover Himalayan trekking, mountain adventures, pilgrimage tours and customised travel packages across India.</p>
+  <h2 class="section-title">Welcome to Himalayan Trails</h2>
+  <p class="sub">Explore • Experience • Enlighten</p>
+  <p style="max-width:780px;margin:auto;text-align:center">
+    Discover Himalayan trekking, mountain adventures, pilgrimage journeys
+    and customised travel experiences across India.
+  </p>
 </section>
-<section id="packages">
-<h2>Explore Our Experiences</h2>
-<div class="cards">
-<div class="card"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=700"><h3>Trekking Tours</h3><p>Explore beautiful Himalayan trails.</p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700"><h3>Devotional Tours</h3><p>Experience peaceful pilgrimage journeys.</p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=700"><h3>Adventure Tours</h3><p>Discover camping and mountain adventures.</p></div>
-</div>
+
+<section id="tours" class="band">
+  <h2 class="section-title">Explore Our Experiences</h2>
+  <p class="sub">Find the journey that inspires you.</p>
+  <div class="cards">
+    <div class="card"><h3>🥾 Trekking Tours</h3><p>Explore mountain trails and Himalayan landscapes.</p></div>
+    <div class="card"><h3>🙏 Devotional Tours</h3><p>Discover spiritual destinations and pilgrimage journeys.</p></div>
+    <div class="card"><h3>🏕 Adventure Tours</h3><p>Experience camping and outdoor adventures.</p></div>
+    <div class="card"><h3>🗺 Customised Trips</h3><p>Plan a journey around your interests and schedule.</p></div>
+  </div>
 </section>
-<section id="partners">
-<h2>Become a Travel Partner</h2>
-<p>Are you a travel agency or individual service provider?</p>
-<a class="btn" href="#contact">Join Himalayan Trails</a>
+
+<section id="partner">
+  <h2 class="section-title">Become a Himalayan Trails Partner</h2>
+  <p class="sub">Travel agencies, guides, drivers and local service providers are welcome.</p>
+  <div style="text-align:center">
+    <a class="btn" href="#account">Register / Login</a>
+  </div>
 </section>
+
+<section id="account" class="band">
+  <h2 class="section-title">Your Account</h2>
+  <p class="sub">Create an account or sign in.</p>
+  <form id="authForm">
+    <label>Email address</label>
+    <input id="email" type="email" placeholder="Enter your email" required>
+    <label>Password</label>
+    <input id="password" type="password" placeholder="At least 6 characters" required>
+    <button class="btn" type="submit">Sign In</button>
+    <button class="btn secondary" type="button" id="signup">Create Account</button>
+    <button class="btn secondary hidden" type="button" id="logout">Sign Out</button>
+  </form>
+  <p id="message"></p>
+</section>
+
 <section id="contact">
-<h2>Contact & Booking Enquiries</h2>
-<p>Send us your travel enquiry and we will contact you.</p>
-<p>Replace this placeholder with your business contact details before publishing.</p>
+  <h2 class="section-title">Contact Us</h2>
+  <p class="sub">Have a question about your next Himalayan journey?</p>
+  <p style="text-align:center">Contact: Add your business email and phone number here.</p>
 </section>
+</main>
+
 <footer>
-<p>© 2026 Himalayan Trails | Explore • Experience • Enlighten</p>
+  <h3>HIMALAYAN TRAILS</h3>
+  <p>Explore • Experience • Enlighten</p>
+  <p>© 2026 Himalayan Trails. All rights reserved.</p>
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* We will add your Supabase project details in the next step. */
+const SUPABASE_URL = "ADD_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "ADD_YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+let supabaseClient = null;
+const message = document.getElementById("message");
+
+if (SUPABASE_URL.startsWith("https://") &&
+    SUPABASE_KEY.startsWith("sb_publishable_")) {
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+}
+
+document.getElementById("authForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  if (!supabaseClient) {
+    message.textContent = "Supabase setup is not complete yet. We will connect it next.";
+    return;
+  }
+  const {data,error} = await supabaseClient.auth.signInWithPassword({
+    email: document.getElementById("email").value,
+    password: document.getElementById("password").value
+  });
+  message.textContent = error ? error.message : "Signed in successfully!";
+});
+
+document.getElementById("signup").addEventListener("click", async function() {
+  if (!supabaseClient) {
+    message.textContent = "Supabase setup is not complete yet. We will connect it next.";
+    return;
+  }
+  const {data,error} = await supabaseClient.auth.signUp({
+    email: document.getElementById("email").value,
+    password: document.getElementById("password").value
+  });
+  message.textContent = error ? error.message : "Account created. Check your email if confirmation is required.";
+});
+
+document.getElementById("logout").addEventListener("click", async function() {
+  if (!supabaseClient) return;
+  const {error} = await supabaseClient.auth.signOut();
+  message.textContent = error ? error.message : "Signed out.";
+});
+</script>
 </body>
 </html>
