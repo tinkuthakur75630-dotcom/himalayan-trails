@@ -115,65 +115,147 @@ footer{background:#071d36;color:white;text-align:center;padding:28px}
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-/* We will add your Supabase project details in the next step. */
+
 const SUPABASE_URL = "https://frehdsmrvfsrmmswcqnh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_mMMvpGoZfRFUez0nyQpSag_Z7FRD4Pk";
-let supabaseClient = null;
-const message = document.getElementById("message");
 
-if (SUPABASE_URL.startsWith("https://") &&
-    SUPABASE_KEY.startsWith("sb_publishable_")) {
-  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const message = document.getElementById("message");
+const authForm = document.getElementById("authForm");
+const signupButton = document.getElementById("signup");
+const logoutButton = document.getElementById("logout");
+
+let supabaseClient = null;
+
+if (
+  window.supabase &&
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_KEY.startsWith("sb_publishable_")
+) {
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 }
 
+function showMessage(text) {
+  message.textContent = text;
+}
 
-document.getElementById("signup").addEventListener("click", async function() {
-  if (!supabaseClient) {
-    message.textContent = "Supabase setup is not complete yet.";
-    return;
-  }
+function setLoggedIn(isLoggedIn) {
+  logoutButton.classList.toggle("hidden", !isLoggedIn);
+}
 
-  const fullName = document.getElementById("fullName").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+if (!supabaseClient) {
+  showMessage("Supabase connection is not configured.");
+} else {
 
-  if (!fullName) {
-    message.textContent = "Please enter your full name.";
-    return;
-  }
+  // Check existing login
+  supabaseClient.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      showMessage(error.message);
+      return;
+    }
+    setLoggedIn(!!data.session);
+  });
 
-  const {data,error} = await supabaseClient.auth.signUp({
-    email: email,
-    password: password,
-    options: {
-      data: {
-        full_name: fullName
-      }
+  // Sign In
+  authForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+      showMessage("Please enter email and password.");
+      return;
+    }
+
+    showMessage("Signing in...");
+
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) {
+      showMessage(error.message);
+      return;
+    }
+
+    setLoggedIn(true);
+    showMessage("Login successful!");
+  });
+
+  // Create Account
+  signupButton.addEventListener("click", async function() {
+    const fullName =
+      document.getElementById("fullName").value.trim();
+
+    const email =
+      document.getElementById("email").value.trim();
+
+    const password =
+      document.getElementById("password").value;
+
+    if (!fullName || !email || !password) {
+      showMessage("Please fill in your name, email and password.");
+      return;
+    }
+
+    if (password.length < 6) {
+      showMessage("Password must be at least 6 characters.");
+      return;
+    }
+
+    showMessage("Creating your account...");
+
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName
+          }
+        }
+      });
+
+    if (error) {
+      showMessage(error.message);
+      return;
+    }
+
+    if (data.session) {
+      setLoggedIn(true);
+      showMessage("Account created successfully!");
+    } else {
+      showMessage(
+        "Account created. Please check your email for confirmation."
+      );
     }
   });
 
-  message.textContent = error
-    ? error.message
-    : "Account created. Check your email if confirmation is required.";
-});
-document.getElementById("signup").addEventListener("click", async function() {
-  if (!supabaseClient) {
-    message.textContent = "Supabase setup is not complete yet. We will connect it next.";
-    return;
-  }
-  const {data,error} = await supabaseClient.auth.signUp({
-    email: document.getElementById("email").value,
-    password: document.getElementById("password").value
-  });
-  message.textContent = error ? error.message : "Account created. Check your email if confirmation is required.";
-});
+  // Sign Out
+  logoutButton.addEventListener("click", async function() {
+    showMessage("Signing out...");
 
-document.getElementById("logout").addEventListener("click", async function() {
-  if (!supabaseClient) return;
-  const {error} = await supabaseClient.auth.signOut();
-  message.textContent = error ? error.message : "Signed out.";
-});
-</script>
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      showMessage(error.message);
+      return;
+    }
+
+    setLoggedIn(false);
+    showMessage("You have signed out.");
+  });
+
+  // Keep login button state updated
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    setLoggedIn(!!session);
+  });
+}
+      
 </body>
 </html>
