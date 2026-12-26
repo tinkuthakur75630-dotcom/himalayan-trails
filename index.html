@@ -136,7 +136,7 @@ if (
     SUPABASE_KEY
   );
 }
-
+</script>
 function showMessage(text) {
   message.textContent = text;
 }
@@ -255,7 +255,7 @@ showMessage("Sign In button is working!");
   supabaseClient.auth.onAuthStateChange((event, session) => {
     setLoggedIn(!!session);
   });
-}
-      
+} 
+</script>    
 </body>
 </html>
