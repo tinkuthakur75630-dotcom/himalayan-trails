@@ -1,261 +1,470 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Himalayan Trails | Explore Experience Enlighten</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f8fc;color:#142b46;line-height:1.6}
-header{background:#071d36;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:21px;font-weight:bold;letter-spacing:1px}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-.hero{min-height:480px;padding:90px 7%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(3,20,40,.85),rgba(3,20,40,.2)),url('https://images.unsplash.com/photo- Himalaya') center/cover;background-image:linear-gradient(90deg,rgba(3,20,40,.85),rgba(3,20,40,.2)),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85')}
-.hero div{max-width:650px}
-.hero h1{font-size:clamp(35px,6vw,58px);line-height:1.12;margin-bottom:18px}
-.hero p{font-size:18px;margin-bottom:25px}
-.btn{display:inline-block;background:#d9ad62;color:#102943;padding:12px 22px;border:0;border-radius:5px;text-decoration:none;font-weight:bold;cursor:pointer;margin:5px}
-.btn.secondary{background:white;color:#102943}
-section{padding:55px 7%}
-.section-title{text-align:center;font-size:30px;margin-bottom:12px}
-.sub{text-align:center;color:#65768a;margin-bottom:30px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.card{background:white;padding:25px;border-radius:12px;box-shadow:0 5px 20px #10294312}
-.card h3{margin-bottom:8px;color:#12385e}
-.card p{color:#64758a}
-.band{background:#e8f1fa;text-align:center}
-form{max-width:480px;margin:20px auto;background:white;padding:24px;border-radius:12px;box-shadow:0 5px 20px #10294312}
-input,select,textarea{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccd6e2;border-radius:5px;font:inherit}
-label{font-weight:bold;font-size:14px}
-#message{max-width:480px;margin:12px auto;text-align:center}
-footer{background:#071d36;color:white;text-align:center;padding:28px}
-.hidden{display:none}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himalayan Trails | Explore Experience Enlighten</title>
+  <meta name="description" content="Explore Himalayan trekking, adventure and devotional journeys with Himalayan Trails.">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #172b45;
+      background: #f5f8fc;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #071d38;
+      color: white;
+      padding: 16px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+    .logo span { color: #d8b56d; }
+
+    nav { display: flex; flex-wrap: wrap; gap: 15px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    nav a:hover { color: #e3c47e; }
+
+    .hero {
+      min-height: 570px;
+      padding: 90px 8%;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(4,20,42,.85), rgba(4,20,42,.2)),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+
+    .hero-content { max-width: 650px; }
+    .hero h1 { font-size: clamp(38px, 6vw, 65px); line-height: 1.15; }
+    .hero p { margin: 20px 0; font-size: 18px; color: #e6edf6; }
+
+    .btn {
+      display: inline-block;
+      border: 0;
+      border-radius: 6px;
+      background: #d5ae62;
+      color: #071d38;
+      padding: 12px 22px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 15px;
+      margin: 5px 5px 5px 0;
+    }
+
+    .btn:hover { background: #edcf91; }
+    .btn.secondary { background: #e9eef5; color: #102b4b; }
+
+    section { padding: 65px 7%; }
+    .section-title { text-align: center; margin-bottom: 35px; }
+    .section-title h2 { font-size: 32px; color: #092344; }
+    .section-title p { color: #64758a; margin-top: 8px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 5px 22px rgba(10,35,65,.08);
+    }
+
+    .card h3 { color: #0a3157; margin-bottom: 10px; }
+    .card p { color: #64758a; }
+
+    .about { background: white; text-align: center; }
+    .about p { max-width: 750px; margin: 12px auto; color: #64758a; }
+
+    .auth-section { background: #eaf0f7; }
+    .auth-box {
+      max-width: 440px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(10,35,65,.10);
+    }
+
+    .auth-box h2 { color: #092344; margin-bottom: 5px; }
+    .auth-box .intro { color: #64758a; margin-bottom: 20px; }
+
+    .auth-box label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .auth-box input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd6e2;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .auth-box button { width: 100%; margin: 12px 0 0; }
+    .auth-box .switch {
+      text-align: center;
+      margin-top: 16px;
+      color: #52677e;
+      font-size: 14px;
+    }
+
+    .switch button {
+      width: auto;
+      padding: 0;
+      background: none;
+      color: #0b4c83;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #message {
+      margin-top: 15px;
+      color: #0b4c83;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+
+    #accountArea { display: none; }
+    .hidden { display: none !important; }
+
+    footer {
+      background: #071d38;
+      color: #dce5ef;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    footer span { color: #d8b56d; }
+
+    @media (max-width: 600px) {
+      header { justify-content: center; text-align: center; }
+      nav { justify-content: center; }
+      .hero { min-height: 480px; padding: 65px 7%; }
+      section { padding: 48px 6%; }
+    }
+  </style>
 </head>
+
 <body>
+
 <header>
-  <div class="logo">🏔 HIMALAYAN TRAILS</div>
+  <div class="logo">HIMALAYAN <span>TRAILS</span></div>
   <nav>
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#tours">Tours</a>
-    <a href="#partner">Partners</a>
+    <a href="#login">Login</a>
     <a href="#contact">Contact</a>
-    <a href="#account">Login</a>
   </nav>
 </header>
 
 <main>
-<section class="hero" id="home">
-  <div>
-    <h1>Discover the Magic of the Himalayas</h1>
-    <p>Adventure, Spirituality and Unforgettable Mountain Experiences.</p>
-    <a class="btn" href="#tours">Explore Packages</a>
-    <a class="btn secondary" href="#contact">Enquire Now</a>
-  </div>
-</section>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Discover the Magic of the Himalayas</h1>
+      <p>Adventure, Spirituality and Unforgettable Mountain Experiences.</p>
+      <a class="btn" href="#tours">Explore Packages</a>
+      <a class="btn secondary" href="#login">Book Your Journey</a>
+      <p>Explore • Experience • Enlighten</p>
+    </div>
+  </section>
 
-<section id="about">
-  <h2 class="section-title">Welcome to Himalayan Trails</h2>
-  <p class="sub">Explore • Experience • Enlighten</p>
-  <p style="max-width:780px;margin:auto;text-align:center">
-    Discover Himalayan trekking, mountain adventures, pilgrimage journeys
-    and customised travel experiences across India.
-  </p>
-</section>
+  <section class="about" id="about">
+    <div class="section-title">
+      <h2>Welcome to Himalayan Trails</h2>
+      <p>Your journey into the mountains begins here.</p>
+    </div>
+    <p>
+      Discover Himalayan trekking, mountain adventures, pilgrimage
+      tours and customised travel experiences across India.
+      Experience the beauty, culture and spirituality of the Himalayas.
+    </p>
+  </section>
 
-<section id="tours" class="band">
-  <h2 class="section-title">Explore Our Experiences</h2>
-  <p class="sub">Find the journey that inspires you.</p>
-  <div class="cards">
-    <div class="card"><h3>🥾 Trekking Tours</h3><p>Explore mountain trails and Himalayan landscapes.</p></div>
-    <div class="card"><h3>🙏 Devotional Tours</h3><p>Discover spiritual destinations and pilgrimage journeys.</p></div>
-    <div class="card"><h3>🏕 Adventure Tours</h3><p>Experience camping and outdoor adventures.</p></div>
-    <div class="card"><h3>🗺 Customised Trips</h3><p>Plan a journey around your interests and schedule.</p></div>
-  </div>
-</section>
+  <section id="tours">
+    <div class="section-title">
+      <h2>Explore Our Experiences</h2>
+      <p>Find a journey that inspires you.</p>
+    </div>
 
-<section id="partner">
-  <h2 class="section-title">Become a Himalayan Trails Partner</h2>
-  <p class="sub">Travel agencies, guide, drivers and local service providers are welcome.</p>
-  <div style="text-align:center">
-    <a class="btn" href="#account">Register / Login</a>
-  </div>
-</section>
+    <div class="cards">
+      <div class="card">
+        <h3>Mountain Trekking</h3>
+        <p>Explore beautiful Himalayan trails, mountain villages and scenic landscapes.</p>
+      </div>
+      <div class="card">
+        <h3>Devotional Tours</h3>
+        <p>Discover spiritual destinations and peaceful pilgrimage journeys.</p>
+      </div>
+      <div class="card">
+        <h3>Adventure Tours</h3>
+        <p>Experience camping, nature and exciting outdoor adventures.</p>
+      </div>
+      <div class="card">
+        <h3>Customised Packages</h3>
+        <p>Plan a personalised journey according to your travel needs.</p>
+      </div>
+    </div>
+  </section>
 
-<section id="account" class="band">
-  <h2 class="section-title">Your Account</h2>
-  <p class="sub">Create an account or sign in.</p>
-  <form id="authForm">
-    <label>Full Name</label>
-<input id="fullName" type="text" placeholder="Enter your full name">
-    <label>Email address</label>
-    <input id="email" type="email" placeholder="Enter your email" required>
-    <label>Password</label>
-    <input id="password" type="password" placeholder="At least 6 characters" required>
-    <button class="btn" type="submit">Sign In</button>
-    <button class="btn secondary" type="button" id="signup">Create Account</button>
-    <button class="btn secondary hidden" type="button" id="logout">Sign Out</button>
-  </form>
-  <p id="message"></p>
-</section>
+  <section class="auth-section" id="login">
+    <div class="section-title">
+      <h2>Your Himalayan Journey Starts Here</h2>
+      <p>Sign in or create an account to get started.</p>
+    </div>
 
-<section id="contact">
-  <h2 class="section-title">Contact Us</h2>
-  <p class="sub">Have a question about your next Himalayan journey?</p>
-  <p style="text-align:center">Contact: Add your business email and phone number here.</p>
-</section>
+    <div class="auth-box" id="authArea">
+      <h2 id="formTitle">Welcome Back</h2>
+      <p class="intro" id="formIntro">Sign in to your account.</p>
+
+      <form id="authForm">
+        <div id="nameField" class="hidden">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" type="text" placeholder="Enter your full name">
+        </div>
+
+        <label for="email">Email Address</label>
+        <input id="email" type="email" placeholder="Enter your email" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="At least 6 characters" required minlength="6">
+
+        <button class="btn" id="submitButton" type="submit">Sign In</button>
+      </form>
+
+      <div class="switch">
+        <span id="switchText">Don't have an account?</span>
+        <button type="button" id="switchButton">Create Account</button>
+      </div>
+
+      <p id="message" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="auth-box" id="accountArea">
+      <h2>You are signed in!</h2>
+      <p class="intro" id="userEmail"></p>
+      <button class="btn" id="logoutButton" type="button">Logout</button>
+      <p id="accountMessage" role="status"></p>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <h3>HIMALAYAN TRAILS</h3>
+<footer id="contact">
+  <h3>HIMALAYAN <span>TRAILS</span></h3>
   <p>Explore • Experience • Enlighten</p>
+  <p>Discover the Himalayas with us.</p>
   <p>© 2026 Himalayan Trails. All rights reserved.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-const SUPABASE_URL = "https://frehdsmrvfsrmmswcqnh.supabase.co";
-const SUPABASE_KEY = "sb_publishable_mMMvpGoZfRFUez0nyQpSag_Z7FRD4Pk";
+<script>
+  // Supabase project details
+  const SUPABASE_URL = "https://frehdsmrvfsrmmswcqnh.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_mMMvpGoZfRFUez0nyQpSag_Z7FRD4Pk";
 
-const message = document.getElementById("message");
-const authForm = document.getElementById("authForm");
-const signupButton = document.getElementById("signup");
-const logoutButton = document.getElementById("logout");
+  const authForm = document.getElementById("authForm");
+  const message = document.getElementById("message");
+  const formTitle = document.getElementById("formTitle");
+  const formIntro = document.getElementById("formIntro");
+  const nameField = document.getElementById("nameField");
+  const fullNameInput = document.getElementById("fullName");
+  const submitButton = document.getElementById("submitButton");
+  const switchButton = document.getElementById("switchButton");
+  const switchText = document.getElementById("switchText");
+  const authArea = document.getElementById("authArea");
+  const accountArea = document.getElementById("accountArea");
+  const userEmail = document.getElementById("userEmail");
+  const logoutButton = document.getElementById("logoutButton");
+  const accountMessage = document.getElementById("accountMessage");
 
-let supabaseClient = null;
+  let isSignup = false;
+  let supabaseClient = null;
+  let isBusy = false;
 
-if (
-  window.supabase &&
-  SUPABASE_URL.startsWith("https://") &&
-  SUPABASE_KEY.startsWith("sb_publishable_")
-) {
-  supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-}
-</script>
-function showMessage(text) {
-  message.textContent = text;
-}
+  function showMessage(text) {
+    message.textContent = text;
+  }
 
-function setLoggedIn(isLoggedIn) {
-  logoutButton.classList.toggle("hidden", !isLoggedIn);
-}
+  function setFormMode(signupMode) {
+    isSignup = signupMode;
+    authForm.reset();
+    showMessage("");
 
-if (!supabaseClient) {
-  showMessage("Supabase connection is not configured.");
-} else {
+    nameField.classList.toggle("hidden", !isSignup);
+    fullNameInput.required = isSignup;
 
-  // Check existing login
-  supabaseClient.auth.getSession().then(({ data, error }) => {
-    if (error) {
-      showMessage(error.message);
-      return;
-    }
-    setLoggedIn(!!data.session);
-  });
+    formTitle.textContent = isSignup ? "Create Your Account" : "Welcome Back";
+    formIntro.textContent = isSignup
+      ? "Join Himalayan Trails today."
+      : "Sign in to your account.";
 
-  // Sign In
-  authForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-showMessage("Sign In button is working!");
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+    submitButton.textContent = isSignup ? "Create Account" : "Sign In";
+    switchText.textContent = isSignup
+      ? "Already have an account?"
+      : "Don't have an account?";
 
-    if (!email || !password) {
-      showMessage("Please enter email and password.");
-      return;
-    }
+    switchButton.textContent = isSignup ? "Sign In" : "Create Account";
+  }
 
-    showMessage("Signing in...");
+  function setLoggedIn(session) {
+    const loggedIn = !!session;
 
-    const { data, error } =
-      await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
+    authArea.style.display = loggedIn ? "none" : "block";
+    accountArea.style.display = loggedIn ? "block" : "none";
 
-    if (error) {
-      showMessage(error.message);
-      return;
-    }
-
-    setLoggedIn(true);
-    showMessage("Login successful!");
-  });
-
-  // Create Account
-  signupButton.addEventListener("click", async function() {
-    const fullName =
-      document.getElementById("fullName").value.trim();
-
-    const email =
-      document.getElementById("email").value.trim();
-
-    const password =
-      document.getElementById("password").value;
-
-    if (!fullName || !email || !password) {
-      showMessage("Please fill in your name, email and password.");
-      return;
-    }
-
-    if (password.length < 6) {
-      showMessage("Password must be at least 6 characters.");
-      return;
-    }
-
-    showMessage("Creating your account...");
-
-    const { data, error } =
-      await supabaseClient.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            full_name: fullName
-          }
-        }
-      });
-
-    if (error) {
-      showMessage(error.message);
-      return;
-    }
-
-    if (data.session) {
-      setLoggedIn(true);
-      showMessage("Account created successfully!");
+    if (loggedIn) {
+      userEmail.textContent = session.user.email || "Your account";
     } else {
-      showMessage(
-        "Account created. Please check your email for confirmation."
-      );
+      userEmail.textContent = "";
     }
-  });
+  }
 
-  // Sign Out
-  logoutButton.addEventListener("click", async function() {
-    showMessage("Signing out...");
+  if (!window.supabase) {
+    showMessage("Supabase library could not load. Please refresh the page.");
+  } else if (
+    !SUPABASE_URL.startsWith("https://") ||
+    !SUPABASE_KEY.startsWith("sb_publishable_")
+  ) {
+    showMessage("Please add your Supabase Publishable Key in the code.");
+  } else {
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-    const { error } = await supabaseClient.auth.signOut();
+    // Check existing login
+    supabaseClient.auth.getSession().then(({ data, error }) => {
+      if (error) {
+        showMessage(error.message);
+        return;
+      }
+      setLoggedIn(data.session);
+    });
 
-    if (error) {
-      showMessage(error.message);
-      return;
-    }
+    // Login and Signup
+    authForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
 
-    setLoggedIn(false);
-    showMessage("You have signed out.");
-  });
+      if (isBusy) return;
 
-  // Keep login button state updated
-  supabaseClient.auth.onAuthStateChange((event, session) => {
-    setLoggedIn(!!session);
-  });
-} 
-</script>    
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const fullName = fullNameInput.value.trim();
+
+      if (!email || !password) {
+        showMessage("Please enter your email and password.");
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage("Password must be at least 6 characters.");
+        return;
+      }
+
+      if (isSignup && !fullName) {
+        showMessage("Please enter your full name.");
+        return;
+      }
+
+      isBusy = true;
+      submitButton.disabled = true;
+      submitButton.textContent = "Please wait...";
+
+      try {
+        if (isSignup) {
+          const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+              data: { full_name: fullName }
+            }
+          });
+
+          if (error) throw error;
+
+          if (data.session) {
+            showMessage("Account created successfully!");
+          } else {
+            showMessage("Account created. Please check your email to confirm it.");
+          }
+        } else {
+          const { error } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+          });
+
+          if (error) throw error;
+
+          showMessage("Login successful!");
+        }
+      } catch (error) {
+        showMessage(error.message || "Something went wrong. Please try again.");
+      } finally {
+        isBusy = false;
+        submitButton.disabled = false;
+        submitButton.textContent = isSignup ? "Create Account" : "Sign In";
+      }
+    });
+
+    // Switch between Login and Signup
+    switchButton.addEventListener("click", function() {
+      setFormMode(!isSignup);
+    });
+
+    // Logout
+    logoutButton.addEventListener("click", async function() {
+      if (isBusy) return;
+
+      isBusy = true;
+      logoutButton.disabled = true;
+      accountMessage.textContent = "Signing out...";
+
+      try {
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) throw error;
+
+        accountMessage.textContent = "You have signed out.";
+      } catch (error) {
+        accountMessage.textContent = error.message || "Logout failed.";
+      } finally {
+        isBusy = false;
+        logoutButton.disabled = false;
+      }
+    });
+
+    // Keep the page updated when login state changes
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      setLoggedIn(session);
+    });
+  }
+</script>
+
 </body>
 </html>
