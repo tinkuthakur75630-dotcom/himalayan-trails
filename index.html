@@ -183,6 +183,50 @@
   </nav>
 </header>
 
+<section id="partner-registration" style="padding:50px 7%;background:#eaf0f7;">
+  <div style="max-width:600px;margin:auto;background:white;padding:25px;border-radius:12px;">
+    <h2>Become a Himalayan Trails Partner</h2>
+    <p>Register your travel business or individual service.</p>
+
+    <form id="partnerForm">
+      <label>Full Name</label>
+      <input id="partnerFullName" type="text" required>
+
+      <label>Business Name (if applicable)</label>
+      <input id="partnerBusinessName" type="text">
+
+      <label>Partner Type</label>
+      <select id="partnerBusinessType" required>
+        <option value="">Select type</option>
+        <option value="travel_agency">Travel Agency</option>
+        <option value="trekking_company">Trekking Company</option>
+        <option value="individual">Individual Service Provider</option>
+      </select>
+
+      <label>State</label>
+      <input id="partnerState" type="text" required>
+
+      <label>District</label>
+      <input id="partnerDistrict" type="text" required>
+
+      <label>Service</label>
+      <input id="partnerService" type="text" placeholder="Guide, Driver, Trekking, Camping..." required>
+
+      <label>Service Region</label>
+      <input id="partnerRegion" type="text" required>
+
+      <label>Experience (Years)</label>
+      <input id="partnerExperience" type="number" min="0" required>
+
+      <label>Description</label>
+      <textarea id="partnerDescription" rows="4" required></textarea>
+
+      <button class="btn" type="submit">Submit Partner Registration</button>
+      <p id="partnerMessage"></p>
+    </form>
+  </div>
+</section>
+
 <main>
   <section class="hero" id="home">
     <div class="hero-content">
@@ -459,6 +503,52 @@
       }
     });
 
+// Partner Registration
+const partnerForm = document.getElementById("partnerForm");
+const partnerMessage = document.getElementById("partnerMessage");
+
+partnerForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  partnerMessage.textContent = "Submitting registration...";
+
+  try {
+    const { data: userData, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError || !userData.user) {
+      partnerMessage.textContent = "Please sign in first.";
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from("partners")
+      .insert({
+        user_id: userData.user.id,
+        full_name: document.getElementById("partnerFullName").value.trim(),
+        business_name: document.getElementById("partnerBusinessName").value.trim(),
+        business_type: document.getElementById("partnerBusinessType").value,
+        state: document.getElementById("partnerState").value.trim(),
+        district: document.getElementById("partnerDistrict").value.trim(),
+        service: document.getElementById("partnerService").value.trim(),
+        service_region: document.getElementById("partnerRegion").value.trim(),
+        experience_years: Number(document.getElementById("partnerExperience").value),
+        description: document.getElementById("partnerDescription").value.trim(),
+        status: "pending"
+      });
+
+    if (error) throw error;
+
+    partnerMessage.textContent =
+      "Registration submitted! Waiting for admin approval.";
+
+    partnerForm.reset();
+
+  } catch (error) {
+    partnerMessage.textContent = error.message;
+  }
+});
+    
     // Keep the page updated when login state changes
     supabaseClient.auth.onAuthStateChange((event, session) => {
       setLoggedIn(session);
