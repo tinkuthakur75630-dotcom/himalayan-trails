@@ -381,7 +381,10 @@
 
     authArea.style.display = loggedIn ? "none" : "block";
     accountArea.style.display = loggedIn ? "block" : "none";
-
+const dashboard = document.getElementById("dashboard");
+if (dashboard) {
+  dashboard.style.display = loggedIn ? "block" : "none";
+}
     if (loggedIn) {
       userEmail.textContent = session.user.email || "Your account";
     } else {
