@@ -298,6 +298,61 @@
 
 
 
+  async function loadPublicApprovedPackages() {
+    const section = document.getElementById("livePackageSection");
+    const grid = document.getElementById("livePackageGrid");
+    if (!section || !grid || !supabaseClient) return;
+    try {
+      const { data, error } = await supabaseClient
+        .from("packages")
+        .select("id, title, destination, category, price_per_person, duration_days, description, cover_image_url")
+        .eq("status", "approved")
+        .order("created_at", { ascending: false })
+        .limit(12);
+      if (error) throw error;
+      grid.replaceChildren();
+      if (!data || data.length === 0) {
+        section.hidden = true;
+        return;
+      }
+      data.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "experience-card partner-live-card";
+        const photo = document.createElement("div");
+        photo.className = "experience-photo";
+        const img = document.createElement("img");
+        img.src = item.cover_image_url && /^https?:\/\//i.test(item.cover_image_url)
+          ? item.cover_image_url
+          : "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85";
+        img.alt = item.title;
+        img.loading = "lazy";
+        const tag = document.createElement("span");
+        tag.textContent = item.category || "HIMALAYAN JOURNEY";
+        photo.append(img, tag);
+        const info = document.createElement("div");
+        info.className = "experience-info";
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+        const destination = document.createElement("p");
+        destination.textContent = item.destination;
+        const description = document.createElement("p");
+        description.textContent = item.description;
+        const meta = document.createElement("p");
+        meta.className = "partner-package-public-meta";
+        meta.textContent = `${item.duration_days} day(s) · ₹${Number(item.price_per_person).toLocaleString("en-IN")} per person`;
+        const link = document.createElement("a");
+        link.href = "#login";
+        link.textContent = "Sign in to enquire ↗";
+        info.append(title, destination, description, meta, link);
+        card.append(photo, info);
+        grid.append(card);
+      });
+      section.hidden = false;
+    } catch (error) {
+      console.warn("Approved partner packages could not be loaded.", error);
+    }
+  }
+
   async function loadPartnerPackages(partnerId) {
     const list = document.getElementById("partnerPackageList");
     if (!list || !supabaseClient || !partnerId) return;
@@ -547,6 +602,8 @@
       SUPABASE_URL,
       SUPABASE_KEY
     );
+
+    void loadPublicApprovedPackages();
 
     // Check existing login
     supabaseClient.auth.getSession().then(({ data, error }) => {
