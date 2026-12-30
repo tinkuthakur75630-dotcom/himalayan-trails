@@ -421,3 +421,10 @@ body{
   overflow-wrap:anywhere;
 }
 .partner-package-details[hidden]{display:none!important}
+
+.trip-completion-form{display:grid;gap:10px;margin-top:14px}
+.trip-completion-form textarea,.trip-completion-form input,.admin-approval-toolbar input{width:100%;padding:12px;border:1px solid #d8d2c4;border-radius:8px;background:#fff;color:#173f39;font:inherit}
+.trip-completion-form textarea{min-height:100px;resize:vertical}
+.trip-completion-form small{color:#716b60;line-height:1.5}
+.payout-select-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e1ddcf;border-radius:8px;margin:8px 0;color:#173f39}
+.payout-select-row input{width:18px;height:18px;accent-color:#17443d}
