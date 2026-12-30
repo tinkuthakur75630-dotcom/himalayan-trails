@@ -391,3 +391,9 @@ body{
 .admin-package-approval{margin-top:26px;padding-top:20px;border-top:1px solid #e9e1d4}
 .admin-package-approval h4{margin:0;color:var(--pine);font:500 19px Georgia,serif}
 @media(max-width:680px){.live-package-grid{grid-template-columns:1fr}.live-package-section{margin-top:36px}}
+
+.partner-booking-list{display:grid;gap:12px;margin-top:12px}
+.partner-booking-item{display:grid;gap:6px;padding:14px;border:1px solid #e9e1d4;background:#fffdfa;text-align:left}
+.partner-booking-item strong{color:var(--pine);font-size:14px}
+.partner-booking-item p{margin:0;color:var(--muted);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.partner-booking-item small{color:var(--muted);font-size:10px}
