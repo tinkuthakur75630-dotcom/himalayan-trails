@@ -47,23 +47,111 @@
     switchButton.textContent = isSignup ? "Sign In" : "Create Account";
   }
 
+  let dashboardLoadToken = 0;
+
+  function hideDashboards() {
+    const customerDashboard = document.getElementById("dashboard");
+    const partnerDashboard = document.getElementById("partnerDashboard");
+    const adminDashboard = document.getElementById("adminDashboard");
+
+    if (customerDashboard) customerDashboard.style.display = "none";
+    if (partnerDashboard) partnerDashboard.hidden = true;
+    if (adminDashboard) adminDashboard.hidden = true;
+  }
+
+  async function syncDashboardAccess(session) {
+    const requestToken = ++dashboardLoadToken;
+    hideDashboards();
+
+    if (!session || !supabaseClient) return;
+
+    try {
+      const { data: profile, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("id, full_name, role")
+        .eq("id", session.user.id)
+        .single();
+
+      if (requestToken !== dashboardLoadToken) return;
+      if (profileError || !profile) {
+        throw profileError || new Error("Your account profile could not be verified.");
+      }
+
+      const { data: partner, error: partnerError } = await supabaseClient
+        .from("partners")
+        .select("id, status")
+        .eq("user_id", session.user.id)
+        .maybeSingle();
+
+      if (requestToken !== dashboardLoadToken) return;
+      if (partnerError) throw partnerError;
+
+      const customerDashboard = document.getElementById("dashboard");
+      const partnerDashboard = document.getElementById("partnerDashboard");
+      const adminDashboard = document.getElementById("adminDashboard");
+      const roleStatus = document.getElementById("dashboardRoleStatus");
+
+      if (profile.role === "admin") {
+        if (adminDashboard) adminDashboard.hidden = false;
+        return;
+      }
+
+      if (profile.role === "partner") {
+        if (partnerDashboard) partnerDashboard.hidden = false;
+        const status = partnerDashboard?.querySelector(".dashboard-status");
+        if (status) {
+          status.textContent = partner?.status === "approved"
+            ? "Approved partner"
+            : "Partner access pending verification";
+        }
+        return;
+      }
+
+      if (profile.role === "customer") {
+        if (customerDashboard) customerDashboard.style.display = "block";
+        if (roleStatus) roleStatus.textContent = "Customer area";
+
+        if (partner) {
+          if (partnerDashboard) partnerDashboard.hidden = false;
+          const status = partnerDashboard?.querySelector(".dashboard-status");
+          if (status) {
+            status.textContent = partner.status === "approved"
+              ? "Partner approval recorded · account setup pending"
+              : partner.status === "rejected"
+                ? "Partner application not approved"
+                : "Partner application pending · limited access";
+          }
+        }
+        return;
+      }
+
+      throw new Error("Your account role could not be verified. Dashboard access is disabled.");
+    } catch (error) {
+      if (requestToken !== dashboardLoadToken) return;
+      accountMessage.textContent =
+        "Account access could not be verified. Dashboards are hidden for security. Please sign out and sign in again.";
+    }
+  }
+
   function setLoggedIn(session) {
     const loggedIn = !!session;
 
     authArea.style.display = loggedIn ? "none" : "block";
     accountArea.style.display = loggedIn ? "block" : "none";
-const dashboard = document.getElementById("dashboard");
-if (dashboard) {
-  dashboard.style.display = loggedIn ? "block" : "none";
-}
+    hideDashboards();
+
     if (loggedIn) {
       userEmail.textContent = session.user.email || "Your account";
       const dashboardEmail = document.getElementById("dashboardEmail");
       if (dashboardEmail) dashboardEmail.textContent = session.user.email || "Not available";
+      accountMessage.textContent = "";
+      void syncDashboardAccess(session);
     } else {
+      dashboardLoadToken++;
       userEmail.textContent = "";
       const dashboardEmail = document.getElementById("dashboardEmail");
       if (dashboardEmail) dashboardEmail.textContent = "—";
+      accountMessage.textContent = "";
     }
   }
 
@@ -221,28 +309,49 @@ partnerForm.addEventListener("submit", async function(event) {
       throw new Error("Please enter at least one service.");
     }
 
-    const { error } = await supabaseClient
-      .from("partners")
-      .insert({
-        user_id: userData.user.id,
-        full_name: document.getElementById("partnerFullName").value.trim(),
-        business_name: document.getElementById("partnerBusinessName").value.trim(),
-        business_type: document.getElementById("partnerBusinessType").value,
-        state: document.getElementById("partnerState").value.trim(),
-        district: document.getElementById("partnerDistrict").value.trim(),
-        services: services,
-        service_region: document.getElementById("partnerRegion").value.trim(),
-        experience_years: Number(document.getElementById("partnerExperience").value),
-        description: document.getElementById("partnerDescription").value.trim(),
-        status: "pending"
-      });
+    const partnerDetails = {
+      full_name: document.getElementById("partnerFullName").value.trim(),
+      business_name: document.getElementById("partnerBusinessName").value.trim(),
+      business_type: document.getElementById("partnerBusinessType").value,
+      state: document.getElementById("partnerState").value.trim(),
+      district: document.getElementById("partnerDistrict").value.trim(),
+      services: services,
+      service_region: document.getElementById("partnerRegion").value.trim(),
+      experience_years: Number(document.getElementById("partnerExperience").value),
+      description: document.getElementById("partnerDescription").value.trim()
+    };
 
-    if (error) throw error;
+    const { data: existingPartner, error: lookupError } = await supabaseClient
+      .from("partners")
+      .select("id")
+      .eq("user_id", userData.user.id)
+      .maybeSingle();
+
+    if (lookupError) throw lookupError;
+
+    if (existingPartner) {
+      const { error } = await supabaseClient
+        .from("partners")
+        .update(partnerDetails)
+        .eq("id", existingPartner.id);
+      if (error) throw error;
+    } else {
+      const { error } = await supabaseClient
+        .from("partners")
+        .insert({
+          ...partnerDetails,
+          user_id: userData.user.id,
+          status: "pending"
+        });
+      if (error) throw error;
+    }
 
     partnerMessage.textContent =
       "Registration submitted! Waiting for admin approval.";
 
     partnerForm.reset();
+    const { data: sessionData } = await supabaseClient.auth.getSession();
+    await syncDashboardAccess(sessionData.session);
 
   } catch (error) {
     partnerMessage.textContent = error.message || "Registration failed. Please try again.";
