@@ -343,6 +343,16 @@ body{
   opacity: .6;
   cursor: wait;
 }
+.partner-approval-actions .button-outline {
+  border-color: #b85c4b;
+  color: #8f3429;
+  background: #fff7f4;
+}
+.partner-approval-actions .button-outline:hover {
+  border-color: #8f3429;
+  background: #fce9e4;
+  color: #76291f;
+}
 @media (max-width: 560px) {
   .partner-approval-details {
     grid-template-columns: 1fr;
