@@ -397,3 +397,27 @@ body{
 .partner-booking-item strong{color:var(--pine);font-size:14px}
 .partner-booking-item p{margin:0;color:var(--muted);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 .partner-booking-item small{color:var(--muted);font-size:10px}
+
+
+/* Partner package details toggle: keep outline action readable on light cards */
+.partner-package-item .button-outline{
+  border:1px solid var(--pine);
+  color:var(--pine);
+  background:#f7f4ec;
+}
+.partner-package-item .button-outline:hover{
+  border-color:var(--pine-deep);
+  color:#fff;
+  background:var(--pine);
+}
+.partner-package-details{
+  margin-top:10px;
+  padding:12px 14px;
+  border-left:2px solid var(--gold);
+  background:#f7f4ec;
+  color:var(--ink);
+  font-size:12px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+.partner-package-details[hidden]{display:none!important}
