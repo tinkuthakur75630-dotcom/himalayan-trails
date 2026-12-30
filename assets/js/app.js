@@ -819,6 +819,23 @@
   }
 
 
+
+  async function loadPartnerEarnings(partnerId){
+    const msg=document.getElementById("partnerEarningsMessage"),summary=document.getElementById("partnerEarningsSummary"),history=document.getElementById("partnerPayoutHistory");
+    if(!msg||!summary||!history||!supabaseClient||!partnerId)return;
+    try{
+      const [comm,payout]=await Promise.all([
+        supabaseClient.from("commissions").select("id,gross_amount,commission_rate,commission_amount,partner_amount,bookings!inner(status,payment_status,packages!inner(partner_id,title))").eq("bookings.packages.partner_id",partnerId),
+        supabaseClient.from("payouts").select("id,amount,status,payout_reference,created_at").eq("partner_id",partnerId).order("created_at",{ascending:false})
+      ]);
+      if(comm.error)throw comm.error;if(payout.error)throw payout.error;
+      const rows=comm.data||[],gross=rows.reduce((a,x)=>a+Number(x.gross_amount||0),0),fee=rows.reduce((a,x)=>a+Number(x.commission_amount||0),0),share=rows.reduce((a,x)=>a+Number(x.partner_amount||0),0);
+      summary.replaceChildren();[["Verified gross booking value",gross],["Platform commission",fee],["Calculated partner share",share]].forEach(([label,value])=>{const row=document.createElement("div");row.className="profile-line";const a=document.createElement("span"),b=document.createElement("strong");a.textContent=label;b.textContent="₹"+Number(value).toLocaleString("en-IN");row.append(a,b);summary.append(row);});
+      history.replaceChildren();if(!payout.data?.length){const e=document.createElement("p");e.textContent="No payout batches yet.";history.append(e);}else payout.data.forEach(p=>{const card=document.createElement("article");card.className="partner-booking-item";const title=document.createElement("h4");title.textContent="Payout · ₹"+Number(p.amount).toLocaleString("en-IN");const detail=document.createElement("p");detail.className="dashboard-note";detail.textContent=p.status+(p.payout_reference?" · Reference: "+p.payout_reference:"");card.append(title,detail);history.append(card);});
+      msg.textContent=rows.length+" verified commission record(s).";
+    }catch(err){msg.textContent="Earnings could not load: "+(err.message||"check permissions");}
+  }
+
   async function loadPartnerTrips(partnerId) {
     const list=document.getElementById("partnerTripsList"), message=document.getElementById("partnerTripsMessage");
     if(!list||!message||!supabaseClient||!partnerId)return;
@@ -997,7 +1014,8 @@
           await Promise.all([
             loadPartnerPackages(currentPartnerId),
             loadPartnerBookings(currentPartnerId),
-            loadPartnerTrips(currentPartnerId)
+            loadPartnerTrips(currentPartnerId),
+            loadPartnerEarnings(currentPartnerId)
           ]);
         }
         const status = partnerDashboard?.querySelector(".dashboard-status");
