@@ -27,6 +27,7 @@
   let isBusy = false;
   let isPartnerSubmitting = false;
   let hasActiveSession = false;
+  let isPasswordRecovery = false;
 
   function showMessage(text) {
     message.textContent = text;
@@ -296,6 +297,13 @@
 
   function setLoggedIn(session) {
     const loggedIn = !!session;
+    if (isPasswordRecovery && loggedIn) {
+      hasActiveSession = true;
+      authArea.style.display = "block";
+      accountArea.style.display = "none";
+      hideDashboards();
+      return;
+    }
     hasActiveSession = loggedIn;
 
     authArea.style.display = loggedIn ? "none" : "block";
@@ -460,6 +468,7 @@
         try {
           const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
           if (error) throw error;
+          isPasswordRecovery = false;
           await supabaseClient.auth.signOut();
           passwordResetForm.reset();
           passwordResetForm.classList.add("hidden");
@@ -611,18 +620,18 @@ partnerForm.addEventListener("submit", async function(event) {
     // Keep the page updated when login state changes
     supabaseClient.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY") {
+        isPasswordRecovery = true;
+        hasActiveSession = true;
         authArea.style.display = "block";
         accountArea.style.display = "none";
+        hideDashboards();
         authForm.classList.add("hidden");
         if (switchArea) switchArea.classList.add("hidden");
         if (forgotPasswordArea) forgotPasswordArea.classList.add("hidden");
         if (passwordResetForm) passwordResetForm.classList.remove("hidden");
         passwordResetMessage.textContent = "Choose a new password for your account.";
+        return;
       }
       setLoggedIn(session);
-      if (event === "PASSWORD_RECOVERY") {
-        authArea.style.display = "block";
-        accountArea.style.display = "none";
-      }
     });
   }
