@@ -350,6 +350,12 @@
       section.hidden = false;
     } catch (error) {
       console.warn("Approved partner packages could not be loaded.", error);
+      section.hidden = false;
+      grid.replaceChildren();
+      const message = document.createElement("p");
+      message.className = "dashboard-note";
+      message.textContent = "Partner journeys are temporarily unavailable. Please refresh the page. (" + (error.message || "Unable to load approved packages") + ")";
+      grid.append(message);
     }
   }
 
