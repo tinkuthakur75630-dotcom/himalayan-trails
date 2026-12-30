@@ -148,7 +148,25 @@
       <article class="dashboard-panel" id="partnerPackages">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">EXPERIENCE MANAGEMENT</p><h3>My Packages</h3></div><span class="dashboard-mini-icon" aria-hidden="true">◇</span></div>
         <p>Create and maintain the trips you offer to travellers.</p>
-        <div class="dashboard-empty"><span class="dashboard-empty-icon" aria-hidden="true">⌁</span><h4>Package management is not connected yet</h4><p>Approved partners will be able to submit packages, update itineraries and pricing, and track review status. New or edited packages must be approved before appearing publicly.</p></div>
+        <form id="partnerPackageForm" class="partner-package-form">
+          <div class="package-form-grid">
+            <div><label for="packageTitle">Package title *</label><input id="packageTitle" type="text" maxlength="120" placeholder="e.g. Triund Weekend Trek" required></div>
+            <div><label for="packageDestination">Destination *</label><input id="packageDestination" type="text" maxlength="120" placeholder="e.g. Dharamshala, Himachal Pradesh" required></div>
+            <div><label for="packageCategory">Tour category *</label><select id="packageCategory" required><option value="">Choose category</option><option value="Trekking">Trekking</option><option value="Devotional">Devotional / Pilgrimage</option><option value="Adventure">Adventure</option><option value="Custom">Custom Tour</option></select></div>
+            <div><label for="packagePrice">Price per person (₹) *</label><input id="packagePrice" type="number" min="1" step="1" placeholder="e.g. 2499" required></div>
+            <div><label for="packageDuration">Duration (days) *</label><input id="packageDuration" type="number" min="1" max="90" step="1" placeholder="e.g. 2" required></div>
+            <div><label for="packageCoverImage">Cover image URL (optional)</label><input id="packageCoverImage" type="url" maxlength="1000" placeholder="https://..."></div>
+          </div>
+          <label for="packageDescription">Package description *</label><textarea id="packageDescription" rows="4" maxlength="3000" placeholder="Describe the experience, difficulty and who it is suitable for." required></textarea>
+          <label for="packageItinerary">Day-wise itinerary (optional)</label><textarea id="packageItinerary" rows="4" maxlength="5000" placeholder="Day 1: ..."></textarea>
+          <div class="package-form-grid">
+            <div><label for="packageInclusions">What's included (optional)</label><textarea id="packageInclusions" rows="3" maxlength="2000" placeholder="Meals, guide, stay..."></textarea></div>
+            <div><label for="packageExclusions">What's not included (optional)</label><textarea id="packageExclusions" rows="3" maxlength="2000" placeholder="Travel to starting point, personal expenses..."></textarea></div>
+          </div>
+          <button class="button button-dark" id="submitPackageButton" type="submit">Submit package for approval <span>↗</span></button>
+          <p id="partnerPackageMessage" class="dashboard-note" role="status" aria-live="polite">New packages are saved as pending and appear publicly only after admin approval.</p>
+        </form>
+        <div class="partner-package-list"><h4>Your submitted packages</h4><div id="partnerPackageList" class="dashboard-empty compact"><p>Loading your packages…</p></div></div>
       </article>
       <article class="dashboard-panel" id="partnerBookings">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">BOOKING ACTIVITY</p><h3>My Bookings</h3></div><span class="dashboard-mini-icon" aria-hidden="true">▤</span></div>
