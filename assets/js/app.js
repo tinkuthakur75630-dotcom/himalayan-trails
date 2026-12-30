@@ -16,6 +16,11 @@
   const userEmail = document.getElementById("userEmail");
   const logoutButton = document.getElementById("logoutButton");
   const accountMessage = document.getElementById("accountMessage");
+  const forgotPasswordButton = document.getElementById("forgotPasswordButton");
+  const forgotPasswordArea = document.getElementById("forgotPasswordArea");
+  const switchArea = document.getElementById("switchArea");
+  const passwordResetForm = document.getElementById("passwordResetForm");
+  const passwordResetMessage = document.getElementById("passwordResetMessage");
 
   let isSignup = false;
   let supabaseClient = null;
@@ -46,6 +51,11 @@
       : "Don't have an account?";
 
     switchButton.textContent = isSignup ? "Sign In" : "Create Account";
+    if (forgotPasswordArea) forgotPasswordArea.classList.toggle("hidden", isSignup);
+    if (passwordResetForm) passwordResetForm.classList.add("hidden");
+    if (authForm) authForm.classList.remove("hidden");
+    if (switchArea) switchArea.classList.remove("hidden");
+    if (passwordResetMessage) passwordResetMessage.textContent = "";
   }
 
   let dashboardLoadToken = 0;
@@ -407,6 +417,67 @@
       }
     });
 
+    // Password reset email and secure recovery flow
+    if (forgotPasswordButton) {
+      forgotPasswordButton.addEventListener("click", async function() {
+        const email = document.getElementById("email").value.trim();
+        if (!email) {
+          showMessage("Enter your email address first, then tap Forgot password.");
+          document.getElementById("email").focus();
+          return;
+        }
+        if (isBusy) return;
+        isBusy = true;
+        forgotPasswordButton.disabled = true;
+        passwordResetMessage.textContent = "Sending password reset link…";
+        try {
+          const redirectTo = window.location.origin + window.location.pathname + "?flow=reset";
+          const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo });
+          if (error) throw error;
+          passwordResetMessage.textContent = "If this email is registered, a password reset link has been sent. Check your inbox and spam folder.";
+        } catch (error) {
+          passwordResetMessage.textContent = error.message || "Could not send the reset email. Please try again.";
+        } finally {
+          isBusy = false;
+          forgotPasswordButton.disabled = false;
+        }
+      });
+    }
+
+    if (passwordResetForm) {
+      passwordResetForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        const newPassword = document.getElementById("newPassword").value;
+        if (newPassword.length < 6) {
+          passwordResetMessage.textContent = "Password must be at least 6 characters.";
+          return;
+        }
+        const updateButton = passwordResetForm.querySelector('button[type="submit"]');
+        if (isBusy) return;
+        isBusy = true;
+        if (updateButton) updateButton.disabled = true;
+        passwordResetMessage.textContent = "Updating your password…";
+        try {
+          const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
+          if (error) throw error;
+          await supabaseClient.auth.signOut();
+          passwordResetForm.reset();
+          passwordResetForm.classList.add("hidden");
+          authForm.classList.remove("hidden");
+          if (switchArea) switchArea.classList.remove("hidden");
+          if (forgotPasswordArea) forgotPasswordArea.classList.remove("hidden");
+          passwordResetMessage.textContent = "Password updated successfully. Please sign in with your new password.";
+          showMessage("");
+          window.history.replaceState({}, document.title, window.location.pathname);
+        } catch (error) {
+          passwordResetMessage.textContent = error.message || "Could not update password. Please open the latest reset link and try again.";
+        } finally {
+          isBusy = false;
+          if (updateButton) updateButton.disabled = false;
+        }
+      });
+    }
+
     // Switch between Login and Signup
     switchButton.addEventListener("click", function() {
       setFormMode(!isSignup);
@@ -539,6 +610,19 @@ partnerForm.addEventListener("submit", async function(event) {
 
     // Keep the page updated when login state changes
     supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") {
+        authArea.style.display = "block";
+        accountArea.style.display = "none";
+        authForm.classList.add("hidden");
+        if (switchArea) switchArea.classList.add("hidden");
+        if (forgotPasswordArea) forgotPasswordArea.classList.add("hidden");
+        if (passwordResetForm) passwordResetForm.classList.remove("hidden");
+        passwordResetMessage.textContent = "Choose a new password for your account.";
+      }
       setLoggedIn(session);
+      if (event === "PASSWORD_RECOVERY") {
+        authArea.style.display = "block";
+        accountArea.style.display = "none";
+      }
     });
   }
