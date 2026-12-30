@@ -28,6 +28,8 @@
   let isPartnerSubmitting = false;
   let hasActiveSession = false;
   let isPasswordRecovery = false;
+  let currentPartnerId = null;
+  let currentPartnerCanSubmit = false;
 
   function showMessage(text) {
     message.textContent = text;
@@ -210,6 +212,97 @@
 
 
 
+  async function loadPartnerPackages(partnerId) {
+    const list = document.getElementById("partnerPackageList");
+    if (!list || !supabaseClient || !partnerId) return;
+    list.replaceChildren();
+    const loading = document.createElement("p");
+    loading.textContent = "Loading your packages…";
+    list.append(loading);
+
+    try {
+      const { data, error } = await supabaseClient
+        .from("packages")
+        .select("id, title, destination, category, price_per_person, duration_days, status, created_at")
+        .eq("partner_id", partnerId)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      list.replaceChildren();
+      if (!data || data.length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = "You have not submitted any packages yet.";
+        list.append(empty);
+        return;
+      }
+      data.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "partner-package-item";
+        const heading = document.createElement("strong");
+        heading.textContent = item.title;
+        const meta = document.createElement("p");
+        meta.textContent = `${item.destination} · ${item.category} · ₹${Number(item.price_per_person).toLocaleString("en-IN")} per person · ${item.duration_days} day(s)`;
+        const status = document.createElement("span");
+        status.className = "package-status";
+        status.textContent = item.status === "approved" ? "Approved" : item.status === "rejected" ? "Needs changes / rejected" : "Pending admin approval";
+        card.append(heading, meta, status);
+        list.append(card);
+      });
+    } catch (error) {
+      list.replaceChildren();
+      const detail = document.createElement("p");
+      detail.textContent = error.message || "Could not load your packages. Please refresh and try again.";
+      list.append(detail);
+    }
+  }
+
+  const partnerPackageForm = document.getElementById("partnerPackageForm");
+  if (partnerPackageForm) {
+    partnerPackageForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = document.getElementById("partnerPackageMessage");
+      const button = document.getElementById("submitPackageButton");
+      if (!supabaseClient || !currentPartnerId || !currentPartnerCanSubmit) {
+        if (message) message.textContent = "Only an approved, signed-in partner can submit packages.";
+        return;
+      }
+      if (button) { button.disabled = true; button.textContent = "Submitting…"; }
+      if (message) message.textContent = "Saving package securely…";
+      try {
+        const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+        if (userError || !userData.user) throw userError || new Error("Please sign in again.");
+        const packageDetails = {
+          partner_id: currentPartnerId,
+          title: document.getElementById("packageTitle").value.trim(),
+          destination: document.getElementById("packageDestination").value.trim(),
+          category: document.getElementById("packageCategory").value,
+          price_per_person: Number(document.getElementById("packagePrice").value),
+          duration_days: Number(document.getElementById("packageDuration").value),
+          description: document.getElementById("packageDescription").value.trim(),
+          itinerary: document.getElementById("packageItinerary").value.trim() || null,
+          inclusions: document.getElementById("packageInclusions").value.trim() || null,
+          exclusions: document.getElementById("packageExclusions").value.trim() || null,
+          cover_image_url: document.getElementById("packageCoverImage").value.trim() || null,
+          status: "pending"
+        };
+        if (!packageDetails.title || !packageDetails.destination || !packageDetails.category ||
+            !Number.isFinite(packageDetails.price_per_person) || packageDetails.price_per_person <= 0 ||
+            !Number.isInteger(packageDetails.duration_days) || packageDetails.duration_days < 1 ||
+            !packageDetails.description) {
+          throw new Error("Please check all required fields and enter a valid price and duration.");
+        }
+        const { error } = await supabaseClient.from("packages").insert(packageDetails);
+        if (error) throw error;
+        partnerPackageForm.reset();
+        if (message) message.textContent = "Package submitted successfully. It will appear publicly after admin approval.";
+        await loadPartnerPackages(currentPartnerId);
+      } catch (error) {
+        if (message) message.textContent = error.message || "Package could not be submitted. Please try again.";
+      } finally {
+        if (button) { button.disabled = false; button.innerHTML = 'Submit package for approval <span>↗</span>'; }
+      }
+    });
+  }
+
   function hideDashboards() {
     const customerDashboard = document.getElementById("dashboard");
     const partnerDashboard = document.getElementById("partnerDashboard");
@@ -218,6 +311,8 @@
     if (customerDashboard) customerDashboard.style.display = "none";
     if (partnerDashboard) partnerDashboard.hidden = true;
     if (adminDashboard) adminDashboard.hidden = true;
+    currentPartnerId = null;
+    currentPartnerCanSubmit = false;
   }
 
   async function syncDashboardAccess(session) {
@@ -266,6 +361,13 @@
 
       if (profile.role === "partner") {
         if (partnerDashboard) partnerDashboard.hidden = false;
+        currentPartnerId = partner?.id || null;
+        currentPartnerCanSubmit = partner?.status === "approved" && !!currentPartnerId;
+        const packageForm = document.getElementById("partnerPackageForm");
+        if (packageForm) packageForm.hidden = !currentPartnerCanSubmit;
+        const packageMessage = document.getElementById("partnerPackageMessage");
+        if (packageMessage && !currentPartnerCanSubmit) packageMessage.textContent = "Your partner profile must be approved before you can submit packages.";
+        if (currentPartnerCanSubmit) await loadPartnerPackages(currentPartnerId);
         const status = partnerDashboard?.querySelector(".dashboard-status");
         if (status) {
           status.textContent = partner?.status === "approved"
