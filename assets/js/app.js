@@ -30,6 +30,7 @@
   let isPasswordRecovery = false;
   let currentPartnerId = null;
   let currentPartnerCanSubmit = false;
+  let editingPartnerPackageId = null;
 
   function showMessage(text) {
     message.textContent = text;
@@ -359,6 +360,16 @@
     }
   }
 
+  function resetPartnerPackageEditor() {
+    editingPartnerPackageId = null;
+    const form = document.getElementById("partnerPackageForm");
+    const button = document.getElementById("submitPackageButton");
+    const cancel = document.getElementById("cancelPackageEditButton");
+    if (form) form.reset();
+    if (button) button.innerHTML = 'Submit package for approval <span>↗</span>';
+    if (cancel) cancel.hidden = true;
+  }
+
   async function loadPartnerPackages(partnerId) {
     const list = document.getElementById("partnerPackageList");
     if (!list || !supabaseClient || !partnerId) return;
@@ -370,7 +381,7 @@
     try {
       const { data, error } = await supabaseClient
         .from("packages")
-        .select("id, title, destination, category, price_per_person, duration_days, status, created_at")
+        .select("id, title, destination, category, price_per_person, duration_days, description, itinerary, inclusions, exclusions, cover_image_url, status, created_at")
         .eq("partner_id", partnerId)
         .order("created_at", { ascending: false });
       if (error) throw error;
@@ -390,8 +401,40 @@
         meta.textContent = `${item.destination} · ${item.category} · ₹${Number(item.price_per_person).toLocaleString("en-IN")} per person · ${item.duration_days} day(s)`;
         const status = document.createElement("span");
         status.className = "package-status";
-        status.textContent = item.status === "approved" ? "Approved" : item.status === "rejected" ? "Needs changes / rejected" : "Pending admin approval";
+        status.textContent = item.status === "approved" ? "Approved · live on website" : item.status === "rejected" ? "Rejected · contact admin for review" : "Pending admin approval";
         card.append(heading, meta, status);
+        if (item.status === "pending") {
+          const edit = document.createElement("button");
+          edit.type = "button";
+          edit.className = "button button-outline";
+          edit.textContent = "Edit pending package";
+          edit.addEventListener("click", () => {
+            editingPartnerPackageId = item.id;
+            document.getElementById("packageTitle").value = item.title || "";
+            document.getElementById("packageDestination").value = item.destination || "";
+            document.getElementById("packageCategory").value = item.category || "";
+            document.getElementById("packagePrice").value = item.price_per_person ?? "";
+            document.getElementById("packageDuration").value = item.duration_days ?? "";
+            document.getElementById("packageDescription").value = item.description || "";
+            document.getElementById("packageItinerary").value = item.itinerary || "";
+            document.getElementById("packageInclusions").value = item.inclusions || "";
+            document.getElementById("packageExclusions").value = item.exclusions || "";
+            document.getElementById("packageCoverImage").value = item.cover_image_url || "";
+            const submit = document.getElementById("submitPackageButton");
+            const cancel = document.getElementById("cancelPackageEditButton");
+            const note = document.getElementById("partnerPackageMessage");
+            if (submit) submit.textContent = "Save package changes";
+            if (cancel) cancel.hidden = false;
+            if (note) note.textContent = "Editing a pending package. It remains pending until admin approval.";
+            document.getElementById("partnerPackageForm")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          card.append(edit);
+        } else if (item.status === "approved") {
+          const note = document.createElement("p");
+          note.className = "dashboard-note";
+          note.textContent = "This approved package is live. Changes need an admin-reviewed update workflow.";
+          card.append(note);
+        }
         list.append(card);
       });
     } catch (error) {
@@ -404,21 +447,26 @@
 
   const partnerPackageForm = document.getElementById("partnerPackageForm");
   if (partnerPackageForm) {
+    const cancelEdit = document.getElementById("cancelPackageEditButton");
+    if (cancelEdit) cancelEdit.addEventListener("click", () => {
+      resetPartnerPackageEditor();
+      const note = document.getElementById("partnerPackageMessage");
+      if (note) note.textContent = "Package editing cancelled.";
+    });
     partnerPackageForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const message = document.getElementById("partnerPackageMessage");
       const button = document.getElementById("submitPackageButton");
       if (!supabaseClient || !currentPartnerId || !currentPartnerCanSubmit) {
-        if (message) message.textContent = "Only an approved, signed-in partner can submit packages.";
+        if (message) message.textContent = "Only an approved, signed-in partner can manage packages.";
         return;
       }
-      if (button) { button.disabled = true; button.textContent = "Submitting…"; }
+      if (button) { button.disabled = true; button.textContent = editingPartnerPackageId ? "Saving changes…" : "Submitting…"; }
       if (message) message.textContent = "Saving package securely…";
       try {
         const { data: userData, error: userError } = await supabaseClient.auth.getUser();
         if (userError || !userData.user) throw userError || new Error("Please sign in again.");
         const packageDetails = {
-          partner_id: currentPartnerId,
           title: document.getElementById("packageTitle").value.trim(),
           destination: document.getElementById("packageDestination").value.trim(),
           category: document.getElementById("packageCategory").value,
@@ -428,8 +476,7 @@
           itinerary: document.getElementById("packageItinerary").value.trim() || null,
           inclusions: document.getElementById("packageInclusions").value.trim() || null,
           exclusions: document.getElementById("packageExclusions").value.trim() || null,
-          cover_image_url: document.getElementById("packageCoverImage").value.trim() || null,
-          status: "pending"
+          cover_image_url: document.getElementById("packageCoverImage").value.trim() || null
         };
         if (!packageDetails.title || !packageDetails.destination || !packageDetails.category ||
             !Number.isFinite(packageDetails.price_per_person) || packageDetails.price_per_person <= 0 ||
@@ -437,15 +484,33 @@
             !packageDetails.description) {
           throw new Error("Please check all required fields and enter a valid price and duration.");
         }
-        const { error } = await supabaseClient.from("packages").insert(packageDetails);
-        if (error) throw error;
-        partnerPackageForm.reset();
-        if (message) message.textContent = "Package submitted successfully. It will appear publicly after admin approval.";
+        if (editingPartnerPackageId) {
+          const { data, error } = await supabaseClient.from("packages")
+            .update(packageDetails)
+            .eq("id", editingPartnerPackageId)
+            .eq("partner_id", currentPartnerId)
+            .eq("status", "pending")
+            .select("id")
+            .maybeSingle();
+          if (error) throw error;
+          if (!data) throw new Error("This package is no longer pending or cannot be edited. Refresh your package list.");
+          resetPartnerPackageEditor();
+          if (message) message.textContent = "Package changes saved. It is still waiting for admin approval.";
+        } else {
+          const { error } = await supabaseClient.from("packages").insert({
+            ...packageDetails,
+            partner_id: currentPartnerId,
+            status: "pending"
+          });
+          if (error) throw error;
+          partnerPackageForm.reset();
+          if (message) message.textContent = "Package submitted successfully. It will appear publicly after admin approval.";
+        }
         await loadPartnerPackages(currentPartnerId);
       } catch (error) {
-        if (message) message.textContent = error.message || "Package could not be submitted. Please try again.";
+        if (message) message.textContent = error.message || "Package could not be saved. Please try again.";
       } finally {
-        if (button) { button.disabled = false; button.innerHTML = 'Submit package for approval <span>↗</span>'; }
+        if (button) { button.disabled = false; if (!editingPartnerPackageId) button.innerHTML = 'Submit package for approval <span>↗</span>'; else button.textContent = "Save package changes"; }
       }
     });
   }
