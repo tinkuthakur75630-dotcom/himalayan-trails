@@ -820,6 +820,36 @@
 
 
 
+
+  async function loadPartnerProfile(partner){
+    const form=document.getElementById("partnerProfileForm");if(!form||!partner)return;
+    const fields={partnerPublicName:partner.full_name,partnerBusinessName:partner.business_name,partnerPublicDescription:partner.description,partnerExperience:partner.experience_years,partnerServiceRegion:partner.service_region,partnerPhotoUrl:partner.profile_photo_url,partnerInstagramUrl:partner.instagram_url,partnerYoutubeUrl:partner.youtube_url,partnerGalleryUrls:(partner.gallery_urls||[]).join("\\n")};
+    Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value??"";});
+    const status=document.getElementById("partnerProfileRequestStatus"),msg=document.getElementById("partnerProfileMessage");
+    const {data,error}=await supabaseClient.from("partner_profile_edit_requests").select("id,status,review_note,created_at").eq("partner_id",partner.id).order("created_at",{ascending:false}).limit(5);
+    if(error){msg.textContent="Profile request history could not load: "+error.message;return;}
+    status.replaceChildren();(data||[]).forEach(req=>{const p=document.createElement("p");p.className="dashboard-note";p.textContent="Profile request: "+req.status+(req.review_note?" · Admin note: "+req.review_note:"");status.append(p);});
+    form.addEventListener("submit",async ev=>{
+      ev.preventDefault();const button=form.querySelector('button[type="submit"]');button.disabled=true;
+      try{
+        const urls=document.getElementById("partnerGalleryUrls").value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+        const proposed={full_name:document.getElementById("partnerPublicName").value.trim(),business_name:document.getElementById("partnerBusinessName").value.trim(),description:document.getElementById("partnerPublicDescription").value.trim(),experience_years:Number(document.getElementById("partnerExperience").value||0),service_region:document.getElementById("partnerServiceRegion").value.trim(),profile_photo_url:document.getElementById("partnerPhotoUrl").value.trim(),instagram_url:document.getElementById("partnerInstagramUrl").value.trim(),youtube_url:document.getElementById("partnerYoutubeUrl").value.trim(),gallery_urls:urls};
+        const {error:rpcError}=await supabaseClient.rpc("submit_partner_profile_changes",{p_proposed_data:proposed});if(rpcError)throw rpcError;
+        msg.textContent="Profile changes submitted. They will appear publicly after admin approval.";form.reset();await loadPartnerProfile(partner);
+      }catch(err){msg.textContent=err.message||"Could not submit profile changes.";}finally{button.disabled=false;}
+    },{once:true});
+  }
+
+  async function loadAdminPartnerProfileRequests(){
+    const queue=document.getElementById("partnerProfileReviewQueue"),msg=document.getElementById("partnerProfileReviewMessage");if(!queue||!msg||!supabaseClient)return;
+    try{
+      const {data,error}=await supabaseClient.from("partner_profile_edit_requests").select("id,partner_id,proposed_data,created_at").eq("status","pending").order("created_at",{ascending:true});if(error)throw error;
+      queue.replaceChildren();msg.textContent=(data||[]).length+" profile request(s) awaiting review.";if(!data?.length){const e=document.createElement("p");e.textContent="No partner profile changes pending.";queue.append(e);return;}
+      const ids=[...new Set(data.map(x=>x.partner_id))];const {data:partners,error:pe}=await supabaseClient.from("partners").select("id,business_name,full_name").in("id",ids);if(pe)throw pe;const map=new Map((partners||[]).map(x=>[x.id,x]));
+      data.forEach(req=>{const card=document.createElement("article");card.className="partner-approval-card";const h=document.createElement("h4");h.textContent=map.get(req.partner_id)?.business_name||map.get(req.partner_id)?.full_name||"Partner profile";card.append(h);const dl=document.createElement("dl");dl.className="partner-approval-details";Object.entries(req.proposed_data||{}).forEach(([k,v])=>{const wrap=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k.replaceAll("_"," ");dd.textContent=Array.isArray(v)?v.join(" | "):String(v??"");wrap.append(dt,dd);dl.append(wrap);});card.append(dl);const actions=document.createElement("div");actions.className="partner-approval-actions";[["approved","Approve profile","button-dark"],["rejected","Reject","button-outline"]].forEach(([st,label,cls])=>{const btn=document.createElement("button");btn.type="button";btn.className="button "+cls;btn.textContent=label;btn.addEventListener("click",async()=>{btn.disabled=true;const {error:e}=await supabaseClient.rpc("review_partner_profile_changes",{p_request_id:req.id,p_status:st,p_review_note:null});if(e){msg.textContent=e.message;btn.disabled=false;}else await loadAdminPartnerProfileRequests();});actions.append(btn);});card.append(actions);queue.append(card);});
+    }catch(err){msg.textContent="Profile review queue failed: "+(err.message||"check admin permissions");}
+  }
+
   async function loadPartnerEarnings(partnerId){
     const msg=document.getElementById("partnerEarningsMessage"),summary=document.getElementById("partnerEarningsSummary"),history=document.getElementById("partnerPayoutHistory");
     if(!msg||!summary||!history||!supabaseClient||!partnerId)return;
@@ -948,7 +978,7 @@
 
   function bindOperationsControls(){
     const bind=(id,fn)=>{const el=document.getElementById(id);if(el)el.addEventListener("click",fn);};
-    bind("refreshAdminBookings",loadAdminBookings);bind("refreshTripCompletions",loadTripCompletionReviews);bind("createPartnerPayout",async()=>{
+    bind("refreshPartnerProfileRequests",loadAdminPartnerProfileRequests);bind("refreshAdminBookings",loadAdminBookings);bind("refreshTripCompletions",loadTripCompletionReviews);bind("createPartnerPayout",async()=>{
       const checks=[...document.querySelectorAll("#eligibleCommissionsList input:checked")];if(!checks.length)return;
       const partnerId=checks[0].dataset.partnerId;if(checks.some(x=>x.dataset.partnerId!==partnerId)){document.getElementById("adminFinanceMessage").textContent="Select commissions for one partner at a time.";return;}
       const {data,error}=await supabaseClient.rpc("admin_create_partner_payout",{p_partner_id:partnerId,p_commission_ids:checks.map(x=>x.value)});
@@ -978,7 +1008,7 @@
 
       const { data: partner, error: partnerError } = await supabaseClient
         .from("partners")
-        .select("id, status")
+        .select("id, status, full_name, business_name, description, experience_years, service_region, profile_photo_url, instagram_url, youtube_url, gallery_urls")
         .eq("user_id", session.user.id)
         .maybeSingle();
 
@@ -998,6 +1028,7 @@
         await loadAdminPartnerApprovals();
         await loadAdminPackageApprovals();
         await loadAdminPackageEditRequests();
+        await loadAdminPartnerProfileRequests();
         await Promise.all([loadAdminBookings(),loadTripCompletionReviews(),loadAdminFinance()]);
         return;
       }
@@ -1015,7 +1046,8 @@
             loadPartnerPackages(currentPartnerId),
             loadPartnerBookings(currentPartnerId),
             loadPartnerTrips(currentPartnerId),
-            loadPartnerEarnings(currentPartnerId)
+            loadPartnerEarnings(currentPartnerId),
+            loadPartnerProfile(partner)
           ]);
         }
         const status = partnerDashboard?.querySelector(".dashboard-status");
