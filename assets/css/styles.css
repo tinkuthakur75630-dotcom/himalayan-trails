@@ -371,3 +371,13 @@ body{
 .partner-package-item p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
 .package-status{justify-self:start;padding:4px 8px;border:1px solid #e6dccb;color:#80663f;font-size:10px;font-weight:700}
 @media(max-width:680px){.package-form-grid{grid-template-columns:1fr}.partner-package-form{padding:13px}}
+
+.live-package-section{margin-top:54px}
+.live-package-section[hidden]{display:none!important}
+.live-package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.partner-live-card .experience-info{display:grid;align-content:start}
+.partner-package-public-meta{margin:5px 0 10px!important;color:#9b7445!important;font-weight:700}
+.partner-live-card .experience-info a{margin-top:8px}
+.admin-package-approval{margin-top:26px;padding-top:20px;border-top:1px solid #e9e1d4}
+.admin-package-approval h4{margin:0;color:var(--pine);font:500 19px Georgia,serif}
+@media(max-width:680px){.live-package-grid{grid-template-columns:1fr}.live-package-section{margin-top:36px}}
