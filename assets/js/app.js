@@ -50,6 +50,155 @@
 
   let dashboardLoadToken = 0;
 
+  async function loadAdminPartnerApprovals() {
+    const queue = document.getElementById("partnerApprovalQueue");
+    const message = document.getElementById("partnerApprovalMessage");
+    const count = document.getElementById("adminPendingPartnerCount");
+    if (!queue || !message || !supabaseClient) return;
+
+    message.textContent = "Loading partner applications…";
+    queue.replaceChildren();
+
+    try {
+      const { data, error } = await supabaseClient
+        .from("partners")
+        .select("id, full_name, business_name, business_type, phone, state, district, service_region, services, description, experience_years, status, created_at")
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      const applications = data || [];
+      const pendingCount = applications.filter(item => item.status === "pending").length;
+      if (count) count.textContent = String(pendingCount);
+      message.textContent = applications.length
+        ? `${applications.length} application(s) found · ${pendingCount} pending review.`
+        : "No partner applications have been submitted yet.";
+
+      if (!applications.length) {
+        const empty = document.createElement("div");
+        empty.className = "dashboard-empty compact";
+        const heading = document.createElement("h4");
+        heading.textContent = "No partner applications";
+        const detail = document.createElement("p");
+        detail.textContent = "New partner registrations will appear here for review.";
+        empty.append(heading, detail);
+        queue.append(empty);
+        return;
+      }
+
+      applications.forEach(application => {
+        const card = document.createElement("article");
+        card.className = "partner-approval-card";
+
+        const header = document.createElement("div");
+        header.className = "partner-approval-card-header";
+        const titleWrap = document.createElement("div");
+        const title = document.createElement("h4");
+        title.textContent = application.business_name || application.full_name || "Partner application";
+        const subtitle = document.createElement("p");
+        subtitle.textContent = application.full_name || "Name not provided";
+        titleWrap.append(title, subtitle);
+
+        const status = document.createElement("span");
+        status.className = "approval-status";
+        status.textContent = application.status || "unknown";
+        header.append(titleWrap, status);
+
+        const details = document.createElement("dl");
+        details.className = "partner-approval-details";
+        const fields = [
+          ["Partner type", application.business_type],
+          ["Phone", application.phone],
+          ["Location", [application.district, application.state].filter(Boolean).join(", ")],
+          ["Service region", application.service_region],
+          ["Services", Array.isArray(application.services) ? application.services.join(", ") : ""],
+          ["Experience", application.experience_years == null ? "" : `${application.experience_years} years`]
+        ];
+        fields.forEach(([label, value]) => {
+          if (!value) return;
+          const wrapper = document.createElement("div");
+          const term = document.createElement("dt");
+          term.textContent = label;
+          const description = document.createElement("dd");
+          description.textContent = String(value);
+          wrapper.append(term, description);
+          details.append(wrapper);
+        });
+
+        const description = document.createElement("p");
+        description.className = "partner-approval-description";
+        description.textContent = application.description || "No service description provided.";
+
+        const actions = document.createElement("div");
+        actions.className = "partner-approval-actions";
+        if (application.status === "pending") {
+          const approve = document.createElement("button");
+          approve.type = "button";
+          approve.className = "button button-dark";
+          approve.textContent = "Approve partner";
+          approve.addEventListener("click", () => reviewPartnerApplication(application.id, "approved", approve, reject));
+          const reject = document.createElement("button");
+          reject.type = "button";
+          reject.className = "button button-outline";
+          reject.textContent = "Reject";
+          reject.addEventListener("click", () => reviewPartnerApplication(application.id, "rejected", approve, reject));
+          actions.append(approve, reject);
+        } else {
+          const reviewed = document.createElement("p");
+          reviewed.className = "dashboard-note";
+          reviewed.textContent = "This application has already been reviewed.";
+          actions.append(reviewed);
+        }
+
+        card.append(header, details, description, actions);
+        queue.append(card);
+      });
+    } catch (error) {
+      message.textContent = "Could not load partner applications. Admin access or database permissions may be missing.";
+      const detail = document.createElement("p");
+      detail.className = "dashboard-note";
+      detail.textContent = error.message || "Please refresh and try again.";
+      queue.append(detail);
+      if (count) count.textContent = "—";
+    }
+  }
+
+  async function reviewPartnerApplication(partnerId, newStatus, approveButton, rejectButton) {
+    const message = document.getElementById("partnerApprovalMessage");
+    if (!supabaseClient || !partnerId || !["approved", "rejected"].includes(newStatus)) return;
+
+    const actionButton = newStatus === "approved" ? approveButton : rejectButton;
+    const label = actionButton?.textContent || "Review";
+    if (actionButton) {
+      actionButton.disabled = true;
+      actionButton.textContent = "Saving…";
+    }
+    if (message) message.textContent = "Saving review decision securely…";
+
+    try {
+      const { error } = await supabaseClient.rpc("review_partner_application", {
+        p_partner_id: partnerId,
+        p_status: newStatus
+      });
+      if (error) throw error;
+
+      if (message) {
+        message.textContent = newStatus === "approved"
+          ? "Partner approved. The account now has Partner access."
+          : "Application rejected. The account remains a customer.";
+      }
+      await loadAdminPartnerApprovals();
+    } catch (error) {
+      if (message) message.textContent = error.message || "The review could not be saved.";
+      if (actionButton) {
+        actionButton.disabled = false;
+        actionButton.textContent = label;
+      }
+    }
+  }
+
+
+
   function hideDashboards() {
     const customerDashboard = document.getElementById("dashboard");
     const partnerDashboard = document.getElementById("partnerDashboard");
@@ -94,6 +243,7 @@
 
       if (profile.role === "admin") {
         if (adminDashboard) adminDashboard.hidden = false;
+        await loadAdminPartnerApprovals();
         return;
       }
 
@@ -380,6 +530,13 @@ partnerForm.addEventListener("submit", async function(event) {
   }
 });
     
+    const refreshPartnerApprovals = document.getElementById("refreshPartnerApprovals");
+    if (refreshPartnerApprovals) {
+      refreshPartnerApprovals.addEventListener("click", () => {
+        void loadAdminPartnerApprovals();
+      });
+    }
+
     // Keep the page updated when login state changes
     supabaseClient.auth.onAuthStateChange((event, session) => {
       setLoggedIn(session);
