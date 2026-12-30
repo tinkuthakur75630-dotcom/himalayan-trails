@@ -252,6 +252,12 @@
       const adminDashboard = document.getElementById("adminDashboard");
       const roleStatus = document.getElementById("dashboardRoleStatus");
 
+      // Approved partners and admins should not see the public partner-registration CTA.
+      const partnerRegistrationSection = document.getElementById("partner-registration");
+      if (partnerRegistrationSection) {
+        partnerRegistrationSection.hidden = profile.role === "partner" || profile.role === "admin";
+      }
+
       if (profile.role === "admin") {
         if (adminDashboard) adminDashboard.hidden = false;
         await loadAdminPartnerApprovals();
@@ -318,6 +324,8 @@
       void syncDashboardAccess(session);
     } else {
       dashboardLoadToken++;
+      const partnerRegistrationSection = document.getElementById("partner-registration");
+      if (partnerRegistrationSection) partnerRegistrationSection.hidden = false;
       userEmail.textContent = "";
       const dashboardEmail = document.getElementById("dashboardEmail");
       if (dashboardEmail) dashboardEmail.textContent = "—";
