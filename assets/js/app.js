@@ -176,6 +176,92 @@
     }
   }
 
+  async function loadAdminPackageApprovals() {
+    const queue = document.getElementById("packageApprovalQueue");
+    const message = document.getElementById("packageApprovalMessage");
+    if (!queue || !message || !supabaseClient) return;
+    message.textContent = "Loading submitted packages…";
+    queue.replaceChildren();
+    try {
+      const [{ data: packages, error: packageError }, { data: partners, error: partnerError }] = await Promise.all([
+        supabaseClient.from("packages").select("id, partner_id, title, destination, category, price_per_person, duration_days, description, itinerary, inclusions, exclusions, cover_image_url, status, created_at").order("created_at", { ascending: false }),
+        supabaseClient.from("partners").select("id, full_name, business_name")
+      ]);
+      if (packageError) throw packageError;
+      if (partnerError) throw partnerError;
+      const partnerMap = new Map((partners || []).map((partner) => [partner.id, partner]));
+      const pending = (packages || []).filter((item) => item.status === "pending");
+      message.textContent = pending.length ? `${pending.length} package(s) waiting for review.` : "No packages are waiting for review.";
+      if (!pending.length) {
+        const empty = document.createElement("div");
+        empty.className = "dashboard-empty compact";
+        const heading = document.createElement("h4");
+        heading.textContent = "No pending packages";
+        empty.append(heading);
+        queue.append(empty);
+        return;
+      }
+      pending.forEach((item) => {
+        const partner = partnerMap.get(item.partner_id);
+        const card = document.createElement("article");
+        card.className = "partner-approval-card";
+        const heading = document.createElement("h4");
+        heading.textContent = item.title;
+        const detail = document.createElement("p");
+        detail.textContent = `${item.destination} · ${item.category} · ₹${Number(item.price_per_person).toLocaleString("en-IN")} per person · ${item.duration_days} day(s)`;
+        const owner = document.createElement("p");
+        owner.className = "dashboard-note";
+        owner.textContent = `Partner: ${partner?.business_name || partner?.full_name || "Partner account"}`;
+        const description = document.createElement("p");
+        description.textContent = item.description;
+        const actions = document.createElement("div");
+        actions.className = "partner-approval-actions";
+        const approve = document.createElement("button");
+        approve.type = "button";
+        approve.className = "button button-dark";
+        approve.textContent = "Approve package";
+        const reject = document.createElement("button");
+        reject.type = "button";
+        reject.className = "button button-outline";
+        reject.textContent = "Reject";
+        approve.addEventListener("click", () => reviewPackage(item.id, "approved", approve, reject));
+        reject.addEventListener("click", () => reviewPackage(item.id, "rejected", approve, reject));
+        actions.append(approve, reject);
+        card.append(heading, detail, owner, description, actions);
+        queue.append(card);
+      });
+    } catch (error) {
+      message.textContent = "Could not load package approvals. Check Admin access and database permissions.";
+      const detail = document.createElement("p");
+      detail.className = "dashboard-note";
+      detail.textContent = error.message || "Please refresh and try again.";
+      queue.append(detail);
+    }
+  }
+
+  async function reviewPackage(packageId, newStatus, approveButton, rejectButton) {
+    const message = document.getElementById("packageApprovalMessage");
+    if (!supabaseClient || !packageId || !["approved", "rejected"].includes(newStatus)) return;
+    const actionButton = newStatus === "approved" ? approveButton : rejectButton;
+    const label = actionButton.textContent;
+    approveButton.disabled = true;
+    rejectButton.disabled = true;
+    actionButton.textContent = "Saving…";
+    try {
+      const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+      if (userError || !userData.user) throw userError || new Error("Please sign in again.");
+      const { error } = await supabaseClient.from("packages").update({ status: newStatus }).eq("id", packageId);
+      if (error) throw error;
+      if (message) message.textContent = newStatus === "approved" ? "Package approved and now eligible to appear publicly." : "Package rejected.";
+      await loadAdminPackageApprovals();
+    } catch (error) {
+      if (message) message.textContent = error.message || "Package review could not be saved.";
+      approveButton.disabled = false;
+      rejectButton.disabled = false;
+      actionButton.textContent = label;
+    }
+  }
+
   async function reviewPartnerApplication(partnerId, newStatus, approveButton, rejectButton) {
     const message = document.getElementById("partnerApprovalMessage");
     if (!supabaseClient || !partnerId || !["approved", "rejected"].includes(newStatus)) return;
@@ -356,6 +442,7 @@
       if (profile.role === "admin") {
         if (adminDashboard) adminDashboard.hidden = false;
         await loadAdminPartnerApprovals();
+        await loadAdminPackageApprovals();
         return;
       }
 
@@ -720,6 +807,13 @@ partnerForm.addEventListener("submit", async function(event) {
   }
 });
     
+    const refreshPackageApprovals = document.getElementById("refreshPackageApprovals");
+    if (refreshPackageApprovals) {
+      refreshPackageApprovals.addEventListener("click", () => {
+        void loadAdminPackageApprovals();
+      });
+    }
+
     const refreshPartnerApprovals = document.getElementById("refreshPartnerApprovals");
     if (refreshPartnerApprovals) {
       refreshPartnerApprovals.addEventListener("click", () => {
