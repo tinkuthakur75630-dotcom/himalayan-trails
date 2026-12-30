@@ -350,6 +350,7 @@
   let isSignup = false;
   let supabaseClient = null;
   let isBusy = false;
+  let isPartnerSubmitting = false;
 
   function showMessage(text) {
     message.textContent = text;
@@ -510,18 +511,40 @@ if (dashboard) {
 const partnerForm = document.getElementById("partnerForm");
 const partnerMessage = document.getElementById("partnerMessage");
 
+const partnerSubmitButton = partnerForm.querySelector('button[type="submit"]');
+
 partnerForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
+  if (isPartnerSubmitting) return;
+
+  isPartnerSubmitting = true;
+  if (partnerSubmitButton) {
+    partnerSubmitButton.disabled = true;
+    partnerSubmitButton.textContent = "Submitting...";
+  }
   partnerMessage.textContent = "Submitting registration...";
 
   try {
+    if (!supabaseClient) {
+      throw new Error("Registration service is unavailable. Please try again later.");
+    }
+
     const { data: userData, error: userError } =
       await supabaseClient.auth.getUser();
 
     if (userError || !userData.user) {
       partnerMessage.textContent = "Please sign in first.";
       return;
+    }
+
+    const services = document.getElementById("partnerService").value
+      .split(",")
+      .map(service => service.trim())
+      .filter(Boolean);
+
+    if (services.length === 0) {
+      throw new Error("Please enter at least one service.");
     }
 
     const { error } = await supabaseClient
@@ -533,7 +556,7 @@ partnerForm.addEventListener("submit", async function(event) {
         business_type: document.getElementById("partnerBusinessType").value,
         state: document.getElementById("partnerState").value.trim(),
         district: document.getElementById("partnerDistrict").value.trim(),
-        service: document.getElementById("partnerService").value.trim(),
+        services: services,
         service_region: document.getElementById("partnerRegion").value.trim(),
         experience_years: Number(document.getElementById("partnerExperience").value),
         description: document.getElementById("partnerDescription").value.trim(),
@@ -548,7 +571,13 @@ partnerForm.addEventListener("submit", async function(event) {
     partnerForm.reset();
 
   } catch (error) {
-    partnerMessage.textContent = error.message;
+    partnerMessage.textContent = error.message || "Registration failed. Please try again.";
+  } finally {
+    isPartnerSubmitting = false;
+    if (partnerSubmitButton) {
+      partnerSubmitButton.disabled = false;
+      partnerSubmitButton.textContent = "Submit Partner Registration";
+    }
   }
 });
     
