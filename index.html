@@ -188,7 +188,7 @@
     </div>
     <div class="dashboard-stats">
       <article class="dashboard-stat"><span>Registered users</span><strong>—</strong><small>Customer and partner accounts</small></article>
-      <article class="dashboard-stat"><span>Pending partner reviews</span><strong>—</strong><small>Verification queue</small></article>
+      <article class="dashboard-stat"><span>Pending partner reviews</span><strong id="adminPendingPartnerCount">—</strong><small>Verification queue</small></article>
       <article class="dashboard-stat"><span>Open booking requests</span><strong>—</strong><small>All platform bookings</small></article>
       <article class="dashboard-stat"><span>Open support items</span><strong>—</strong><small>Enquiries and complaints</small></article>
     </div>
@@ -199,7 +199,14 @@
       </article>
       <article class="dashboard-panel" id="adminApprovals">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">QUALITY CONTROL</p><h3>Verification & Approvals</h3></div><span class="dashboard-mini-icon" aria-hidden="true">✓</span></div>
-        <div class="dashboard-empty compact"><h4>No approval queue connected</h4><p>Verify partner documents and approve, reject or request changes to submitted packages before public listing.</p></div>
+        <div class="admin-approval-toolbar">
+          <p class="dashboard-note">Review submitted partner applications. Approval grants the Partner role; rejection keeps the account as a customer. Only verified Admin accounts can perform these actions.</p>
+          <button class="button button-outline" id="refreshPartnerApprovals" type="button">Refresh applications</button>
+        </div>
+        <p id="partnerApprovalMessage" class="dashboard-note" role="status" aria-live="polite">Loading partner applications…</p>
+        <div id="partnerApprovalQueue" class="partner-approval-queue">
+          <div class="dashboard-empty compact"><h4>Loading applications</h4><p>Please wait while the secure approval queue loads.</p></div>
+        </div>
       </article>
       <article class="dashboard-panel" id="adminBookings">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">TRIP OPERATIONS</p><h3>All Bookings</h3></div><span class="dashboard-mini-icon" aria-hidden="true">▤</span></div>
@@ -225,7 +232,7 @@
         <p class="dashboard-note">Admin access must be assigned only through a trusted, server-controlled process. Sensitive actions should be logged; admin status must never come from public signup or browser-controlled metadata.</p>
       </article>
     </div>
-    <p class="dashboard-footnote">Admin dashboard layout only. It is hidden until secure server-verified admin access and audited backend actions are implemented. No live user, booking or financial data is shown.</p>
+    <p class="dashboard-footnote">Partner application approvals are connected to the secure database review function. Other admin sections remain under development; no payment or payout actions are enabled.</p>
   </div>
 </section>
 <section class="contact-section" id="contact"><p class="eyebrow">LET'S GET YOU OUT THERE</p><h2>Have a journey<br><em>in mind?</em></h2><p>Explore our experiences and sign in to get started. Our direct contact and enquiry service will be added once the official contact details and secure enquiry channel are configured.</p><a class="button button-gold" href="#tours">Explore experiences <span>↗</span></a></section>
