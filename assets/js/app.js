@@ -487,6 +487,78 @@
     if (cancel) cancel.hidden = true;
   }
 
+  async function loadPartnerBookings(partnerId) {
+    const list = document.getElementById("partnerBookingsList");
+    const message = document.getElementById("partnerBookingsMessage");
+    if (!list || !message || !supabaseClient || !partnerId) return;
+
+    message.textContent = "Loading your booking requests…";
+    list.replaceChildren();
+    const loading = document.createElement("p");
+    loading.textContent = "Loading bookings…";
+    list.append(loading);
+
+    try {
+      const { data, error } = await supabaseClient
+        .from("bookings")
+        .select("id, travel_date, traveller_count, customer_notes, status, total_amount, payment_status, created_at, packages!inner(title, destination, partner_id)")
+        .eq("packages.partner_id", partnerId)
+        .order("travel_date", { ascending: true });
+      if (error) throw error;
+
+      const bookings = data || [];
+      list.replaceChildren();
+      message.textContent = bookings.length
+        ? `${bookings.length} booking request(s) found for your packages.`
+        : "No booking requests yet. New requests for your approved packages will appear here.";
+
+      if (!bookings.length) {
+        const empty = document.createElement("div");
+        empty.className = "dashboard-empty compact";
+        const heading = document.createElement("h4");
+        heading.textContent = "No bookings yet";
+        const detail = document.createElement("p");
+        detail.textContent = "When a traveller submits a booking request for one of your packages, it will appear here.";
+        empty.append(heading, detail);
+        list.append(empty);
+        return;
+      }
+
+      bookings.forEach((booking) => {
+        const card = document.createElement("article");
+        card.className = "partner-booking-item";
+        const packageInfo = Array.isArray(booking.packages) ? booking.packages[0] : booking.packages;
+        const heading = document.createElement("strong");
+        heading.textContent = packageInfo?.title || "Tour booking";
+        const destination = document.createElement("p");
+        destination.textContent = packageInfo?.destination || "Destination not available";
+        const details = document.createElement("p");
+        const travelDate = booking.travel_date
+          ? new Date(booking.travel_date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+          : "Date not selected";
+        details.textContent = `Travel date: ${travelDate} · Travellers: ${booking.traveller_count} · Total: ₹${Number(booking.total_amount || 0).toLocaleString("en-IN")}`;
+        const status = document.createElement("span");
+        status.className = "package-status";
+        status.textContent = `Booking: ${String(booking.status || "requested").replaceAll("_", " ")} · Payment: ${String(booking.payment_status || "unpaid").replaceAll("_", " ")}`;
+        const reference = document.createElement("small");
+        reference.textContent = `Request ID: ${booking.id.slice(0, 8).toUpperCase()}`;
+        card.append(heading, destination, details, status, reference);
+        if (booking.customer_notes) {
+          const notes = document.createElement("p");
+          notes.textContent = "Traveller note: " + booking.customer_notes;
+          card.append(notes);
+        }
+        list.append(card);
+      });
+    } catch (error) {
+      list.replaceChildren();
+      message.textContent = "Could not load your bookings.";
+      const detail = document.createElement("p");
+      detail.textContent = error.message || "Please try refreshing the booking list.";
+      list.append(detail);
+    }
+  }
+
   async function loadPartnerPackages(partnerId) {
     const list = document.getElementById("partnerPackageList");
     if (!list || !supabaseClient || !partnerId) return;
@@ -797,7 +869,12 @@
         if (packageForm) packageForm.hidden = !currentPartnerCanSubmit;
         const packageMessage = document.getElementById("partnerPackageMessage");
         if (packageMessage && !currentPartnerCanSubmit) packageMessage.textContent = "Your partner profile must be approved before you can submit packages.";
-        if (currentPartnerCanSubmit) await loadPartnerPackages(currentPartnerId);
+        if (currentPartnerCanSubmit) {
+          await Promise.all([
+            loadPartnerPackages(currentPartnerId),
+            loadPartnerBookings(currentPartnerId)
+          ]);
+        }
         const status = partnerDashboard?.querySelector(".dashboard-status");
         if (status) {
           status.textContent = partner?.status === "approved"
@@ -1154,6 +1231,13 @@ partnerForm.addEventListener("submit", async function(event) {
   }
 });
     
+    const refreshPartnerBookings = document.getElementById("refreshPartnerBookings");
+    if (refreshPartnerBookings) {
+      refreshPartnerBookings.addEventListener("click", () => {
+        if (currentPartnerId) void loadPartnerBookings(currentPartnerId);
+      });
+    }
+
     const refreshPackageApprovals = document.getElementById("refreshPackageApprovals");
     if (refreshPackageApprovals) {
       refreshPackageApprovals.addEventListener("click", () => {
