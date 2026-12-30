@@ -181,7 +181,7 @@
       </article>
       <article class="dashboard-panel" id="partnerTrips">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">TRIP OPERATIONS</p><h3>Upcoming Trips</h3></div><span class="dashboard-mini-icon" aria-hidden="true">↗</span></div>
-        <div class="dashboard-empty compact"><h4>No upcoming trips to show</h4><p>View confirmed journeys, prepare trip details and submit completion evidence after each trip.</p></div>
+        <p id="partnerTripsMessage" class="dashboard-note" role="status" aria-live="polite">Loading your confirmed trips…</p><div id="partnerTripsList" class="partner-booking-list"><div class="dashboard-empty compact"><p>Loading trips…</p></div></div>
       </article>
       <article class="dashboard-panel" id="partnerEarnings">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">FINANCIAL OVERVIEW</p><h3>Earnings & Payouts</h3></div><span class="dashboard-mini-icon" aria-hidden="true">₹</span></div>
@@ -245,15 +245,11 @@
       </article>
       <article class="dashboard-panel" id="adminBookings">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">TRIP OPERATIONS</p><h3>All Bookings</h3></div><span class="dashboard-mini-icon" aria-hidden="true">▤</span></div>
-        <div class="dashboard-empty compact"><h4>Booking monitoring is not connected</h4><p>Review booking requests, customer and partner assignment, trip status, cancellations and completion evidence.</p></div>
+        <div class="admin-approval-toolbar"><p class="dashboard-note">Confirm requests, move confirmed journeys to in-progress, and review trip completion evidence. Payment status is read-only here.</p><button class="button button-outline" id="refreshAdminBookings" type="button">Refresh bookings</button></div><p id="adminBookingsMessage" class="dashboard-note" role="status" aria-live="polite">Loading bookings…</p><div id="adminBookingsList" class="partner-approval-queue"></div><div class="admin-package-approval"><div class="admin-approval-toolbar"><h4>Trip completion reviews</h4><button class="button button-outline" id="refreshTripCompletions" type="button">Refresh reviews</button></div><p id="tripCompletionReviewMessage" class="dashboard-note" role="status" aria-live="polite">Loading completion requests…</p><div id="tripCompletionReviewQueue" class="partner-approval-queue"></div></div>
       </article>
       <article class="dashboard-panel" id="adminFinance">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">FINANCIAL CONTROL</p><h3>Payments, Commission & Payouts</h3></div><span class="dashboard-mini-icon" aria-hidden="true">₹</span></div>
-        <div class="profile-line"><span>Payment monitoring</span><strong>Not connected</strong></div>
-        <div class="profile-line"><span>Commission records</span><strong>Not connected</strong></div>
-        <div class="profile-line"><span>Refund & dispute review</span><strong>Not connected</strong></div>
-        <div class="profile-line"><span>Partner payout approval</span><strong>Not connected</strong></div>
-        <p class="dashboard-note">No money movement is enabled. Financial actions must be permission-checked, recorded in an audit trail and reconciled against verified trip and refund status.</p>
+        <div class="admin-approval-toolbar"><label for="platformCommissionRate">Platform commission (%)</label><input id="platformCommissionRate" type="number" min="0" max="50" step="0.01" inputmode="decimal" placeholder="Set rate"><button class="button button-dark" id="saveCommissionRate" type="button">Save rate</button></div><p id="adminFinanceMessage" class="dashboard-note" role="status" aria-live="polite">Loading finance summary…</p><div id="adminFinanceSummary"></div><div class="admin-package-approval"><h4>Eligible partner earnings</h4><div id="eligibleCommissionsList" class="partner-approval-queue"></div><button class="button button-dark" id="createPartnerPayout" type="button">Create payout batch for selected</button></div><div class="admin-package-approval"><h4>Payout batches</h4><div id="adminPayoutsList" class="partner-approval-queue"></div></div><p class="dashboard-note">No gateway payment or automatic transfer is connected. Payout batches can only include completed bookings with payment marked paid. Admin must record the real transfer reference.</p>
       </article>
       <article class="dashboard-panel" id="adminSupport">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">CUSTOMER EXPERIENCE</p><h3>Reviews & Support</h3></div><span class="dashboard-mini-icon" aria-hidden="true">✧</span></div>
