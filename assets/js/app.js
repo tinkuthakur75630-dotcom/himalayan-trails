@@ -1,6 +1,6 @@
 // Supabase project details
-  const SUPABASE_URL = "https://frehdsmrvfsrmmswcqnh.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_mMMvpGoZfRFUez0nyQpSag_Z7FRD4Pk";
+  const SUPABASE_URL = "https://valxjvnawdilqvtsgrgp.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_uk20N937mubX04Y8FKVAGw_Nj0FhQ2s";
 
   const authForm = document.getElementById("authForm");
   const message = document.getElementById("message");
