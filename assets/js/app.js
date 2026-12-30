@@ -326,6 +326,7 @@ partnerForm.addEventListener("submit", async function(event) {
 
     const partnerDetails = {
       full_name: document.getElementById("partnerFullName").value.trim(),
+      phone: document.getElementById("partnerPhone").value.trim(),
       business_name: document.getElementById("partnerBusinessName").value.trim(),
       business_type: document.getElementById("partnerBusinessType").value,
       state: document.getElementById("partnerState").value.trim(),
