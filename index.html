@@ -189,10 +189,7 @@
       </article>
       <article class="dashboard-panel" id="partnerProfile">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">YOUR PUBLIC PRESENCE</p><h3>Profile & Gallery</h3></div><span class="dashboard-mini-icon" aria-hidden="true">◎</span></div>
-        <div class="profile-line"><span>Business profile</span><strong>Not connected</strong></div>
-        <div class="profile-line"><span>Photos & gallery</span><strong>Not connected</strong></div>
-        <div class="profile-line"><span>Social links</span><strong>Not connected</strong></div>
-        <p class="dashboard-note">Profile, gallery and social-link changes will be reviewed before publication. Partners can only edit their own profile and media.</p>
+        <p id="partnerProfileMessage" class="dashboard-note" role="status" aria-live="polite">Profile details load here after verification.</p><form id="partnerProfileForm" class="trip-completion-form"><label>Public name<input id="partnerPublicName" maxlength="120" required></label><label>Business name<input id="partnerBusinessName" maxlength="160"></label><label>About your experience<textarea id="partnerPublicDescription" maxlength="3000"></textarea></label><label>Years of experience<input id="partnerExperience" type="number" min="0" max="60"></label><label>Service region<input id="partnerServiceRegion" maxlength="180"></label><label>Profile photo HTTPS URL<input id="partnerPhotoUrl" type="url"></label><label>Instagram URL<input id="partnerInstagramUrl" type="url"></label><label>YouTube URL<input id="partnerYoutubeUrl" type="url"></label><label>Gallery image URLs (one HTTPS URL per line, up to 12)<textarea id="partnerGalleryUrls" rows="4"></textarea></label><button class="button button-dark" type="submit">Submit profile for review</button></form><div id="partnerProfileRequestStatus" class="partner-booking-list"></div><p class="dashboard-note">Changes remain private until an admin approves them. Use direct HTTPS image links; file uploads are not enabled yet.</p>
       </article>
     </div>
     <p class="dashboard-footnote">Partner dashboard layout only. It is hidden until secure server-verified partner role access is implemented. No live booking, earnings or payout data is shown.</p>
@@ -233,6 +230,7 @@
           <p id="packageApprovalMessage" class="dashboard-note" role="status" aria-live="polite">Loading submitted packages…</p>
           <div id="packageApprovalQueue" class="partner-approval-queue"><div class="dashboard-empty compact"><p>Loading packages…</p></div></div>
         </div>
+        <div class="admin-package-approval"><div class="admin-approval-toolbar"><h4>Partner profile & gallery reviews</h4><button class="button button-outline" id="refreshPartnerProfileRequests" type="button">Refresh profiles</button></div><p id="partnerProfileReviewMessage" class="dashboard-note" role="status" aria-live="polite">Loading profile requests…</p><div id="partnerProfileReviewQueue" class="partner-approval-queue"></div></div>
         <div class="admin-package-approval">
           <div class="admin-approval-toolbar"><h4>Partner package change requests</h4><button class="button button-outline" id="refreshPackageEditRequests" type="button">Refresh requests</button></div>
           <p id="packageEditRequestMessage" class="dashboard-note" role="status" aria-live="polite">Loading partner change requests…</p>
