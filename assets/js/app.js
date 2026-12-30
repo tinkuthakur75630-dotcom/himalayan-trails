@@ -818,6 +818,129 @@
     });
   }
 
+
+  async function loadPartnerTrips(partnerId) {
+    const list=document.getElementById("partnerTripsList"), message=document.getElementById("partnerTripsMessage");
+    if(!list||!message||!supabaseClient||!partnerId)return;
+    try {
+      const {data,error}=await supabaseClient.from("bookings")
+        .select("id,travel_date,traveller_count,status,total_amount,payment_status,packages!inner(title,destination,partner_id)")
+        .eq("packages.partner_id",partnerId).in("status",["confirmed","in_progress"]).order("travel_date",{ascending:true});
+      if(error)throw error;
+      list.replaceChildren(); message.textContent=(data||[]).length+" active trip(s).";
+      if(!data?.length){const e=document.createElement("div");e.className="dashboard-empty compact";e.textContent="No confirmed trips yet. Confirmed bookings will appear here.";list.append(e);return;}
+      data.forEach(b=>{
+        const card=document.createElement("article");card.className="partner-booking-item";
+        const title=document.createElement("h4");title.textContent=b.packages?.title||"Trip";
+        const meta=document.createElement("p");meta.className="dashboard-note";meta.textContent=[b.packages?.destination,b.travel_date,b.traveller_count+" traveller(s)","₹"+Number(b.total_amount||0).toLocaleString("en-IN"),b.status,b.payment_status].join(" · ");
+        card.append(title,meta);
+        const form=document.createElement("form");form.className="trip-completion-form";
+        const notes=document.createElement("textarea");notes.required=true;notes.minLength=5;notes.maxLength=5000;notes.placeholder="Trip completion summary (required)";
+        const evidence=document.createElement("input");evidence.type="url";evidence.placeholder="Evidence HTTPS link (optional)";
+        const submit=document.createElement("button");submit.type="submit";submit.className="button button-dark";submit.textContent="Submit trip completion";
+        const hint=document.createElement("small");hint.textContent="Optional: add one HTTPS photo/document link. Admin verifies before completion and commission.";
+        form.append(notes,evidence,hint,submit);
+        form.addEventListener("submit",async ev=>{
+          ev.preventDefault();submit.disabled=true;
+          try{
+            const urls=evidence.value.trim()?[evidence.value.trim()]:[];
+            const {error:rpcError}=await supabaseClient.rpc("submit_trip_completion",{p_booking_id:b.id,p_completion_notes:notes.value.trim(),p_evidence_urls:urls});
+            if(rpcError)throw rpcError;
+            hint.textContent="Completion submitted for admin review.";form.reset();await loadPartnerTrips(partnerId);
+          }catch(err){hint.textContent=err.message||"Could not submit completion.";}
+          finally{submit.disabled=false;}
+        });
+        card.append(form);list.append(card);
+      });
+    }catch(err){message.textContent="Could not load trips: "+(err.message||"check access");}
+  }
+
+  async function loadAdminBookings(){
+    const list=document.getElementById("adminBookingsList"),message=document.getElementById("adminBookingsMessage");
+    if(!list||!message||!supabaseClient)return;
+    try{
+      const {data,error}=await supabaseClient.from("bookings").select("id,customer_id,travel_date,traveller_count,status,total_amount,payment_status,created_at,packages!inner(title,destination,partner_id)").order("created_at",{ascending:false});
+      if(error)throw error;list.replaceChildren();message.textContent=(data||[]).length+" booking(s) across the platform.";
+      if(!data?.length){const e=document.createElement("div");e.className="dashboard-empty compact";e.textContent="No booking requests have been received yet.";list.append(e);return;}
+      const partnerIds=[...new Set(data.map(x=>x.packages?.partner_id).filter(Boolean))];
+      const customerIds=[...new Set(data.map(x=>x.customer_id).filter(Boolean))];
+      const [pr,cu]=await Promise.all([
+        partnerIds.length?supabaseClient.from("partners").select("id,business_name,full_name").in("id",partnerIds):Promise.resolve({data:[],error:null}),
+        customerIds.length?supabaseClient.from("profiles").select("id,full_name").in("id",customerIds):Promise.resolve({data:[],error:null})
+      ]);
+      if(pr.error)throw pr.error;if(cu.error)throw cu.error;
+      const pm=new Map((pr.data||[]).map(x=>[x.id,x])),cm=new Map((cu.data||[]).map(x=>[x.id,x]));
+      data.forEach(b=>{
+        const card=document.createElement("article");card.className="partner-approval-card";
+        const title=document.createElement("h4");title.textContent=b.packages?.title||"Booking";
+        const info=document.createElement("p");info.className="dashboard-note";
+        info.textContent=[b.packages?.destination,"Customer: "+(cm.get(b.customer_id)?.full_name||"Customer"),"Partner: "+(pm.get(b.packages?.partner_id)?.business_name||pm.get(b.packages?.partner_id)?.full_name||"Partner"),b.travel_date,b.traveller_count+" traveller(s)","₹"+Number(b.total_amount||0).toLocaleString("en-IN"),"Booking: "+b.status,"Payment: "+b.payment_status].join(" · ");
+        card.append(title,info);
+        const actions=document.createElement("div");actions.className="partner-approval-actions";
+        const choices=b.status==="requested"?[["confirmed","Confirm booking"],["cancelled","Cancel"]]:b.status==="confirmed"?[["in_progress","Mark trip in progress"],["cancelled","Cancel"]]:[];
+        choices.forEach(([status,label])=>{const btn=document.createElement("button");btn.type="button";btn.className="button "+(status==="cancelled"?"button-outline":"button-dark");btn.textContent=label;btn.addEventListener("click",async()=>{btn.disabled=true;try{const {error:rpcError}=await supabaseClient.rpc("admin_set_booking_status",{p_booking_id:b.id,p_status:status,p_note:null});if(rpcError)throw rpcError;await loadAdminBookings();}catch(err){message.textContent=err.message||"Could not update booking";btn.disabled=false;}});actions.append(btn);});
+        card.append(actions);list.append(card);
+      });
+    }catch(err){message.textContent="Could not load bookings: "+(err.message||"check admin access");}
+  }
+
+  async function loadTripCompletionReviews(){
+    const queue=document.getElementById("tripCompletionReviewQueue"),message=document.getElementById("tripCompletionReviewMessage");
+    if(!queue||!message||!supabaseClient)return;
+    try{
+      const {data,error}=await supabaseClient.from("trip_completion_requests").select("id,booking_id,partner_id,completion_notes,evidence_urls,created_at,bookings!inner(travel_date,traveller_count,total_amount,status,packages!inner(title,destination))").eq("status","pending").order("created_at",{ascending:true});
+      if(error)throw error;queue.replaceChildren();message.textContent=(data||[]).length+" completion request(s) pending.";
+      if(!data?.length){const e=document.createElement("div");e.className="dashboard-empty compact";e.textContent="No trip completion requests pending review.";queue.append(e);return;}
+      const pids=[...new Set(data.map(x=>x.partner_id))];const {data:partners,error:pe}=await supabaseClient.from("partners").select("id,business_name,full_name").in("id",pids);if(pe)throw pe;
+      const pm=new Map((partners||[]).map(x=>[x.id,x]));
+      data.forEach(req=>{
+        const card=document.createElement("article");card.className="partner-approval-card";const b=req.bookings;const title=document.createElement("h4");title.textContent=b.packages?.title||"Trip completion";
+        const detail=document.createElement("p");detail.className="dashboard-note";detail.textContent=[pm.get(req.partner_id)?.business_name||pm.get(req.partner_id)?.full_name||"Partner",b.packages?.destination,b.travel_date,b.traveller_count+" traveller(s)","₹"+Number(b.total_amount||0).toLocaleString("en-IN")].join(" · ");
+        const notes=document.createElement("p");notes.textContent=req.completion_notes;card.append(title,detail,notes);
+        (req.evidence_urls||[]).forEach(url=>{const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open evidence";card.append(link);});
+        const actions=document.createElement("div");actions.className="partner-approval-actions";
+        [["approved","Verify & complete trip","button-dark"],["rejected","Reject evidence","button-outline"]].forEach(([status,label,cls])=>{const btn=document.createElement("button");btn.type="button";btn.className="button "+cls;btn.textContent=label;btn.addEventListener("click",async()=>{btn.disabled=true;try{const {error:rpcError}=await supabaseClient.rpc("review_trip_completion",{p_request_id:req.id,p_status:status,p_review_note:null});if(rpcError)throw rpcError;await Promise.all([loadTripCompletionReviews(),loadAdminBookings()]);}catch(err){message.textContent=err.message||"Could not review completion";btn.disabled=false;}});actions.append(btn);});
+        card.append(actions);queue.append(card);
+      });
+    }catch(err){message.textContent="Could not load completion reviews: "+(err.message||"check admin access");}
+  }
+
+  async function loadAdminFinance(){
+    const msg=document.getElementById("adminFinanceMessage"),summary=document.getElementById("adminFinanceSummary"),eligible=document.getElementById("eligibleCommissionsList"),payouts=document.getElementById("adminPayoutsList");
+    if(!msg||!summary||!supabaseClient)return;
+    try{
+      const [setting,comm,pay]=await Promise.all([
+        supabaseClient.from("platform_commission_settings").select("commission_rate").eq("id",true).single(),
+        supabaseClient.from("commissions").select("id,booking_id,gross_amount,commission_rate,commission_amount,partner_amount,bookings!inner(status,payment_status,packages!inner(partner_id,title))").order("created_at",{ascending:false}),
+        supabaseClient.from("payouts").select("id,partner_id,amount,status,payout_reference,created_at").order("created_at",{ascending:false})
+      ]);
+      if(setting.error)throw setting.error;if(comm.error)throw comm.error;if(pay.error)throw pay.error;
+      const rate=document.getElementById("platformCommissionRate");if(rate&&document.activeElement!==rate)rate.value=setting.data.commission_rate??"";
+      const totalGross=(comm.data||[]).reduce((a,x)=>a+Number(x.gross_amount||0),0),totalCommission=(comm.data||[]).reduce((a,x)=>a+Number(x.commission_amount||0),0);
+      summary.innerHTML="";[["Commission rate",setting.data.commission_rate==null?"Not set":setting.data.commission_rate+"%"],["Gross verified booking value","₹"+totalGross.toLocaleString("en-IN")],["Platform commission","₹"+totalCommission.toLocaleString("en-IN")]].forEach(([k,v])=>{const row=document.createElement("div");row.className="profile-line";const a=document.createElement("span"),b=document.createElement("strong");a.textContent=k;b.textContent=v;row.append(a,b);summary.append(row);});
+      eligible.replaceChildren();const {data:allocated,error:ae}=await supabaseClient.from("partner_payout_items").select("commission_id");if(ae)throw ae;const used=new Set((allocated||[]).map(x=>x.commission_id));
+      const canPay=(comm.data||[]).filter(x=>x.bookings?.status==="completed"&&x.bookings?.payment_status==="paid"&&!used.has(x.id));
+      if(!canPay.length){const e=document.createElement("p");e.textContent="No payout-eligible earnings yet. Payment must be recorded as paid and trip completion verified.";eligible.append(e);}
+      canPay.forEach(x=>{const label=document.createElement("label");label.className="payout-select-row";const cb=document.createElement("input");cb.type="checkbox";cb.value=x.id;cb.dataset.partnerId=x.bookings.packages.partner_id;const t=document.createElement("span");t.textContent=(x.bookings.packages.title||"Trip")+" · partner share ₹"+Number(x.partner_amount).toLocaleString("en-IN");label.append(cb,t);eligible.append(label);});
+      payouts.replaceChildren();const pids=[...new Set((pay.data||[]).map(x=>x.partner_id))];const {data:partners,error:perr}=pids.length?await supabaseClient.from("partners").select("id,business_name,full_name").in("id",pids):{data:[],error:null};if(perr)throw perr;const pmap=new Map((partners||[]).map(x=>[x.id,x]));
+      (pay.data||[]).forEach(x=>{const card=document.createElement("article");card.className="partner-approval-card";const title=document.createElement("h4");title.textContent=(pmap.get(x.partner_id)?.business_name||pmap.get(x.partner_id)?.full_name||"Partner")+" · ₹"+Number(x.amount).toLocaleString("en-IN");const info=document.createElement("p");info.className="dashboard-note";info.textContent="Payout "+x.status+(x.payout_reference?" · Ref: "+x.payout_reference:"");card.append(title,info);
+        if(x.status==="requested"||x.status==="approved"){const actions=document.createElement("div");actions.className="partner-approval-actions";(x.status==="requested"?[["approved","Approve"],["rejected","Reject"]]:[["paid","Mark paid"]]).forEach(([st,txt])=>{const btn=document.createElement("button");btn.type="button";btn.className="button button-dark";btn.textContent=txt;btn.addEventListener("click",async()=>{let ref=null;if(st==="paid"){ref=window.prompt("Enter actual bank/transfer reference");if(!ref)return;}btn.disabled=true;const {error:e}=await supabaseClient.rpc("admin_update_payout_status",{p_payout_id:x.id,p_status:st,p_reference:ref});if(e){msg.textContent=e.message;btn.disabled=false;}else await loadAdminFinance();});actions.append(btn);});card.append(actions);}payouts.append(card);});
+      msg.textContent="Finance records loaded. No payment gateway or automatic transfer is active.";
+    }catch(err){msg.textContent="Finance data could not load: "+(err.message||"check permissions");}
+  }
+
+  function bindOperationsControls(){
+    const bind=(id,fn)=>{const el=document.getElementById(id);if(el)el.addEventListener("click",fn);};
+    bind("refreshAdminBookings",loadAdminBookings);bind("refreshTripCompletions",loadTripCompletionReviews);bind("createPartnerPayout",async()=>{
+      const checks=[...document.querySelectorAll("#eligibleCommissionsList input:checked")];if(!checks.length)return;
+      const partnerId=checks[0].dataset.partnerId;if(checks.some(x=>x.dataset.partnerId!==partnerId)){document.getElementById("adminFinanceMessage").textContent="Select commissions for one partner at a time.";return;}
+      const {data,error}=await supabaseClient.rpc("admin_create_partner_payout",{p_partner_id:partnerId,p_commission_ids:checks.map(x=>x.value)});
+      if(error)document.getElementById("adminFinanceMessage").textContent=error.message;else await loadAdminFinance();
+    });
+    bind("saveCommissionRate",async()=>{const rate=Number(document.getElementById("platformCommissionRate").value);const {error}=await supabaseClient.rpc("admin_set_commission_rate",{p_rate:rate});document.getElementById("adminFinanceMessage").textContent=error?error.message:"Commission rate saved.";if(!error)await loadAdminFinance();});
+  }
+  bindOperationsControls();
+
   async function syncDashboardAccess(session) {
     const requestToken = ++dashboardLoadToken;
     hideDashboards();
@@ -858,6 +981,7 @@
         await loadAdminPartnerApprovals();
         await loadAdminPackageApprovals();
         await loadAdminPackageEditRequests();
+        await Promise.all([loadAdminBookings(),loadTripCompletionReviews(),loadAdminFinance()]);
         return;
       }
 
@@ -872,7 +996,8 @@
         if (currentPartnerCanSubmit) {
           await Promise.all([
             loadPartnerPackages(currentPartnerId),
-            loadPartnerBookings(currentPartnerId)
+            loadPartnerBookings(currentPartnerId),
+            loadPartnerTrips(currentPartnerId)
           ]);
         }
         const status = partnerDashboard?.querySelector(".dashboard-status");
