@@ -175,7 +175,9 @@
       </article>
       <article class="dashboard-panel" id="partnerBookings">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">BOOKING ACTIVITY</p><h3>My Bookings</h3></div><span class="dashboard-mini-icon" aria-hidden="true">▤</span></div>
-        <div class="dashboard-empty compact"><h4>No booking data connected</h4><p>Only bookings for your own approved packages will appear here, with customer and trip details limited to what you need to fulfil the journey.</p></div>
+        <div class="admin-approval-toolbar"><p class="dashboard-note">Bookings for your own packages only. Customer private contact details are not shown here.</p><button class="button button-outline" id="refreshPartnerBookings" type="button">Refresh bookings</button></div>
+        <p id="partnerBookingsMessage" class="dashboard-note" role="status" aria-live="polite">Loading your booking requests…</p>
+        <div id="partnerBookingsList" class="partner-booking-list"><div class="dashboard-empty compact"><p>Loading your bookings…</p></div></div>
       </article>
       <article class="dashboard-panel" id="partnerTrips">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">TRIP OPERATIONS</p><h3>Upcoming Trips</h3></div><span class="dashboard-mini-icon" aria-hidden="true">↗</span></div>
