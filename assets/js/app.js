@@ -984,7 +984,7 @@
       const {data,error}=await supabaseClient.rpc("admin_create_partner_payout",{p_partner_id:partnerId,p_commission_ids:checks.map(x=>x.value)});
       if(error)document.getElementById("adminFinanceMessage").textContent=error.message;else await loadAdminFinance();
     });
-    bind("saveCommissionRate",async()=>{const rate=Number(document.getElementById("platformCommissionRate").value);const {error}=await supabaseClient.rpc("admin_set_commission_rate",{p_rate:rate});document.getElementById("adminFinanceMessage").textContent=error?error.message:"Commission rate saved.";if(!error)await loadAdminFinance();});
+    bind("saveCommissionRate",async()=>{const field=document.getElementById("platformCommissionRate");if(!field.value.trim()){document.getElementById("adminFinanceMessage").textContent="Enter a commission rate from 0 to 50 before saving.";return;}const rate=Number(field.value);const {error}=await supabaseClient.rpc("admin_set_commission_rate",{p_rate:rate});document.getElementById("adminFinanceMessage").textContent=error?error.message:"Commission rate saved.";if(!error)await loadAdminFinance();});
   }
   bindOperationsControls();
 
