@@ -21,6 +21,7 @@
   let supabaseClient = null;
   let isBusy = false;
   let isPartnerSubmitting = false;
+  let hasActiveSession = false;
 
   function showMessage(text) {
     message.textContent = text;
@@ -135,6 +136,7 @@
 
   function setLoggedIn(session) {
     const loggedIn = !!session;
+    hasActiveSession = loggedIn;
 
     authArea.style.display = loggedIn ? "none" : "block";
     accountArea.style.display = loggedIn ? "block" : "none";
@@ -153,6 +155,19 @@
       if (dashboardEmail) dashboardEmail.textContent = "—";
       accountMessage.textContent = "";
     }
+  }
+
+  // Guests must be sent to sign-in when they tap the Bookings tab.
+  const mobileBookingsLink = document.querySelector('.mobile-nav a[href="#dashboard"]');
+  if (mobileBookingsLink) {
+    mobileBookingsLink.addEventListener("click", (event) => {
+      if (!hasActiveSession) {
+        event.preventDefault();
+        const loginSection = document.getElementById("login");
+        if (window.location.hash !== "#login") window.location.hash = "login";
+        loginSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
   }
 
   if (!window.supabase) {
