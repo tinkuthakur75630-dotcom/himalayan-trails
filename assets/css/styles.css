@@ -254,3 +254,17 @@ body{
  .partner-dashboard-grid{grid-template-columns:1fr}
  .partner-dashboard-grid .dashboard-panel:first-child{grid-row:auto}
 }
+
+/* ADMIN DASHBOARD STRUCTURE — hidden until server-verified admin access */
+#adminDashboard[hidden]{display:none!important}
+#adminDashboard{padding:65px clamp(22px,8vw,120px);background:linear-gradient(135deg,#ece9e2,#f7f5f0);color:var(--ink)}
+.admin-dashboard-wrap{max-width:1180px;margin:0 auto}
+.admin-dashboard-grid{grid-template-columns:1.15fr 1fr}
+.admin-dashboard-grid .dashboard-panel{scroll-margin-top:90px}
+.admin-dashboard-grid .dashboard-panel:first-child{grid-row:span 2}
+.admin-dashboard-grid .dashboard-panel:last-child{border-top-color:#c48c70}
+@media(max-width:680px){
+ #adminDashboard{padding:43px 17px}
+ .admin-dashboard-grid{grid-template-columns:1fr}
+ .admin-dashboard-grid .dashboard-panel:first-child{grid-row:auto}
+}
