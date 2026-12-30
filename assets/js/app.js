@@ -456,6 +456,17 @@
     currentPartnerCanSubmit = false;
   }
 
+  function setPartnerRegistrationVisibility(visible) {
+    const section = document.getElementById("partner-registration");
+    if (section) section.hidden = !visible;
+    document.querySelectorAll('a[href="#partner-registration"]').forEach((link) => {
+      link.hidden = !visible;
+      link.setAttribute("aria-hidden", String(!visible));
+      if (!visible) link.setAttribute("tabindex", "-1");
+      else link.removeAttribute("tabindex");
+    });
+  }
+
   async function syncDashboardAccess(session) {
     const requestToken = ++dashboardLoadToken;
     hideDashboards();
@@ -489,10 +500,7 @@
       const roleStatus = document.getElementById("dashboardRoleStatus");
 
       // Approved partners and admins should not see the public partner-registration CTA.
-      const partnerRegistrationSection = document.getElementById("partner-registration");
-      if (partnerRegistrationSection) {
-        partnerRegistrationSection.hidden = profile.role === "partner" || profile.role === "admin";
-      }
+      setPartnerRegistrationVisibility(profile.role !== "partner" && profile.role !== "admin");
 
       if (profile.role === "admin") {
         if (adminDashboard) adminDashboard.hidden = false;
@@ -568,8 +576,7 @@
       void syncDashboardAccess(session);
     } else {
       dashboardLoadToken++;
-      const partnerRegistrationSection = document.getElementById("partner-registration");
-      if (partnerRegistrationSection) partnerRegistrationSection.hidden = false;
+      setPartnerRegistrationVisibility(true);
       userEmail.textContent = "";
       const dashboardEmail = document.getElementById("dashboardEmail");
       if (dashboardEmail) dashboardEmail.textContent = "—";
