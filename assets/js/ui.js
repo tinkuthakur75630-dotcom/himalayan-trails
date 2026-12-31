@@ -13,7 +13,8 @@
     explore: (section) => section.id === "tours" || section.classList.contains("search-band"),
     partner: (section) => section.id === "partner-registration",
     account: (section) => ["login", "dashboard", "partnerDashboard", "adminDashboard"].includes(section.id),
-    contact: (section) => section.id === "contact"
+    contact: (section) => section.id === "contact",
+    package: (section) => section.id === "package-details"
   };
 
   function pageFromHash() {
@@ -24,6 +25,7 @@
     if (hash === "tours") return "explore";
     if (hash === "partner-registration") return "partner";
     if (hash === "contact") return "contact";
+    if (hash === "package-details") return "package";
     if (hash === "login" || hash === "dashboard" ||
         /^(partnerDashboard|adminDashboard|myBookings|savedTours|myReviews|customerProfile|partnerPackages|partnerBookings|partnerTrips|partnerEarnings|partnerProfile|adminUsers|adminApprovals|adminBookings|adminFinance|adminSupport|adminSecurity)$/.test(hash)) {
       return "account";
