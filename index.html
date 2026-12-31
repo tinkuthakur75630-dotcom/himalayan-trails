@@ -351,8 +351,8 @@
     const anchor=!isRoute&&raw?raw:null;
     pageSections.forEach(section=>{section.hidden=!routeMap[active].includes(section.id);});
     document.body.dataset.route=active;
-    document.querySelectorAll("[data-route-link]").forEach(link=>{
-      const selected=link.dataset.routeLink===active;
+    document.querySelectorAll("[data-route-link], [data-mobile-route]").forEach(link=>{
+      const selected=(link.dataset.routeLink||link.dataset.mobileRoute)===active;
       if(selected) link.setAttribute("aria-current","page");
       else link.removeAttribute("aria-current");
     });
