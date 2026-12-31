@@ -746,3 +746,14 @@ body{background:var(--paper);color:var(--ink)}
   .search-fields .button{width:100%}
 }
 @media(min-width:761px){.mobile-bottom-nav{display:none!important}}
+
+
+/* CUSTOMER BOOKING REQUEST FLOW */
+.package-book-button{margin-top:14px;width:100%}
+.package-booking-form{display:grid;gap:10px;margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#F5F9FC}
+.package-booking-form[hidden]{display:none}
+.package-booking-form label{display:grid;gap:5px;color:var(--pine);font-size:12px;font-weight:700}
+.package-booking-form input,.package-booking-form textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid #CFDCE6;border-radius:8px;background:#fff;color:var(--ink)}
+.package-booking-form button{width:100%}
+.package-booking-total{font-size:13px;font-weight:750;color:var(--pine)}
+.package-booking-message{margin-top:10px;overflow-wrap:anywhere}
