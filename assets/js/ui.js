@@ -6,7 +6,7 @@
   // Lightweight page routing keeps the existing Supabase-connected DOM and IDs intact.
   const pageSections = Array.from(document.querySelectorAll("main > section"));
   const pageRules = {
-    home: () => true,
+    home: (section) => !["login", "dashboard", "partnerDashboard", "adminDashboard"].includes(section.id),
     about: (section) => ["about", "why-section", "quote-section", "gallery-section"].includes(section.id) ||
       section.classList.contains("trust-strip"),
     destinations: (section) => section.id === "destinations",
