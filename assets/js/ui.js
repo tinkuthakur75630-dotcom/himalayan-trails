@@ -7,8 +7,8 @@
   const pageSections = Array.from(document.querySelectorAll("main > section"));
   const pageRules = {
     home: (section) => !["login", "dashboard", "partnerDashboard", "adminDashboard"].includes(section.id),
-    about: (section) => ["about", "why-section", "quote-section", "gallery-section"].includes(section.id) ||
-      section.classList.contains("trust-strip"),
+    about: (section) => section.id === "about" ||
+      ["trust-strip", "why-section", "quote-section", "gallery-section"].some((name) => section.classList.contains(name)),
     destinations: (section) => section.id === "destinations",
     explore: (section) => section.id === "tours" || section.classList.contains("search-band"),
     partner: (section) => section.id === "partner-registration",
