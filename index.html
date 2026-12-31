@@ -83,6 +83,40 @@
   </div>
   <div class="custom-trip"><div><p class="eyebrow light">YOUR JOURNEY, YOUR WAY</p><h3>Have somewhere special in mind?</h3><p>Tell us what you are dreaming of and explore a customised mountain experience.</p></div><a class="button button-outline" href="#contact">Plan a custom trip <span>↗</span></a></div>
 </section>
+<section class="package-detail-section" id="package-details" hidden aria-labelledby="packageDetailTitle">
+  <div class="package-detail-wrap">
+    <a class="package-back-link" href="#tours">← Back to all journeys</a>
+    <div class="package-detail-grid">
+      <div class="package-detail-media"><img id="packageDetailImage" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85" alt="Himalayan journey"></div>
+      <div class="package-detail-content">
+        <p class="eyebrow" id="packageDetailCategory">HIMALAYAN EXPERIENCE</p>
+        <h2 id="packageDetailTitle">Your Himalayan journey</h2>
+        <p class="package-detail-destination" id="packageDetailDestination">Himachal Pradesh, India</p>
+        <p class="package-detail-description" id="packageDetailDescription">Explore the details of this experience.</p>
+        <div class="package-detail-facts">
+          <div><span>Duration</span><strong id="packageDetailDuration">—</strong></div>
+          <div><span>Price per person</span><strong id="packageDetailPrice">—</strong></div>
+        </div>
+        <div class="package-detail-block"><h3>Itinerary</h3><p id="packageDetailItinerary">Your partner will share the day-wise itinerary.</p></div>
+        <div class="package-detail-block"><h3>What's included</h3><p id="packageDetailInclusions">Please confirm inclusions with the travel partner.</p></div>
+        <div class="package-detail-block"><h3>What's not included</h3><p id="packageDetailExclusions">Please confirm exclusions with the travel partner.</p></div>
+        <form id="packageBookingForm" class="package-booking-form">
+          <div><p class="eyebrow">PLAN YOUR TRIP</p><h3>Request a booking</h3><p class="booking-intro">Choose your preferred date and group size. The partner will review your request.</p></div>
+          <label for="bookingTravelDate">Preferred travel date</label>
+          <input id="bookingTravelDate" type="date" required>
+          <label for="bookingTravellerCount">Number of travellers</label>
+          <input id="bookingTravellerCount" type="number" min="1" max="30" step="1" value="1" required>
+          <label for="bookingCustomerNotes">Special requests (optional)</label>
+          <textarea id="bookingCustomerNotes" rows="3" maxlength="1500" placeholder="Pickup preference, questions or other details"></textarea>
+          <div class="booking-total"><span>Estimated trip total</span><strong id="bookingTotal">—</strong></div>
+          <p id="bookingMessage" class="booking-message" role="status" aria-live="polite">Sign in to submit a booking request.</p>
+          <button class="button button-gold" id="submitBookingButton" type="submit">Request booking <span>↗</span></button>
+          <p class="booking-payment-note">This submits a booking request only. No online payment is taken at this stage.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="why-section"><div class="why-heading"><p class="eyebrow">THE TRAIL DIFFERENCE</p><h2>Travel with care.<br><em>Return with stories.</em></h2></div><div class="why-list"><div><b>01</b><h3>Local knowledge</h3><p>Experiences shaped around the places and people who know the mountains best.</p></div><div><b>02</b><h3>Thoughtful planning</h3><p>Clear trip information to help you prepare for a more confident journey.</p></div><div><b>03</b><h3>More ways to explore</h3><p>Choose trekking, spiritual travel, outdoor adventures or a custom itinerary.</p></div></div></section>
 <section class="quote-section"><p class="eyebrow light">A DIFFERENT KIND OF JOURNEY</p><blockquote>“The mountains are not just a destination. They are a feeling you carry home.”</blockquote><span>— THE HIMALAYAN TRAILS SPIRIT</span></section>
 <section class="gallery-section"><div class="section-heading"><div><p class="eyebrow">MOMENTS FROM THE MOUNTAINS</p><h2>A glimpse of <em>the journey.</em></h2></div><p>Big horizons, quiet moments and memories waiting to happen.</p></div><div class="gallery-grid"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Snowy mountain peaks" loading="lazy"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Mountain lake landscape" loading="lazy"><img src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=900&q=85" alt="Himalayan mountain range" loading="lazy"></div></section>
@@ -128,11 +162,9 @@
       <article class="dashboard-panel" id="myBookings">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">TRAVEL ACTIVITY</p><h3>My Trips</h3></div><span class="dashboard-mini-icon" aria-hidden="true">↗</span></div>
         <p>Track your booking requests and journey details here.</p>
-        <div class="dashboard-empty">
-          <span class="dashboard-empty-icon" aria-hidden="true">⌁</span>
-          <h4>No trips to show yet</h4>
-          <p>Your booking requests and confirmed journey details will appear here when the secure booking service is connected.</p>
-          <a class="dashboard-action" href="#tours">Explore experiences</a>
+        <p id="customerBookingMessage" class="dashboard-note" role="status" aria-live="polite">Your booking requests will appear here.</p>
+        <div id="customerBookingList" class="partner-booking-list">
+          <div class="dashboard-empty compact"><h4>No trips to show yet</h4><p>Your booking requests and confirmed journeys will appear here.</p><a class="dashboard-action" href="#tours">Explore experiences</a></div>
         </div>
       </article>
       <article class="dashboard-panel" id="customerProfile">
