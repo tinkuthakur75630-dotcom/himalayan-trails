@@ -32,6 +32,7 @@
   let currentPartnerCanSubmit = false;
   let editingPartnerPackageId = null;
   let editingApprovedPackageId = null;
+  let selectedPublicPackage = null;
 
   function showMessage(text) {
     message.textContent = text;
@@ -415,6 +416,60 @@
 
 
 
+  function updateBookingTotal() {
+    const countInput = document.getElementById("bookingTravellerCount");
+    const total = document.getElementById("bookingTotal");
+    if (!countInput || !total || !selectedPublicPackage) return;
+    const count = Number(countInput.value);
+    if (!Number.isInteger(count) || count < 1 || count > 30) {
+      total.textContent = "Enter 1–30 travellers";
+      return;
+    }
+    const amount = Number(selectedPublicPackage.price_per_person || 0) * count;
+    total.textContent = "₹" + amount.toLocaleString("en-IN");
+  }
+
+  function showPublicPackageDetails(item, focusBooking = false) {
+    selectedPublicPackage = item;
+    const section = document.getElementById("package-details");
+    const image = document.getElementById("packageDetailImage");
+    const setText = (id, value, fallback) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value == null || value === "" ? fallback : String(value);
+    };
+    if (image) {
+      image.src = item.cover_image_url && /^https:\/\//i.test(item.cover_image_url)
+        ? item.cover_image_url
+        : "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85";
+      image.alt = item.title || "Himalayan journey";
+    }
+    setText("packageDetailTitle", item.title, "Himalayan journey");
+    setText("packageDetailDestination", item.destination, "Himalayan destination");
+    setText("packageDetailCategory", item.category, "HIMALAYAN EXPERIENCE");
+    setText("packageDetailDescription", item.description, "Contact the partner for more details about this journey.");
+    setText("packageDetailDuration", Number(item.duration_days || 0) + " days", "Duration to be confirmed");
+    setText("packageDetailPrice", "₹" + Number(item.price_per_person || 0).toLocaleString("en-IN"), "Price to be confirmed");
+    setText("packageDetailItinerary", item.itinerary, "Your partner will share the day-wise itinerary.");
+    setText("packageDetailInclusions", item.inclusions, "Please confirm inclusions with the travel partner.");
+    setText("packageDetailExclusions", item.exclusions, "Please confirm exclusions with the travel partner.");
+    if (section) section.hidden = false;
+    const dateInput = document.getElementById("bookingTravelDate");
+    if (dateInput) {
+      const today = new Date();
+      const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      dateInput.min = localToday;
+    }
+    const countInput = document.getElementById("bookingTravellerCount");
+    if (countInput && !countInput.value) countInput.value = "1";
+    updateBookingTotal();
+    if (window.location.hash !== "#package-details") window.location.hash = "package-details";
+    if (focusBooking) {
+      window.setTimeout(() => document.getElementById("packageBookingForm")?.scrollIntoView({
+        behavior: "smooth", block: "start"
+      }), 120);
+    }
+  }
+
   async function loadPublicApprovedPackages() {
     const section = document.getElementById("livePackageSection");
     const grid = document.getElementById("livePackageGrid");
@@ -422,7 +477,7 @@
     try {
       const { data, error } = await supabaseClient
         .from("packages")
-        .select("id, title, destination, category, price_per_person, duration_days, description, cover_image_url")
+        .select("id, title, destination, category, price_per_person, duration_days, description, itinerary, inclusions, exclusions, cover_image_url")
         .eq("status", "approved")
         .order("created_at", { ascending: false })
         .limit(12);
@@ -457,10 +512,20 @@
         const meta = document.createElement("p");
         meta.className = "partner-package-public-meta";
         meta.textContent = `${item.duration_days} day(s) · ₹${Number(item.price_per_person).toLocaleString("en-IN")} per person`;
-        const link = document.createElement("a");
-        link.href = "#login";
-        link.textContent = "Sign in to enquire ↗";
-        info.append(title, destination, description, meta, link);
+        const actions = document.createElement("div");
+        actions.className = "package-card-actions";
+        const detailsButton = document.createElement("button");
+        detailsButton.type = "button";
+        detailsButton.className = "button button-outline";
+        detailsButton.textContent = "View details";
+        detailsButton.addEventListener("click", () => showPublicPackageDetails(item, false));
+        const bookButton = document.createElement("button");
+        bookButton.type = "button";
+        bookButton.className = "button button-dark";
+        bookButton.textContent = "Book now";
+        bookButton.addEventListener("click", () => showPublicPackageDetails(item, true));
+        actions.append(detailsButton, bookButton);
+        info.append(title, destination, description, meta, actions);
         card.append(photo, info);
         grid.append(card);
       });
@@ -474,6 +539,82 @@
       message.textContent = "Partner journeys are temporarily unavailable. Please refresh the page. (" + (error.message || "Unable to load approved packages") + ")";
       grid.append(message);
     }
+  }
+
+  const packageBookingForm = document.getElementById("packageBookingForm");
+  const bookingTravellerCount = document.getElementById("bookingTravellerCount");
+  if (bookingTravellerCount) bookingTravellerCount.addEventListener("input", updateBookingTotal);
+
+  if (packageBookingForm) {
+    packageBookingForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const bookingMessage = document.getElementById("bookingMessage");
+      const submit = document.getElementById("submitBookingButton");
+      const travelDate = document.getElementById("bookingTravelDate")?.value;
+      const travellerCount = Number(bookingTravellerCount?.value);
+      const notes = document.getElementById("bookingCustomerNotes")?.value.trim() || "";
+
+      if (!selectedPublicPackage) {
+        if (bookingMessage) bookingMessage.textContent = "Please choose a package first.";
+        return;
+      }
+      if (!travelDate || !Number.isInteger(travellerCount) || travellerCount < 1 || travellerCount > 30) {
+        if (bookingMessage) bookingMessage.textContent = "Choose a valid travel date and 1–30 travellers.";
+        return;
+      }
+      const today = new Date();
+      const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      if (travelDate < localToday) {
+        if (bookingMessage) bookingMessage.textContent = "Travel date cannot be in the past.";
+        return;
+      }
+      if (!supabaseClient) {
+        if (bookingMessage) bookingMessage.textContent = "Booking service is unavailable. Please refresh and try again.";
+        return;
+      }
+
+      if (submit) { submit.disabled = true; submit.textContent = "Submitting request…"; }
+      if (bookingMessage) bookingMessage.textContent = "Checking your account and package availability…";
+      try {
+        const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+        if (userError || !userData.user) {
+          if (bookingMessage) bookingMessage.textContent = "Please sign in with a customer account to request this booking.";
+          window.location.hash = "login";
+          return;
+        }
+        const { data: profile, error: profileError } = await supabaseClient
+          .from("profiles").select("role").eq("id", userData.user.id).single();
+        if (profileError) throw profileError;
+        if (profile?.role !== "customer") {
+          throw new Error("Booking requests are available from customer accounts. Please use a customer account.");
+        }
+
+        const totalAmount = Number(selectedPublicPackage.price_per_person) * travellerCount;
+        const { error: insertError } = await supabaseClient.from("bookings").insert({
+          customer_id: userData.user.id,
+          package_id: selectedPublicPackage.id,
+          travel_date: travelDate,
+          traveller_count: travellerCount,
+          customer_notes: notes || null,
+          status: "requested",
+          total_amount: totalAmount,
+          payment_status: "unpaid",
+          payment_method: null
+        });
+        if (insertError) throw insertError;
+
+        if (bookingMessage) bookingMessage.textContent =
+          "Booking request submitted successfully. No payment has been collected. You can track it in Bookings.";
+        packageBookingForm.reset();
+        if (bookingTravellerCount) bookingTravellerCount.value = "1";
+        updateBookingTotal();
+        await loadCustomerBookings(userData.user.id);
+      } catch (error) {
+        if (bookingMessage) bookingMessage.textContent = error.message || "Booking request could not be submitted. Please try again.";
+      } finally {
+        if (submit) { submit.disabled = false; submit.innerHTML = 'Request booking <span>↗</span>'; }
+      }
+    });
   }
 
   function resetPartnerPackageEditor() {
@@ -988,6 +1129,66 @@
   }
   bindOperationsControls();
 
+  async function loadCustomerBookings(userId) {
+    const list = document.getElementById("customerBookingList");
+    const message = document.getElementById("customerBookingMessage");
+    const count = document.getElementById("bookingCount");
+    if (!list || !message || !supabaseClient || !userId) return;
+    message.textContent = "Loading your booking requests…";
+    list.replaceChildren();
+    try {
+      const { data, error } = await supabaseClient
+        .from("bookings")
+        .select("id, travel_date, traveller_count, status, total_amount, payment_status, created_at, packages!inner(title, destination)")
+        .eq("customer_id", userId)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      const bookings = data || [];
+      if (count) count.textContent = String(bookings.length);
+      message.textContent = bookings.length
+        ? bookings.length + " booking request(s) found."
+        : "You do not have any booking requests yet.";
+      if (!bookings.length) {
+        const empty = document.createElement("div");
+        empty.className = "dashboard-empty compact";
+        const heading = document.createElement("h4");
+        heading.textContent = "No trips to show yet";
+        const detail = document.createElement("p");
+        detail.textContent = "When you request a booking, its status and trip details will appear here.";
+        const browse = document.createElement("a");
+        browse.className = "dashboard-action";
+        browse.href = "#tours";
+        browse.textContent = "Explore experiences";
+        empty.append(heading, detail, browse);
+        list.append(empty);
+        return;
+      }
+      bookings.forEach((booking) => {
+        const pkg = Array.isArray(booking.packages) ? booking.packages[0] : booking.packages;
+        const card = document.createElement("article");
+        card.className = "partner-booking-item";
+        const heading = document.createElement("strong");
+        heading.textContent = pkg?.title || "Himalayan journey";
+        const destination = document.createElement("p");
+        destination.textContent = pkg?.destination || "Destination not available";
+        const travelDate = booking.travel_date
+          ? new Date(booking.travel_date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+          : "Date not selected";
+        const details = document.createElement("p");
+        details.textContent = "Travel date: " + travelDate + " · Travellers: " + booking.traveller_count +
+          " · Total: ₹" + Number(booking.total_amount || 0).toLocaleString("en-IN");
+        const status = document.createElement("span");
+        status.className = "package-status";
+        status.textContent = "Booking: " + String(booking.status || "requested").replaceAll("_", " ") +
+          " · Payment: " + String(booking.payment_status || "unpaid").replaceAll("_", " ");
+        card.append(heading, destination, details, status);
+        list.append(card);
+      });
+    } catch (error) {
+      message.textContent = "Your bookings could not be loaded: " + (error.message || "Please refresh and try again.");
+    }
+  }
+
   async function syncDashboardAccess(session) {
     const requestToken = ++dashboardLoadToken;
     hideDashboards();
@@ -1062,6 +1263,7 @@
       if (profile.role === "customer") {
         if (customerDashboard) customerDashboard.style.display = "block";
         if (roleStatus) roleStatus.textContent = "Customer area";
+        await loadCustomerBookings(session.user.id);
 
         if (partner) {
           if (partnerDashboard) partnerDashboard.hidden = false;
