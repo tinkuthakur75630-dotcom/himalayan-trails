@@ -1,572 +1,502 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Himalayan Trails | Explore Experience Enlighten</title>
-  <meta name="description" content="Explore Himalayan trekking, adventure and devotional journeys with Himalayan Trails.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Himalayan Trails | Treks, Yatras &amp; Camping in Himachal Pradesh</title>
+  <meta name="description" content="Himalayan Trails — Where Every Journey Becomes a Story. Book curated Himalayan treks, sacred yatras, camping and adventure tours across Himachal Pradesh with verified local partners.">
+  <meta name="theme-color" content="#0A1C36">
+  <meta property="og:title" content="Himalayan Trails — Where Every Journey Becomes a Story.">
+  <meta property="og:description" content="Curated treks, yatras, camps and adventure tours across Himachal Pradesh.">
+  <meta property="og:image" content="/images/hero-himalaya.jpg">
 
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: Arial, sans-serif;
-      color: #172b45;
-      background: #f5f8fc;
-      line-height: 1.6;
-    }
-
-    header {
-      background: #071d38;
-      color: white;
-      padding: 16px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .logo { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
-    .logo span { color: #d8b56d; }
-
-    nav { display: flex; flex-wrap: wrap; gap: 15px; }
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-    }
-    nav a:hover { color: #e3c47e; }
-
-    .hero {
-      min-height: 570px;
-      padding: 90px 8%;
-      display: flex;
-      align-items: center;
-      color: white;
-      background:
-        linear-gradient(90deg, rgba(4,20,42,.85), rgba(4,20,42,.2)),
-        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85")
-        center/cover;
-    }
-
-    .hero-content { max-width: 650px; }
-    .hero h1 { font-size: clamp(38px, 6vw, 65px); line-height: 1.15; }
-    .hero p { margin: 20px 0; font-size: 18px; color: #e6edf6; }
-
-    .btn {
-      display: inline-block;
-      border: 0;
-      border-radius: 6px;
-      background: #d5ae62;
-      color: #071d38;
-      padding: 12px 22px;
-      font-weight: bold;
-      text-decoration: none;
-      cursor: pointer;
-      font-size: 15px;
-      margin: 5px 5px 5px 0;
-    }
-
-    .btn:hover { background: #edcf91; }
-    .btn.secondary { background: #e9eef5; color: #102b4b; }
-
-    section { padding: 65px 7%; }
-    .section-title { text-align: center; margin-bottom: 35px; }
-    .section-title h2 { font-size: 32px; color: #092344; }
-    .section-title p { color: #64758a; margin-top: 8px; }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-    }
-
-    .card {
-      background: white;
-      border-radius: 12px;
-      padding: 25px;
-      box-shadow: 0 5px 22px rgba(10,35,65,.08);
-    }
-
-    .card h3 { color: #0a3157; margin-bottom: 10px; }
-    .card p { color: #64758a; }
-
-    .about { background: white; text-align: center; }
-    .about p { max-width: 750px; margin: 12px auto; color: #64758a; }
-
-    .auth-section { background: #eaf0f7; }
-    .auth-box {
-      max-width: 440px;
-      margin: auto;
-      background: white;
-      padding: 30px;
-      border-radius: 14px;
-      box-shadow: 0 8px 28px rgba(10,35,65,.10);
-    }
-
-    .auth-box h2 { color: #092344; margin-bottom: 5px; }
-    .auth-box .intro { color: #64758a; margin-bottom: 20px; }
-
-    .auth-box label {
-      display: block;
-      margin: 12px 0 5px;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    .auth-box input {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #ccd6e2;
-      border-radius: 6px;
-      font-size: 15px;
-    }
-
-    .auth-box button { width: 100%; margin: 12px 0 0; }
-    .auth-box .switch {
-      text-align: center;
-      margin-top: 16px;
-      color: #52677e;
-      font-size: 14px;
-    }
-
-    .switch button {
-      width: auto;
-      padding: 0;
-      background: none;
-      color: #0b4c83;
-      border: none;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    #message {
-      margin-top: 15px;
-      color: #0b4c83;
-      overflow-wrap: anywhere;
-      font-size: 14px;
-    }
-
-    #accountArea { display: none; }
-    .hidden { display: none !important; }
-
-    footer {
-      background: #071d38;
-      color: #dce5ef;
-      text-align: center;
-      padding: 30px 15px;
-    }
-
-    footer span { color: #d8b56d; }
-
-    @media (max-width: 600px) {
-      header { justify-content: center; text-align: center; }
-      nav { justify-content: center; }
-      .hero { min-height: 480px; padding: 65px 7%; }
-      section { padding: 48px 6%; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/images/hero-himalaya.jpg">
+  <link rel="stylesheet" href="/assets/styles.css">
 </head>
 
 <body>
 
-<header>
-  <div class="logo">HIMALAYAN <span>TRAILS</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#tours">Tours</a>
-    <a href="#login">Login</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#home" aria-label="Himalayan Trails home">
+      <i data-lucide="mountain-snow" aria-hidden="true"></i>
+      <span>HIMALAYAN <b>TRAILS</b></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="#destinations">Destinations</a>
+      <a href="#packages">Packages</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#partner-registration">Become a Partner</a>
+      <a href="#bookings">My Bookings</a>
+    </nav>
+
+    <a class="header-account" id="headerAuthLink" href="#login">
+      <i data-lucide="user-round" aria-hidden="true"></i>
+      <span id="headerAuthLabel">Sign in</span>
+    </a>
+  </div>
 </header>
 
+<main id="main">
 
+  <!-- Hero -->
+  <section class="hero" id="home" aria-labelledby="heroTitle">
+    <div class="hero-media" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <p class="eyebrow reveal">Himachal Pradesh &middot; Treks &middot; Yatras &middot; Camps</p>
+        <h1 id="heroTitle" class="reveal">Where Every Journey Becomes a Story.</h1>
+        <p class="hero-lead reveal">
+          Curated Himalayan treks, sacred yatras and alpine camps &mdash; guided by verified local partners who know every trail by heart.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-gold btn-lg" href="#packages">
+            Explore Packages
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="btn btn-ghost-light btn-lg" href="#login">Book Your Journey</a>
+        </div>
+      </div>
 
-  <section class="about" id="about">
-    <div class="section-title">
-      <h2>Welcome to Himalayan Trails</h2>
-      <p>Your journey into the mountains begins here.</p>
+      <form class="trail-search reveal" id="heroSearch" role="search" aria-label="Search tours">
+        <div class="field">
+          <label for="heroQuery">Where to?</label>
+          <div class="input-icon">
+            <i data-lucide="map-pin" aria-hidden="true"></i>
+            <input id="heroQuery" type="search" placeholder="Spiti, Shrikhand, Manali..." autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="heroCategory">Experience</label>
+          <select id="heroCategory">
+            <option value="all">All experiences</option>
+            <option value="trekking">Trekking</option>
+            <option value="devotional">Yatra &amp; Devotional</option>
+            <option value="camping">Camping</option>
+            <option value="adventure">Adventure</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="heroDuration">Duration</label>
+          <select id="heroDuration">
+            <option value="any">Any length</option>
+            <option value="short">1&ndash;3 days</option>
+            <option value="medium">4&ndash;7 days</option>
+            <option value="long">8+ days</option>
+          </select>
+        </div>
+        <button class="btn btn-navy search-submit" type="submit">
+          <i data-lucide="search" aria-hidden="true"></i>
+          Search
+        </button>
+      </form>
     </div>
-    <p>
-      Discover Himalayan trekking, mountain adventures, pilgrimage
-      tours and customised travel experiences across India.
-      Experience the beauty, culture and spirituality of the Himalayas.
-    </p>
   </section>
 
-  <section id="tours">
-    <div class="section-title">
-      <h2>Explore Our Experiences</h2>
-      <p>Find a journey that inspires you.</p>
+  <!-- Trust highlights -->
+  <section class="trust" id="why-us" aria-labelledby="trustTitle">
+    <div class="container">
+      <h2 id="trustTitle" class="sr-only">Why travel with Himalayan Trails</h2>
+      <ul class="trust-grid">
+        <li>
+          <i data-lucide="shield-check" aria-hidden="true"></i>
+          <div>
+            <h3>Verified local partners</h3>
+            <p>Every operator is reviewed by our team before a single package goes live.</p>
+          </div>
+        </li>
+        <li>
+          <i data-lucide="compass" aria-hidden="true"></i>
+          <div>
+            <h3>Himachali guides</h3>
+            <p>Trails led by people who grew up in these valleys and know the weather.</p>
+          </div>
+        </li>
+        <li>
+          <i data-lucide="indian-rupee" aria-hidden="true"></i>
+          <div>
+            <h3>Transparent pricing</h3>
+            <p>Clear per-person prices with inclusions and exclusions listed upfront.</p>
+          </div>
+        </li>
+        <li>
+          <i data-lucide="lock-keyhole" aria-hidden="true"></i>
+          <div>
+            <h3>Secure accounts</h3>
+            <p>Your bookings and details stay private behind your own sign-in.</p>
+          </div>
+        </li>
+      </ul>
     </div>
+  </section>
 
-    <div class="cards">
-      <div class="card">
-        <h3>Mountain Trekking</h3>
-        <p>Explore beautiful Himalayan trails, mountain villages and scenic landscapes.</p>
+  <!-- Destinations -->
+  <section class="section" id="destinations" aria-labelledby="destTitle">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Popular destinations</p>
+          <h2 id="destTitle">Valleys, passes &amp; sacred peaks</h2>
+        </div>
+        <p class="section-sub">From the cold desert of Spiti to the pilgrim ridges of Kullu &mdash; tap a destination to see its journeys.</p>
       </div>
-      <div class="card">
-        <h3>Devotional Tours</h3>
-        <p>Discover spiritual destinations and peaceful pilgrimage journeys.</p>
-      </div>
-      <div class="card">
-        <h3>Adventure Tours</h3>
-        <p>Experience camping, nature and exciting outdoor adventures.</p>
-      </div>
-      <div class="card">
-        <h3>Customised Packages</h3>
-        <p>Plan a personalised journey according to your travel needs.</p>
+
+      <div class="dest-scroller" id="destinationList" role="list">
+        <button class="dest-card" type="button" role="listitem" data-query="Shrikhand">
+          <img src="/images/shrikhand.jpg" alt="Pilgrims trekking a high ridge toward Shrikhand Mahadev" loading="lazy" width="1000" height="563">
+          <span class="dest-meta">
+            <span class="dest-region">Kullu</span>
+            <span class="dest-name">Shrikhand Mahadev</span>
+            <span class="dest-type">Sacred yatra</span>
+          </span>
+        </button>
+        <button class="dest-card" type="button" role="listitem" data-query="Spiti">
+          <img src="/images/spiti.jpg" alt="Key Monastery perched above Spiti Valley" loading="lazy" width="1000" height="563">
+          <span class="dest-meta">
+            <span class="dest-region">Lahaul &amp; Spiti</span>
+            <span class="dest-name">Spiti Valley</span>
+            <span class="dest-type">High-desert circuit</span>
+          </span>
+        </button>
+        <button class="dest-card" type="button" role="listitem" data-query="Hampta">
+          <img src="/images/hampta.jpg" alt="Trekkers crossing the glacier at Hampta Pass" loading="lazy" width="1000" height="563">
+          <span class="dest-meta">
+            <span class="dest-region">Kullu &ndash; Lahaul</span>
+            <span class="dest-name">Hampta Pass</span>
+            <span class="dest-type">Crossover trek</span>
+          </span>
+        </button>
+        <button class="dest-card" type="button" role="listitem" data-query="Manali">
+          <img src="/images/manali.jpg" alt="Snowy meadows and deodar forest in Solang Valley, Manali" loading="lazy" width="1000" height="563">
+          <span class="dest-meta">
+            <span class="dest-region">Kullu</span>
+            <span class="dest-name">Manali &amp; Solang</span>
+            <span class="dest-type">Snow &amp; adventure</span>
+          </span>
+        </button>
+        <button class="dest-card" type="button" role="listitem" data-query="Prashar">
+          <img src="/images/camping.jpg" alt="Tents glowing beside Prashar Lake at dusk" loading="lazy" width="1000" height="563">
+          <span class="dest-meta">
+            <span class="dest-region">Mandi</span>
+            <span class="dest-name">Prashar Lake</span>
+            <span class="dest-type">Lakeside camping</span>
+          </span>
+        </button>
+        <button class="dest-card" type="button" role="listitem" data-query="Kinnaur">
+          <img src="/images/kinnaur.jpg" alt="Wooden houses of Chitkul village beneath snow peaks in Kinnaur" loading="lazy" width="1000" height="563">
+          <span class="dest-meta">
+            <span class="dest-region">Kinnaur</span>
+            <span class="dest-name">Chitkul &amp; Sangla</span>
+            <span class="dest-type">Village trails</span>
+          </span>
+        </button>
       </div>
     </div>
   </section>
-<section id="partner-registration" style="padding:50px 7%;background:#eaf0f7;">
-  <div style="max-width:600px;margin:auto;background:white;padding:25px;border-radius:12px;">
-    <h2>Become a Himalayan Trails Partner</h2>
-    <p>Register your travel business or individual service.</p>
 
-    <form id="partnerForm">
-      <label>Full Name</label>
-      <input id="partnerFullName" type="text" required>
+  <!-- Packages -->
+  <section class="section section-ice" id="packages" aria-labelledby="pkgTitle">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Tour packages</p>
+          <h2 id="pkgTitle">Find your next journey</h2>
+        </div>
+        <p class="section-sub">Live packages from our approved partners. Prices are per person.</p>
+      </div>
 
-      <label>Business Name (if applicable)</label>
-      <input id="partnerBusinessName" type="text">
-
-      <label>Partner Type</label>
-      <select id="partnerBusinessType" required>
-        <option value="">Select type</option>
-        <option value="travel_agency">Travel Agency</option>
-        <option value="trekking_company">Trekking Company</option>
-        <option value="individual">Individual Service Provider</option>
-      </select>
-
-      <label>State</label>
-      <input id="partnerState" type="text" required>
-
-      <label>District</label>
-      <input id="partnerDistrict" type="text" required>
-
-      <label>Service</label>
-      <input id="partnerService" type="text" placeholder="Guide, Driver, Trekking, Camping..." required>
-
-      <label>Service Region</label>
-      <input id="partnerRegion" type="text" required>
-
-      <label>Experience (Years)</label>
-      <input id="partnerExperience" type="number" min="0" required>
-
-      <label>Description</label>
-      <textarea id="partnerDescription" rows="4" required></textarea>
-
-      <button class="btn" type="submit">Submit Partner Registration</button>
-      <p id="partnerMessage"></p>
-    </form>
-  </div>
-</section>
-
-<main>
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <h1>Discover the Magic of the Himalayas</h1>
-      <p>Adventure, Spirituality and Unforgettable Mountain Experiences.</p>
-      <a class="btn" href="#tours">Explore Packages</a>
-      <a class="btn secondary" href="#login">Book Your Journey</a>
-      <p>Explore • Experience • Enlighten</p>
-    </div>
-  </section>
-  <section class="auth-section" id="login">
-    <div class="section-title">
-      <h2>Your Himalayan Journey Starts Here</h2>
-      <p>Sign in or create an account to get started.</p>
-    </div>
-
-    <div class="auth-box" id="authArea">
-      <h2 id="formTitle">Welcome Back</h2>
-      <p class="intro" id="formIntro">Sign in to your account.</p>
-
-      <form id="authForm">
-        <div id="nameField" class="hidden">
-          <label for="fullName">Full Name</label>
-          <input id="fullName" type="text" placeholder="Enter your full name">
+      <div class="filters" id="tours">
+        <div class="filter-search input-icon">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <label for="pkgSearch" class="sr-only">Search packages</label>
+          <input id="pkgSearch" type="search" placeholder="Search by name or destination" autocomplete="off">
         </div>
 
-        <label for="email">Email Address</label>
-        <input id="email" type="email" placeholder="Enter your email" required>
+        <div class="chips" role="radiogroup" aria-label="Experience type" id="categoryChips">
+          <button type="button" class="chip" role="radio" aria-checked="true" data-category="all">All</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-category="trekking">Trekking</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-category="devotional">Yatra</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-category="camping">Camping</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-category="adventure">Adventure</button>
+        </div>
 
-        <label for="password">Password</label>
-        <input id="password" type="password" placeholder="At least 6 characters" required minlength="6">
-
-        <button class="btn" id="submitButton" type="submit">Sign In</button>
-      </form>
-
-      <div class="switch">
-        <span id="switchText">Don't have an account?</span>
-        <button type="button" id="switchButton">Create Account</button>
+        <div class="filter-selects">
+          <label class="sr-only" for="pkgDuration">Duration</label>
+          <select id="pkgDuration">
+            <option value="any">Any duration</option>
+            <option value="short">1&ndash;3 days</option>
+            <option value="medium">4&ndash;7 days</option>
+            <option value="long">8+ days</option>
+          </select>
+          <label class="sr-only" for="pkgSort">Sort by</label>
+          <select id="pkgSort">
+            <option value="recommended">Recommended</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="duration">Shortest first</option>
+          </select>
+        </div>
       </div>
 
-      <p id="message" role="status" aria-live="polite"></p>
-    </div>
+      <p class="results-count" id="resultsCount" role="status" aria-live="polite"></p>
 
-    <div class="auth-box" id="accountArea">
-      <h2>You are signed in!</h2>
-      <p class="intro" id="userEmail"></p>
-      <button class="btn" id="logoutButton" type="button">Logout</button>
-      <p id="accountMessage" role="status"></p>
+      <div class="package-grid" id="packageGrid" aria-busy="true">
+        <div class="pkg-skeleton"></div>
+        <div class="pkg-skeleton"></div>
+        <div class="pkg-skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="stories" aria-labelledby="storiesTitle">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Traveller stories</p>
+          <h2 id="storiesTitle">Told by those who walked it</h2>
+        </div>
+      </div>
+
+      <div class="story-grid">
+        <figure class="story">
+          <div class="stars" aria-label="Rated 5 out of 5">
+            <i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i>
+          </div>
+          <blockquote>&ldquo;The Shrikhand yatra was the hardest and most beautiful thing I&apos;ve done. Our guide paced the group perfectly and the camps were warm and well-run.&rdquo;</blockquote>
+          <figcaption><strong>Ritika Sharma</strong><span>Delhi &middot; Shrikhand Mahadev Yatra</span></figcaption>
+        </figure>
+        <figure class="story">
+          <div class="stars" aria-label="Rated 5 out of 5">
+            <i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i>
+          </div>
+          <blockquote>&ldquo;Booking was simple, the price was exactly what was listed, and our Spiti driver knew every monastery and dhaba along the way.&rdquo;</blockquote>
+          <figcaption><strong>Arjun Mehta</strong><span>Pune &middot; Spiti Valley Circuit</span></figcaption>
+        </figure>
+        <figure class="story">
+          <div class="stars" aria-label="Rated 5 out of 5">
+            <i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i>
+          </div>
+          <blockquote>&ldquo;Camping at Prashar Lake with the kids under that sky &mdash; we&apos;re already planning Hampta Pass for next summer.&rdquo;</blockquote>
+          <figcaption><strong>Neha &amp; Karan Verma</strong><span>Chandigarh &middot; Prashar Lake Camping</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bookings / customer dashboard -->
+  <section class="section section-ice" id="bookings" aria-labelledby="bookingsTitle">
+    <div class="container narrow">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Customer dashboard</p>
+          <h2 id="bookingsTitle">My Bookings</h2>
+        </div>
+      </div>
+
+      <div class="panel" id="bookingsSignedOut">
+        <i data-lucide="ticket" aria-hidden="true"></i>
+        <div>
+          <h3>Sign in to view your bookings</h3>
+          <p>Your upcoming and past journeys will appear here once you&apos;re signed in.</p>
+        </div>
+        <a class="btn btn-navy" href="#login">Sign in</a>
+      </div>
+
+      <div id="dashboard" style="display:none;">
+        <p class="dash-welcome">Welcome to Himalayan Trails! Here are your journeys.</p>
+        <div id="myBookings" class="booking-list">
+          Loading your bookings...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Account / Profile -->
+  <section class="section account-section" id="login" aria-labelledby="accountTitle">
+    <div class="container account-layout">
+      <div class="account-copy">
+        <p class="kicker kicker-light">Your profile</p>
+        <h2 id="accountTitle">Your Himalayan journey starts here</h2>
+        <p>Sign in or create an account to book packages, track your bookings and register as a partner.</p>
+      </div>
+
+      <div class="auth-box" id="authArea">
+        <h3 id="formTitle">Welcome Back</h3>
+        <p class="intro" id="formIntro">Sign in to your account.</p>
+
+        <form id="authForm" novalidate>
+          <div id="nameField" class="hidden form-field">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email Address</label>
+            <input id="email" type="email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="current-password">
+          </div>
+
+          <button class="btn btn-gold btn-block" id="submitButton" type="submit">Sign In</button>
+        </form>
+
+        <div class="switch">
+          <span id="switchText">Don&apos;t have an account?</span>
+          <button type="button" id="switchButton">Create Account</button>
+        </div>
+
+        <p id="message" class="form-message" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="auth-box" id="accountArea">
+        <div class="account-head">
+          <span class="avatar" aria-hidden="true"><i data-lucide="user-round"></i></span>
+          <div>
+            <h3>You are signed in!</h3>
+            <p class="intro" id="userEmail"></p>
+          </div>
+        </div>
+        <div class="account-links">
+          <a href="#bookings"><i data-lucide="ticket" aria-hidden="true"></i>My Bookings</a>
+          <a href="#packages"><i data-lucide="compass" aria-hidden="true"></i>Explore Packages</a>
+          <a href="#partner-registration"><i data-lucide="handshake" aria-hidden="true"></i>Become a Partner</a>
+        </div>
+        <button class="btn btn-outline btn-block" id="logoutButton" type="button">Logout</button>
+        <p id="accountMessage" class="form-message" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner registration -->
+  <section class="section" id="partner-registration" aria-labelledby="partnerTitle">
+    <div class="container partner-layout">
+      <div class="partner-copy">
+        <p class="kicker">For guides &amp; operators</p>
+        <h2 id="partnerTitle">Become a Himalayan Trails Partner</h2>
+        <p>Register your travel business or individual service. List treks, yatras and camps, and reach travellers looking for authentic Himachal experiences.</p>
+        <ul class="partner-points">
+          <li><i data-lucide="check" aria-hidden="true"></i>Travel agencies, trekking companies and individual guides</li>
+          <li><i data-lucide="check" aria-hidden="true"></i>Every application is reviewed by our admin team</li>
+          <li><i data-lucide="check" aria-hidden="true"></i>Sign in first, then submit the form</li>
+        </ul>
+      </div>
+
+      <form id="partnerForm" class="partner-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="partnerFullName">Full Name</label>
+            <input id="partnerFullName" type="text" required autocomplete="name">
+          </div>
+          <div class="form-field">
+            <label for="partnerBusinessName">Business Name <span class="optional">(if applicable)</span></label>
+            <input id="partnerBusinessName" type="text" autocomplete="organization">
+          </div>
+          <div class="form-field">
+            <label for="partnerBusinessType">Partner Type</label>
+            <select id="partnerBusinessType" required>
+              <option value="">Select type</option>
+              <option value="travel_agency">Travel Agency</option>
+              <option value="trekking_company">Trekking Company</option>
+              <option value="individual">Individual Service Provider</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="partnerService">Service</label>
+            <input id="partnerService" type="text" placeholder="Guide, Driver, Trekking, Camping..." required>
+          </div>
+          <div class="form-field">
+            <label for="partnerState">State</label>
+            <input id="partnerState" type="text" required>
+          </div>
+          <div class="form-field">
+            <label for="partnerDistrict">District</label>
+            <input id="partnerDistrict" type="text" required>
+          </div>
+          <div class="form-field">
+            <label for="partnerRegion">Service Region</label>
+            <input id="partnerRegion" type="text" required>
+          </div>
+          <div class="form-field">
+            <label for="partnerExperience">Experience (Years)</label>
+            <input id="partnerExperience" type="number" min="0" inputmode="numeric" required>
+          </div>
+          <div class="form-field span-2">
+            <label for="partnerDescription">Description</label>
+            <textarea id="partnerDescription" rows="4" required></textarea>
+          </div>
+        </div>
+
+        <button class="btn btn-navy btn-block" type="submit">Submit Partner Registration</button>
+        <p id="partnerMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 </main>
 
-<footer id="contact">
-  <h3>HIMALAYAN <span>TRAILS</span></h3>
-  <p>Explore • Experience • Enlighten</p>
-  <p>Discover the Himalayas with us.</p>
-  <p>© 2026 Himalayan Trails. All rights reserved.</p>
+<footer class="site-footer" id="contact">
+  <div class="container footer-inner">
+    <div>
+      <p class="logo logo-footer"><i data-lucide="mountain-snow" aria-hidden="true"></i><span>HIMALAYAN <b>TRAILS</b></span></p>
+      <p class="footer-tag">Where Every Journey Becomes a Story.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#destinations">Destinations</a>
+      <a href="#packages">Packages</a>
+      <a href="#partner-registration">Partners</a>
+      <a href="#login">Account</a>
+    </nav>
+    <p class="footer-copy">&copy; 2026 Himalayan Trails. All rights reserved.</p>
+  </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Mobile bottom navigation -->
+<nav class="bottom-nav" aria-label="Mobile">
+  <a href="#home" data-nav="home" aria-current="page"><i data-lucide="house" aria-hidden="true"></i><span>Home</span></a>
+  <a href="#packages" data-nav="packages"><i data-lucide="compass" aria-hidden="true"></i><span>Explore</span></a>
+  <a href="#bookings" data-nav="bookings"><i data-lucide="ticket" aria-hidden="true"></i><span>Bookings</span></a>
+  <a href="#login" data-nav="login"><i data-lucide="user-round" aria-hidden="true"></i><span>Profile</span></a>
+</nav>
 
-<script>
-  // Supabase project details
-  const SUPABASE_URL = "https://frehdsmrvfsrmmswcqnh.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_mMMvpGoZfRFUez0nyQpSag_Z7FRD4Pk";
-
-  const authForm = document.getElementById("authForm");
-  const message = document.getElementById("message");
-  const formTitle = document.getElementById("formTitle");
-  const formIntro = document.getElementById("formIntro");
-  const nameField = document.getElementById("nameField");
-  const fullNameInput = document.getElementById("fullName");
-  const submitButton = document.getElementById("submitButton");
-  const switchButton = document.getElementById("switchButton");
-  const switchText = document.getElementById("switchText");
-  const authArea = document.getElementById("authArea");
-  const accountArea = document.getElementById("accountArea");
-  const userEmail = document.getElementById("userEmail");
-  const logoutButton = document.getElementById("logoutButton");
-  const accountMessage = document.getElementById("accountMessage");
-
-  let isSignup = false;
-  let supabaseClient = null;
-  let isBusy = false;
-
-  function showMessage(text) {
-    message.textContent = text;
-  }
-
-  function setFormMode(signupMode) {
-    isSignup = signupMode;
-    authForm.reset();
-    showMessage("");
-
-    nameField.classList.toggle("hidden", !isSignup);
-    fullNameInput.required = isSignup;
-
-    formTitle.textContent = isSignup ? "Create Your Account" : "Welcome Back";
-    formIntro.textContent = isSignup
-      ? "Join Himalayan Trails today."
-      : "Sign in to your account.";
-
-    submitButton.textContent = isSignup ? "Create Account" : "Sign In";
-    switchText.textContent = isSignup
-      ? "Already have an account?"
-      : "Don't have an account?";
-
-    switchButton.textContent = isSignup ? "Sign In" : "Create Account";
-  }
-
-  function setLoggedIn(session) {
-    const loggedIn = !!session;
-
-    authArea.style.display = loggedIn ? "none" : "block";
-    accountArea.style.display = loggedIn ? "block" : "none";
-const dashboard = document.getElementById("dashboard");
-if (dashboard) {
-  dashboard.style.display = loggedIn ? "block" : "none";
-}
-    if (loggedIn) {
-      userEmail.textContent = session.user.email || "Your account";
-    } else {
-      userEmail.textContent = "";
-    }
-  }
-
-  if (!window.supabase) {
-    showMessage("Supabase library could not load. Please refresh the page.");
-  } else if (
-    !SUPABASE_URL.startsWith("https://") ||
-    !SUPABASE_KEY.startsWith("sb_publishable_")
-  ) {
-    showMessage("Please add your Supabase Publishable Key in the code.");
-  } else {
-    supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-    // Check existing login
-    supabaseClient.auth.getSession().then(({ data, error }) => {
-      if (error) {
-        showMessage(error.message);
-        return;
-      }
-      setLoggedIn(data.session);
-    });
-
-    // Login and Signup
-    authForm.addEventListener("submit", async function(event) {
-      event.preventDefault();
-
-      if (isBusy) return;
-
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      const fullName = fullNameInput.value.trim();
-
-      if (!email || !password) {
-        showMessage("Please enter your email and password.");
-        return;
-      }
-
-      if (password.length < 6) {
-        showMessage("Password must be at least 6 characters.");
-        return;
-      }
-
-      if (isSignup && !fullName) {
-        showMessage("Please enter your full name.");
-        return;
-      }
-
-      isBusy = true;
-      submitButton.disabled = true;
-      submitButton.textContent = "Please wait...";
-
-      try {
-        if (isSignup) {
-          const { data, error } = await supabaseClient.auth.signUp({
-            email: email,
-            password: password,
-            options: {
-              data: { full_name: fullName }
-            }
-          });
-
-          if (error) throw error;
-
-          if (data.session) {
-            showMessage("Account created successfully!");
-          } else {
-            showMessage("Account created. Please check your email to confirm it.");
-          }
-        } else {
-          const { error } = await supabaseClient.auth.signInWithPassword({
-            email: email,
-            password: password
-          });
-
-          if (error) throw error;
-
-          showMessage("Login successful!");
-        }
-      } catch (error) {
-        showMessage(error.message || "Something went wrong. Please try again.");
-      } finally {
-        isBusy = false;
-        submitButton.disabled = false;
-        submitButton.textContent = isSignup ? "Create Account" : "Sign In";
-      }
-    });
-
-    // Switch between Login and Signup
-    switchButton.addEventListener("click", function() {
-      setFormMode(!isSignup);
-    });
-
-    // Logout
-    logoutButton.addEventListener("click", async function() {
-      if (isBusy) return;
-
-      isBusy = true;
-      logoutButton.disabled = true;
-      accountMessage.textContent = "Signing out...";
-
-      try {
-        const { error } = await supabaseClient.auth.signOut();
-
-        if (error) throw error;
-
-        accountMessage.textContent = "You have signed out.";
-      } catch (error) {
-        accountMessage.textContent = error.message || "Logout failed.";
-      } finally {
-        isBusy = false;
-        logoutButton.disabled = false;
-      }
-    });
-
-// Partner Registration
-const partnerForm = document.getElementById("partnerForm");
-const partnerMessage = document.getElementById("partnerMessage");
-
-partnerForm.addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  partnerMessage.textContent = "Submitting registration...";
-
-  try {
-    const { data: userData, error: userError } =
-      await supabaseClient.auth.getUser();
-
-    if (userError || !userData.user) {
-      partnerMessage.textContent = "Please sign in first.";
-      return;
-    }
-
-    const { error } = await supabaseClient
-      .from("partners")
-      .insert({
-        user_id: userData.user.id,
-        full_name: document.getElementById("partnerFullName").value.trim(),
-        business_name: document.getElementById("partnerBusinessName").value.trim(),
-        business_type: document.getElementById("partnerBusinessType").value,
-        state: document.getElementById("partnerState").value.trim(),
-        district: document.getElementById("partnerDistrict").value.trim(),
-        service: document.getElementById("partnerService").value.trim(),
-        service_region: document.getElementById("partnerRegion").value.trim(),
-        experience_years: Number(document.getElementById("partnerExperience").value),
-        description: document.getElementById("partnerDescription").value.trim(),
-        status: "pending"
-      });
-
-    if (error) throw error;
-
-    partnerMessage.textContent =
-      "Registration submitted! Waiting for admin approval.";
-
-    partnerForm.reset();
-
-  } catch (error) {
-    partnerMessage.textContent = error.message;
-  }
-});
-    
-    // Keep the page updated when login state changes
-    supabaseClient.auth.onAuthStateChange((event, session) => {
-      setLoggedIn(session);
-    });
-  }
-</script>
-
-  <section id="dashboard" style="display:none; padding:30px;">
-  <h2>My Dashboard</h2>
-  <p>Welcome to Himalayan Trails!</p>
-
-  <h3>My Bookings</h3>
-  <div id="myBookings">
-    Loading your bookings...
+<!-- Package details -->
+<dialog class="pkg-dialog" id="packageDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-inner">
+    <button class="dialog-close" type="button" id="dialogClose" aria-label="Close details">
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+    <img id="dialogImage" alt="" width="1000" height="563">
+    <div class="dialog-body">
+      <p class="badge" id="dialogCategory"></p>
+      <h2 id="dialogTitle"></h2>
+      <p class="pkg-dest" id="dialogDestination"></p>
+      <div class="dialog-facts">
+        <div><span>Duration</span><strong id="dialogDuration"></strong></div>
+        <div><span>Price</span><strong id="dialogPrice"></strong></div>
+      </div>
+      <p id="dialogDescription" class="dialog-desc"></p>
+      <div id="dialogSections"></div>
+    </div>
+    <div class="dialog-footer">
+      <div>
+        <span class="from">Per person</span>
+        <strong id="dialogFooterPrice"></strong>
+      </div>
+      <a class="btn btn-gold" id="dialogCta" href="#login">Sign in to book</a>
+    </div>
   </div>
-</section>
+</dialog>
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/app.js"></script>
 </body>
 </html>
