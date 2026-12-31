@@ -1,0 +1,30 @@
+name: Static frontend checks
+
+on:
+  push:
+    branches:
+      - design/premium-staging-refresh
+  pull_request:
+    branches:
+      - staging
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/js/app.js
+          node --check assets/js/ui.js
+
+      - name: Verify required frontend entry points
+        run: |
+          grep -q 'assets/js/ui.js' index.html
+          grep -q 'packageBookingForm' index.html
+          grep -q 'hero-slide' index.html
