@@ -511,6 +511,7 @@
         cancel.addEventListener("click", () => { bookingForm.hidden = true; bookingButton.hidden = false; });
         bookingForm.append(dateLabel, countLabel, notesLabel, total, submit, cancel);
         bookingButton.addEventListener("click", () => {
+          if (bookingButton.dataset.bookingSubmitted === "true") { window.location.hash = "/account"; return; }
           if (!hasActiveSession) {
             accountMessage.textContent = "Please sign in or create an account before requesting a booking.";
             window.location.hash = "/account";
@@ -554,7 +555,7 @@
             bookingForm.hidden = true;
             bookingButton.hidden = false;
             bookingButton.textContent = "Request sent · View bookings";
-            bookingButton.onclick = () => { window.location.hash = "/account"; };
+            bookingButton.dataset.bookingSubmitted = "true";
             bookingMessage.textContent = "Your request has been sent. Reference: " + booking.id.slice(0, 8).toUpperCase() + ". The partner will review it; no payment has been taken.";
             await loadCustomerBookings(userData.user.id);
           } catch (error) {
