@@ -3,30 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#173b43">
-  <title>Himalayan Trails | Explore • Experience • Enlighten</title>
+  <meta name="theme-color" content="#082B49">
+  <title>HIMALAYAN TRAILS | Where Every Journey Becomes a Story</title>
   <meta name="description" content="Discover Himalayan trekking, mountain adventures and devotional journeys with Himalayan Trails.">
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="./assets/css/styles.css">
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="#home" aria-label="Himalayan Trails home"><span class="brand-mark">H</span><span>HIMALAYAN <b>TRAILS</b><small>EXPLORE • EXPERIENCE • ENLIGHTEN</small></span></a>
+  <a class="brand" href="#home" aria-label="Himalayan Trails home"><span class="brand-mark">H</span><span>HIMALAYAN <b>TRAILS</b><small>WHERE EVERY JOURNEY BECOMES A STORY</small></span></a>
   <nav class="desktop-nav" aria-label="Main navigation">
-    <a href="#home">Home</a><a href="#about">Our Story</a><a href="#destinations">Destinations</a><a href="#tours">Experiences</a><a href="#partner-registration">Partner with us</a><a class="nav-cta" href="#login">Sign in</a>
+    <a href="#home">Home</a><a href="#about">Our Story</a><a href="#destinations">Destinations</a><a href="#tours">Explore</a><a href="#partner-registration">Partner with us</a><a href="#contact">Contact</a><a class="nav-cta" href="#login">Sign in</a>
   </nav>
+  <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="mobile-menu-head"><span>Explore Himalayan Trails</span><button type="button" id="mobileMenuClose" aria-label="Close navigation menu">×</button></div>
+    <a href="#home">Home</a><a href="#about">Our Story</a><a href="#destinations">Destinations</a><a href="#tours">Explore Packages</a><a href="#partner-registration">Partner with us</a><a href="#contact">Contact</a><a href="#login">Sign in / Create account</a>
+  </div>
 </header>
 <main>
-<section class="hero" id="home">
+<section class="hero" id="home" aria-label="Discover Himalayan journeys">
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide is-active" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=90')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2200&q=90')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=2200&q=90')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1609948543911-7f01ff385be5?auto=format&fit=crop&w=2200&q=90')"></div>
+  </div>
   <div class="hero-shade"></div>
   <div class="hero-inner">
-    <p class="eyebrow light">FIND YOUR WAY TO THE MOUNTAINS</p>
-    <h1>Some journeys<br><em>stay with you.</em></h1>
-    <p class="hero-copy">From quiet Himalayan trails to soul-stirring pilgrimages, discover journeys that bring you closer to nature and yourself.</p>
-    <div class="hero-actions"><a class="button button-gold" href="#tours">Explore journeys <span>↗</span></a><a class="text-link light-link" href="#about">Discover our story <span>→</span></a></div>
-    <div class="hero-foot"><span>HIMALAYAN INDIA</span><span class="hero-line"></span><span>YOUR NEXT CHAPTER BEGINS HERE</span></div>
+    <p class="eyebrow light" id="heroEyebrow">CURATED HIMALAYAN EXPERIENCES</p>
+    <h1 id="heroTitle">Discover the Himalayas.<br><em>Experience the extraordinary.</em></h1>
+    <p class="hero-copy" id="heroCopy">From high mountain trails to soul-stirring pilgrimages, find thoughtfully planned journeys shaped by local Himalayan expertise.</p>
+    <div class="hero-actions"><a class="button button-gold" href="#tours">Explore packages <span>↗</span></a><a class="text-link light-link" href="#about">Discover our story <span>→</span></a></div>
+    <div class="hero-foot"><span>HIMALAYAN INDIA</span><span class="hero-line"></span><span>WHERE EVERY JOURNEY BECOMES A STORY</span></div>
   </div>
   <div class="hero-side-note">EXPLORE · EXPERIENCE · ENLIGHTEN</div>
+  <div class="hero-controls" aria-label="Hero slides">
+    <button class="hero-arrow" type="button" data-hero-prev aria-label="Previous slide">←</button>
+    <div class="hero-dots">
+      <button type="button" class="hero-dot is-active" data-hero-dot="0" aria-label="Show slide 1" aria-current="true"></button>
+      <button type="button" class="hero-dot" data-hero-dot="1" aria-label="Show slide 2"></button>
+      <button type="button" class="hero-dot" data-hero-dot="2" aria-label="Show slide 3"></button>
+      <button type="button" class="hero-dot" data-hero-dot="3" aria-label="Show slide 4"></button>
+    </div>
+    <button class="hero-arrow" type="button" data-hero-next aria-label="Next slide">→</button>
+  </div>
 </section>
 <section class="search-band" aria-label="Explore journeys">
   <div class="search-intro"><span class="eyebrow">START EXPLORING</span><h2>Where will you go?</h2></div>
@@ -262,9 +283,9 @@
 </section>
 <section class="contact-section" id="contact"><p class="eyebrow">LET'S GET YOU OUT THERE</p><h2>Have a journey<br><em>in mind?</em></h2><p>Explore our experiences and sign in to get started. Our direct contact and enquiry service will be added once the official contact details and secure enquiry channel are configured.</p><a class="button button-gold" href="#tours">Explore experiences <span>↗</span></a></section>
 </main>
-<footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">H</span><span>HIMALAYAN <b>TRAILS</b><small>EXPLORE • EXPERIENCE • ENLIGHTEN</small></span></a><div class="footer-links"><a href="#about">Our story</a><a href="#destinations">Destinations</a><a href="#tours">Experiences</a><a href="#partner-registration">Partner with us</a><a href="#contact">Contact</a></div><p>Discover the Himalayas with us.</p><small>© 2026 Himalayan Trails. All rights reserved.</small></footer>
+<footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">H</span><span>HIMALAYAN <b>TRAILS</b><small>EXPLORE • EXPERIENCE • ENLIGHTEN</small></span></a><div class="footer-links"><a href="#about">Our story</a><a href="#destinations">Destinations</a><a href="#tours">Experiences</a><a href="#partner-registration">Partner with us</a><a href="#contact">Contact</a></div><p>Discover the Himalayas with us.</p><small>© 2026 HIMALAYAN TRAILS. Where Every Journey Becomes a Story.</small></footer>
 <nav class="mobile-nav" aria-label="Mobile navigation"><a href="#home"><span>⌂</span>Home</a><a href="#tours"><span>⌕</span>Explore</a><a href="#dashboard"><span>▤</span>Bookings</a><a href="#login"><span>○</span>Profile</a></nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./assets/js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./assets/js/app.js"></script><script src="./assets/js/ui.js"></script>
 <script>
 (function(){
  const type=document.getElementById('journeyType'), destination=document.getElementById('journeyDestination'), search=document.getElementById('journeySearch');
