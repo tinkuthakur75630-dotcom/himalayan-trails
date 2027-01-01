@@ -1396,11 +1396,14 @@
     }catch(err){if(requestId!==adminBookingsRequest)return;message.textContent="Could not load bookings: "+(err.message||"check admin access");}
   }
 
+  let tripCompletionReviewToken=0;
   async function loadTripCompletionReviews(){
+    const requestId=++tripCompletionReviewToken;
     const queue=document.getElementById("tripCompletionReviewQueue"),message=document.getElementById("tripCompletionReviewMessage");
     if(!queue||!message||!supabaseClient)return;
     try{
       const {data,error}=await supabaseClient.from("trip_completion_requests").select("id,booking_id,partner_id,completion_notes,evidence_urls,created_at,bookings!inner(travel_date,traveller_count,total_amount,status,packages!inner(title,destination))").eq("status","pending").order("created_at",{ascending:true});
+      if(requestId!==tripCompletionReviewToken)return;
       if(error)throw error;queue.replaceChildren();message.textContent=(data||[]).length+" completion request(s) pending.";
       if(!data?.length){const e=document.createElement("div");e.className="dashboard-empty compact";e.textContent="No trip completion requests pending review.";queue.append(e);return;}
       const pids=[...new Set(data.map(x=>x.partner_id))];const {data:partners,error:pe}=await supabaseClient.from("partners").select("id,business_name,full_name").in("id",pids);if(pe)throw pe;
@@ -1415,7 +1418,7 @@
         [["approved","Verify & complete trip","button-dark"],["rejected","Reject evidence","button-outline"]].forEach(([status,label,cls])=>{const btn=document.createElement("button");btn.type="button";btn.className="button "+cls;btn.textContent=label;btn.addEventListener("click",async()=>{if(reviewButtons.some(item=>item.disabled))return;reviewButtons.forEach(item=>{item.disabled=true;});btn.textContent="Saving…";try{const {error:rpcError}=await supabaseClient.rpc("review_trip_completion",{p_request_id:req.id,p_status:status,p_review_note:null});if(rpcError)throw rpcError;await Promise.all([loadTripCompletionReviews(),loadAdminBookings()]);}catch(err){message.textContent=err.message||"Could not review completion";reviewButtons.forEach((item,index)=>{item.disabled=false;item.textContent=index===0?"Verify & complete trip":"Reject evidence";});}});reviewButtons.push(btn);actions.append(btn);});
         card.append(actions);queue.append(card);
       });
-    }catch(err){message.textContent="Could not load completion reviews: "+(err.message||"check admin access");}
+    }catch(err){if(requestId!==tripCompletionReviewToken)return;message.textContent="Could not load completion reviews: "+(err.message||"check admin access");}
   }
 
   let adminFinanceRequestToken=0;
