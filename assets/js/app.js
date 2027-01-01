@@ -609,6 +609,84 @@
   }
   window.HimalayanTrailsLoadBookingPage = loadBookingPage;
 
+  // Saved tours are kept locally per signed-in customer (or as a guest on this device).
+  function savedToursStorageKey(userId) {
+    return userId ? "ht_saved_tours_" + userId : "ht_saved_tours_guest";
+  }
+  function readSavedTourIds(userId) {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(savedToursStorageKey(userId)) || "[]");
+      return Array.isArray(parsed) ? [...new Set(parsed.filter((id) => typeof id === "string" && id))] : [];
+    } catch (_) { return []; }
+  }
+  function writeSavedTourIds(userId, ids) {
+    try { localStorage.setItem(savedToursStorageKey(userId), JSON.stringify([...new Set(ids)])); return true; }
+    catch (_) { return false; }
+  }
+  function migrateGuestSavedTours(userId) {
+    if (!userId) return;
+    const guestIds = readSavedTourIds(null);
+    if (!guestIds.length) return;
+    writeSavedTourIds(userId, [...readSavedTourIds(userId), ...guestIds]);
+    try { localStorage.removeItem(savedToursStorageKey(null)); } catch (_) {}
+  }
+  async function renderCustomerSavedTours(userId) {
+    const list = document.getElementById("customerSavedToursList");
+    const count = document.getElementById("savedTourCount");
+    if (!list) return;
+    const ids = readSavedTourIds(userId);
+    if (count) count.textContent = String(ids.length);
+    list.replaceChildren();
+    if (!ids.length) {
+      const empty = document.createElement("div");
+      empty.className = "dashboard-empty compact";
+      const title = document.createElement("h4"); title.textContent = "No saved tours yet";
+      const copy = document.createElement("p"); copy.textContent = "Tap Save on any experience to keep it in your shortlist on this device.";
+      const link = document.createElement("a"); link.className = "dashboard-text-link"; link.href = "#/explore"; link.textContent = "Browse tours ↗";
+      empty.append(title, copy, link); list.append(empty); return;
+    }
+    if (!supabaseClient) return;
+    const loading = document.createElement("p"); loading.className = "dashboard-note"; loading.textContent = "Loading your saved tours…"; list.append(loading);
+    try {
+      const { data, error } = await supabaseClient.from("packages")
+        .select("id,title,destination,category,price_per_person,duration_days,cover_image_url")
+        .in("id", ids).eq("status", "approved");
+      if (error) throw error;
+      list.replaceChildren();
+      const packages = data || [];
+      if (!packages.length) {
+        const empty = document.createElement("div"); empty.className = "dashboard-empty compact";
+        empty.textContent = "Your saved tours are no longer available. Explore current experiences to save new ones.";
+        list.append(empty); if (count) count.textContent = "0"; writeSavedTourIds(userId, []); return;
+      }
+      packages.forEach((item) => {
+        const card = document.createElement("article"); card.className = "saved-tour-card";
+        const title = document.createElement("strong"); title.textContent = item.title || "Himalayan journey";
+        const meta = document.createElement("p"); meta.textContent = (item.destination || "Himalayas") + " · " + (item.duration_days || "—") + " day(s) · ₹" + Number(item.price_per_person || 0).toLocaleString("en-IN") + " per person";
+        const actions = document.createElement("div"); actions.className = "saved-tour-actions";
+        const view = document.createElement("a"); view.className = "button button-outline"; view.href = "#/package/" + encodeURIComponent(item.id); view.textContent = "View tour";
+        const remove = document.createElement("button"); remove.type = "button"; remove.className = "button button-outline"; remove.textContent = "Remove";
+        remove.addEventListener("click", () => {
+          writeSavedTourIds(userId, readSavedTourIds(userId).filter((id) => id !== item.id));
+          renderCustomerSavedTours(userId);
+          updatePublicSaveButtons(userId);
+        });
+        actions.append(view, remove); card.append(title, meta, actions); list.append(card);
+      });
+    } catch (_) {
+      list.replaceChildren();
+      const error = document.createElement("p"); error.className = "dashboard-note"; error.textContent = "Your saved tours could not be loaded. Please try again later."; list.append(error);
+    }
+  }
+  function updatePublicSaveButtons(userId) {
+    const ids = new Set(readSavedTourIds(userId));
+    document.querySelectorAll("[data-save-tour-id]").forEach((button) => {
+      const saved = ids.has(button.dataset.saveTourId);
+      button.textContent = saved ? "♥ Saved" : "♡ Save";
+      button.setAttribute("aria-pressed", String(saved));
+    });
+  }
+
   async function loadPublicApprovedPackages() {
     const section = document.getElementById("livePackageSection");
     const grid = document.getElementById("livePackageGrid");
@@ -1436,6 +1514,7 @@
         if (reviewError) throw reviewError;
         reviews = reviewData || [];
       }
+      const bookingById = new Map(bookings.map((booking) => [booking.id, booking]));
       const reviewByBooking = new Map(reviews.map((review) => [review.booking_id, review]));
       if (reviewCount) reviewCount.textContent = String(reviews.length);
       if (reviewList) {
@@ -1444,7 +1523,8 @@
           const row = document.createElement("article");
           row.className = "partner-booking-item";
           const title = document.createElement("strong");
-          title.textContent = "Your review · " + "★".repeat(Math.max(0, Math.min(5, Number(review.rating) || 0)));
+          const relatedBooking = bookingById.get(review.booking_id);
+          title.textContent = (relatedBooking?.packages?.title || "Your trip") + " · " + "★".repeat(Math.max(0, Math.min(5, Number(review.rating) || 0)));
           const status = document.createElement("span");
           status.className = "package-status";
           status.textContent = "Moderation: " + (review.status || "pending");
@@ -1536,7 +1616,9 @@
             event.preventDefault();
             reviewButton.disabled = true;
             reviewMessage.textContent = "Submitting review…";
-            const { error: reviewInsertError } = await supabaseClient.from("reviews").insert({
+            let reviewInsertError = null;
+            try {
+              const result = await supabaseClient.from("reviews").insert({
               booking_id: booking.id,
               customer_id: customerId,
               package_id: booking.package_id,
