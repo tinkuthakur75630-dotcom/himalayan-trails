@@ -368,3 +368,10 @@ body[data-route="home"] .hero-inner{padding-top:clamp(125px,16vh,175px)}
 .package-detail-loading,.package-detail-error{color:var(--muted);font-size:14px}
 .package-details-link{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;text-decoration:none;font-size:10px;padding:10px 13px}
 @media(max-width:760px){.package-detail-content{grid-template-columns:1fr;gap:16px}.package-detail-hero-image{height:260px;grid-row:auto}.package-detail-information{grid-template-columns:1fr}.package-detail-action{grid-column:auto}.package-detail-intro{padding:0}.package-detail-page{padding-top:20px}}
+
+/* Compact public trending cards: details and booking live on the package page. */
+.partner-live-card .experience-info{padding:16px 18px 18px;gap:8px}
+.partner-live-card .experience-info h3{font-size:clamp(19px,2.2vw,24px);line-height:1.25;margin:0}
+.partner-live-card .partner-package-public-meta{font-size:13px;line-height:1.55;margin:0;color:var(--muted);font-weight:600}
+.partner-live-card .package-details-link{display:flex;width:100%;min-height:46px;margin:6px 0 0;padding:10px 14px;font-size:12px;letter-spacing:.06em}
+.partner-live-card .package-detail-accordion,.partner-live-card .package-booking-form,.partner-live-card .package-booking-message,.partner-live-card .package-book-button{display:none!important}
