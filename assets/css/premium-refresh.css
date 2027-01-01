@@ -1009,3 +1009,50 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
  #dashboard .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
  #dashboard #myBookings,#dashboard #myReviews{grid-column:1/-1}
 }
+
+
+/* Partner workspace: responsive operations layout and form ergonomics. */
+#partnerDashboard .partner-dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#partnerDashboard #partnerPackages,#partnerDashboard #partnerBookings{grid-column:1/-1}
+#partnerDashboard .dashboard-panel{min-width:0;overflow-wrap:anywhere}
+#partnerDashboard .dashboard-panel-heading>div{min-width:0}
+#partnerDashboard .dashboard-shortcuts{display:flex;flex-wrap:wrap;gap:8px}
+#partnerDashboard .dashboard-shortcuts a{white-space:nowrap}
+#partnerDashboard .package-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#partnerDashboard .package-form-grid>div{min-width:0}
+#partnerDashboard .partner-package-form input,
+#partnerDashboard .partner-package-form select,
+#partnerDashboard .partner-package-form textarea,
+#partnerDashboard .partner-profile-editor input,
+#partnerDashboard .partner-profile-editor textarea{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#partnerDashboard .partner-package-form>button,
+#partnerDashboard .partner-profile-editor form>button{width:100%;justify-content:center;min-height:42px;margin-top:10px}
+#partnerDashboard .partner-editor-details>summary{display:flex;flex-direction:column;gap:4px;line-height:1.5}
+#partnerDashboard .admin-approval-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0}
+#partnerDashboard .admin-approval-toolbar .dashboard-note{flex:1;min-width:0}
+#partnerDashboard .admin-approval-toolbar button{flex:0 0 auto}
+#partnerDashboard .partner-booking-list{display:grid;gap:10px;min-width:0}
+#partnerDashboard .partner-booking-list>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#partnerDashboard .dashboard-stat{min-width:0}
+#partnerDashboard .dashboard-stat strong{overflow-wrap:anywhere}
+#partnerDashboard #partnerEarningsSummary{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){
+ #partnerDashboard .partner-dashboard-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+ #partnerDashboard #partnerPackages,#partnerDashboard #partnerBookings,
+ #partnerDashboard #partnerTrips,#partnerDashboard #partnerEarnings,#partnerDashboard #partnerProfile{grid-column:1}
+ #partnerDashboard .dashboard-panel{padding:15px!important}
+ #partnerDashboard #partnerPackages,#partnerDashboard #partnerBookings{padding:16px!important}
+ #partnerDashboard .dashboard-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #partnerDashboard .dashboard-shortcuts a{min-width:0;text-align:center;white-space:normal;padding:10px 7px}
+ #partnerDashboard .package-form-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ #partnerDashboard .partner-package-form{padding:0 12px 13px}
+ #partnerDashboard .partner-profile-editor .trip-completion-form{padding:0 12px 13px}
+ #partnerDashboard .admin-approval-toolbar{flex-direction:column;align-items:stretch}
+ #partnerDashboard .admin-approval-toolbar button{width:100%;justify-content:center}
+ #partnerDashboard .dashboard-panel-heading h3{font-size:19px!important}
+ #partnerDashboard .partner-package-list{margin-top:14px}
+}
+@media(min-width:761px) and (max-width:1020px){
+ #partnerDashboard .partner-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ #partnerDashboard #partnerPackages,#partnerDashboard #partnerBookings{grid-column:1/-1}
+}
