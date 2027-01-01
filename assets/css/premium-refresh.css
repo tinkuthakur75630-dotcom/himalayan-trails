@@ -588,6 +588,44 @@ body[data-route="explore"] .journey-more-filters label{min-width:150px}
 }
 @media(max-width:380px){.booking-form-grid{grid-template-columns:1fr}.booking-field-wide{grid-column:auto}}
 
+/* Extra compact booking layout */
+.booking-page{padding-bottom:56px}
+.booking-page-heading{margin:10px 0 14px}
+.booking-page-heading h1{font-size:clamp(28px,3.5vw,38px);margin:3px 0 6px}
+.booking-page-heading>p:last-child{font-size:12px;line-height:1.45;max-width:560px}
+.booking-page-grid{gap:12px}
+.booking-enquiry-form,.booking-summary-panel{padding:14px}
+.booking-enquiry-form h2{font-size:17px;margin-bottom:9px}
+.booking-form-grid{gap:8px 10px}
+.booking-enquiry-form .booking-field label{margin:0 0 4px;font-size:10px}
+.booking-enquiry-form .booking-field input,.booking-enquiry-form .booking-field select{min-height:36px;padding:7px 9px;font-size:12px}
+.booking-contact-details,.booking-extra-details{margin-top:10px;border:1px solid #e7e9ec;border-radius:8px;padding:0 11px}
+.booking-contact-details summary,.booking-extra-details summary{cursor:pointer;list-style:none;padding:10px 0;font-size:12px;font-weight:700;color:var(--navy,#102b46)}
+.booking-contact-details summary::-webkit-details-marker{display:none}
+.booking-contact-details summary:after{content:"+";float:right;color:var(--gold)}
+.booking-contact-details[open] summary:after{content:"−"}
+.booking-contact-details summary span{font-weight:500;color:var(--muted)}
+.booking-contact-grid{padding:0 0 10px}
+.booking-enquiry-form button{margin-top:12px;min-height:42px}
+.booking-disclaimer{font-size:10px;margin-top:9px}
+.booking-summary-panel{position:static}
+.booking-summary-image{height:105px;margin:7px 0}
+.booking-summary-panel h2{font-size:17px;margin:5px 0}
+.booking-summary-panel p{font-size:11px;margin:5px 0}
+.booking-summary-meta{padding:8px}
+@media(max-width:760px){
+ .booking-page{padding:16px 13px 72px}
+ .booking-page-heading{margin:8px 0 12px}
+ .booking-page-heading h1{font-size:29px}
+ .booking-page-grid{gap:10px}
+ .booking-summary-panel{grid-row:1;padding:11px}
+ .booking-enquiry-form{grid-row:2;padding:13px}
+ .booking-summary-image{height:82px;object-fit:cover}
+ .booking-form-grid{gap:8px}
+ .booking-enquiry-form .booking-field input,.booking-enquiry-form .booking-field select{min-height:38px}
+}
+@media(max-width:380px){.booking-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-field-wide{grid-column:1/-1}}
+
 /* Clear path for returning partners */
 .partner-existing-login{margin:12px 0 16px;padding:11px 13px;border:1px solid rgba(198,154,69,.35);border-radius:8px;background:#fbfaf7;color:var(--navy,#102b46);font-size:12px;line-height:1.55}
 .partner-existing-login a{color:var(--navy,#102b46);font-weight:700;text-decoration:underline;text-underline-offset:3px}
