@@ -86,9 +86,15 @@
           <div class="booking-field"><label for="bookingTravelDate">Travel date</label><input id="bookingTravelDate" type="date" required></div>
           <div class="booking-field"><label for="bookingTravellerCount">Travellers</label><input id="bookingTravellerCount" type="number" min="1" max="30" value="1" required></div>
           <div class="booking-field booking-field-wide"><label for="bookingPickup">Pickup point</label><select id="bookingPickup" required><option value="">Choose pickup point</option><option value="At destination">At destination</option><option value="Shimla">Shimla (additional charges may apply)</option><option value="Other">Other / discuss with partner</option></select></div>
-          <div class="booking-field"><label for="bookingContactName">Your name</label><input id="bookingContactName" type="text" maxlength="120" autocomplete="name" required></div>
-          <div class="booking-field"><label for="bookingContactPhone">Contact number</label><input id="bookingContactPhone" type="tel" maxlength="20" autocomplete="tel" required></div>
-          <div class="booking-field booking-field-wide"><label for="bookingContactEmail">Email address</label><input id="bookingContactEmail" type="email" maxlength="254" autocomplete="email" required></div>
+        </div>
+        <details class="booking-contact-details">
+          <summary>Contact details <span>· required</span></summary>
+          <div class="booking-form-grid booking-contact-grid">
+            <div class="booking-field"><label for="bookingContactName">Your name</label><input id="bookingContactName" type="text" maxlength="120" autocomplete="name" required></div>
+            <div class="booking-field"><label for="bookingContactPhone">Contact number</label><input id="bookingContactPhone" type="tel" maxlength="20" autocomplete="tel" required></div>
+            <div class="booking-field booking-field-wide"><label for="bookingContactEmail">Email address</label><input id="bookingContactEmail" type="email" maxlength="254" autocomplete="email" required></div>
+          </div>
+        </details>
         </div>
         <details class="booking-extra-details"><summary>+ Add special requests <span>(optional)</span></summary><label for="bookingExtraNotes">Anything else we should know?</label><textarea id="bookingExtraNotes" rows="2" maxlength="1500" placeholder="Pickup preferences or other trip requirements"></textarea></details>
         <button class="button button-gold" type="submit">Continue to sign in ↗</button>
