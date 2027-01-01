@@ -416,6 +416,53 @@
 
 
 
+  async function loadPublicPackageDetails(packageId) {
+    const content = document.getElementById("packageDetailContent");
+    if (!content || !packageId || !supabaseClient) return;
+    content.replaceChildren();
+    const loading = document.createElement("p");
+    loading.className = "package-detail-loading";
+    loading.textContent = "Loading journey details…";
+    content.append(loading);
+    try {
+      const { data: item, error } = await supabaseClient
+        .from("packages")
+        .select("id, title, destination, category, price_per_person, duration_days, description, itinerary, inclusions, exclusions, cover_image_url")
+        .eq("id", packageId)
+        .eq("status", "approved")
+        .maybeSingle();
+      if (error) throw error;
+      if (!item) throw new Error("This journey is unavailable or is no longer published.");
+      content.replaceChildren();
+      const image = document.createElement("img");
+      image.className = "package-detail-hero-image";
+      image.src = item.cover_image_url && /^https?:\/\//i.test(item.cover_image_url) ? item.cover_image_url : "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85";
+      image.alt = item.title || "Himalayan journey";
+      image.loading = "eager";
+      const intro = document.createElement("div"); intro.className = "package-detail-intro";
+      const eyebrow = document.createElement("p"); eyebrow.className = "eyebrow"; eyebrow.textContent = item.category || "HIMALAYAN EXPERIENCE";
+      const heading = document.createElement("h1"); heading.textContent = item.title || "Himalayan journey";
+      const destination = document.createElement("p"); destination.className = "package-detail-destination"; destination.textContent = item.destination || "Himalayas";
+      const summary = document.createElement("p"); summary.className = "package-detail-summary"; summary.textContent = item.description || "Explore this journey with Himalayan Trails.";
+      const meta = document.createElement("div"); meta.className = "package-detail-meta";
+      [String(item.duration_days || "—") + " day(s)", "₹" + Number(item.price_per_person || 0).toLocaleString("en-IN") + " per person"].forEach(value => { const chip = document.createElement("span"); chip.textContent = value; meta.append(chip); });
+      intro.append(eyebrow, heading, destination, summary, meta);
+      const grid = document.createElement("div"); grid.className = "package-detail-information";
+      const addInfo = (label, value) => { if (!value || !String(value).trim()) return; const panel = document.createElement("section"); panel.className = "package-detail-panel"; const title = document.createElement("h2"); title.textContent = label; const text = document.createElement("p"); text.textContent = value; text.style.whiteSpace = "pre-line"; panel.append(title, text); grid.append(panel); };
+      addInfo("Your itinerary", item.itinerary);
+      addInfo("What's included", item.inclusions);
+      addInfo("What's not included", item.exclusions);
+      const action = document.createElement("a"); action.className = "button button-gold package-detail-action"; action.href = "#/explore"; action.textContent = "Back to packages to request booking";
+      content.append(image, intro, grid, action);
+    } catch (error) {
+      content.replaceChildren();
+      const message = document.createElement("p"); message.className = "package-detail-error"; message.textContent = error.message || "Could not load this journey. Please try again.";
+      const back = document.createElement("a"); back.href = "#/explore"; back.textContent = "Back to journeys";
+      content.append(message, back);
+    }
+  }
+  window.HimalayanTrailsLoadPackageDetails = loadPublicPackageDetails;
+
   async function loadPublicApprovedPackages() {
     const section = document.getElementById("livePackageSection");
     const grid = document.getElementById("livePackageGrid");
@@ -460,7 +507,12 @@
         const destination = document.createElement("p");
         destination.textContent = item.destination;
         const description = document.createElement("p");
+        description.className = "package-short-description";
         description.textContent = item.description;
+        const detailsLink = document.createElement("a");
+        detailsLink.className = "button button-outline package-details-link";
+        detailsLink.href = "#/package/" + encodeURIComponent(item.id);
+        detailsLink.textContent = "View package details";
         const detailValues = [
           ["Full itinerary", item.itinerary],
           ["What's included", item.inclusions],
@@ -592,7 +644,7 @@
             submit.textContent = "Send booking request";
           }
         });
-        info.append(title, destination, description);
+        info.append(title, destination, description, detailsLink);
         if (detailPanel) info.append(detailPanel);
         info.append(meta, bookingButton, bookingForm, bookingMessage);
         card.append(photo, info);
