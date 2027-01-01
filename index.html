@@ -79,6 +79,12 @@
   <div class="booking-page-wrap">
     <a class="package-detail-back" href="#/explore">← Back to journeys</a>
     <div class="booking-page-heading"><p class="eyebrow">YOUR NEXT HIMALAYAN STORY</p><h1>Plan your <em>journey.</em></h1><p>Share your preferred date and travel details. The partner must confirm availability and any additional charges before a booking is final.</p></div>
+    <nav class="booking-role-options" aria-label="Choose account type">
+      <a class="booking-role-option booking-role-customer" href="#bookingEnquiryForm" aria-current="page"><strong>Customer</strong><span>Continue with trip details</span></a>
+      <a class="booking-role-option" href="#/account"><strong>Existing Partner</strong><span>Partner sign in</span></a>
+      <a class="booking-role-option booking-role-admin" href="#/account"><strong>Admin</strong><span>Authorized admin sign in</span></a>
+      <a class="booking-role-option" href="#/partner"><strong>New Partner</strong><span>Register your services</span></a>
+    </nav>
     <div class="booking-page-grid">
       <form id="bookingEnquiryForm" class="booking-enquiry-form">
         <h2>Booking details</h2>
@@ -95,7 +101,6 @@
             <div class="booking-field booking-field-wide"><label for="bookingContactEmail">Email address</label><input id="bookingContactEmail" type="email" maxlength="254" autocomplete="email" required></div>
           </div>
         </details>
-        </div>
         <details class="booking-extra-details"><summary>+ Add special requests <span>(optional)</span></summary><label for="bookingExtraNotes">Anything else we should know?</label><textarea id="bookingExtraNotes" rows="2" maxlength="1500" placeholder="Pickup preferences or other trip requirements"></textarea></details>
         <button class="button button-gold" type="submit">Continue to sign in ↗</button>
         <p id="bookingEnquiryStatus" role="status" aria-live="polite"></p>
