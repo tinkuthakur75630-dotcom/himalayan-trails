@@ -1097,3 +1097,10 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
  #adminDashboard .admin-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
  #adminDashboard #adminApprovals,#adminDashboard #adminBookings,#adminDashboard #adminFinance{grid-column:1/-1}
 }
+
+/* Tablet navigation: keep a working menu visible while desktop links are collapsed. */
+@media(min-width:641px) and (max-width:760px){
+ .site-header{position:sticky;top:0;z-index:31}
+ .mobile-menu-toggle{display:flex;position:absolute;right:16px;top:13px}
+ .mobile-menu{top:68px}
+}
