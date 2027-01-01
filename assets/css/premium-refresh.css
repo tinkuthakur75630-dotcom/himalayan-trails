@@ -1132,3 +1132,9 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
  body[data-route="explore"] section#search .search-fields button{grid-column:1/-1!important;width:100%!important;min-width:0}
  body[data-route="explore"] .journey-more-filters{grid-column:1/-1!important;min-width:0}
 }
+
+/* Forms: include control padding inside the available mobile column width. */
+.partner-form-wrap input,.partner-form-wrap select,.partner-form-wrap textarea,
+.public-enquiry-form input,.public-enquiry-form select,.public-enquiry-form textarea{
+ box-sizing:border-box;max-width:100%;min-width:0;
+}
