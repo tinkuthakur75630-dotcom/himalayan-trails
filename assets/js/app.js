@@ -2108,115 +2108,105 @@
 const partnerForm = document.getElementById("partnerForm");
 const partnerMessage = document.getElementById("partnerMessage");
 
-const partnerSubmitButton = partnerForm.querySelector('button[type="submit"]');
+if (partnerForm) {
+  const partnerSubmitButton = partnerForm.querySelector('button[type="submit"]');
+  const originalPartnerButtonText = partnerSubmitButton?.textContent || "Submit interest ↗";
+  partnerForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    if (isPartnerSubmitting) return;
 
-partnerForm.addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  if (isPartnerSubmitting) return;
-
-  const phoneInput = document.getElementById("partnerPhone");
-  const experienceInput = document.getElementById("partnerExperience");
-  const phoneDigits = (phoneInput?.value || "").replace(/\D/g, "");
-  const experienceValue = Number(experienceInput?.value);
-
-  if (phoneDigits.length < 7 || phoneDigits.length > 15) {
-    partnerMessage.textContent = "Please enter a valid phone number with 7 to 15 digits.";
-    phoneInput?.focus();
-    return;
-  }
-
-  if (!Number.isInteger(experienceValue) || experienceValue < 0) {
-    partnerMessage.textContent = "Please enter experience as a whole number of years (0 or more).";
-    experienceInput?.focus();
-    return;
-  }
-
-  isPartnerSubmitting = true;
-  if (partnerSubmitButton) {
-    partnerSubmitButton.disabled = true;
-    partnerSubmitButton.textContent = "Submitting...";
-  }
-  partnerMessage.textContent = "Submitting registration...";
-
-  try {
-    if (!supabaseClient) {
-      throw new Error("Registration service is unavailable. Please try again later.");
+    const field = (id) => document.getElementById(id);
+    const phoneInput = field("partnerPhone");
+    const experienceInput = field("partnerExperience");
+    const phoneDigits = (phoneInput?.value || "").replace(/\\D/g, "");
+    const experienceRaw = experienceInput?.value.trim() || "";
+    const experienceValue = Number(experienceRaw);
+    const requiredValues = ["partnerFullName","partnerBusinessType","partnerState","partnerDistrict","partnerService","partnerRegion","partnerDescription"]
+      .map((id) => field(id)?.value.trim() || "");
+    const missingIndex = requiredValues.findIndex((value) => !value);
+    if (missingIndex !== -1) {
+      partnerMessage.textContent = "Please complete all required fields.";
+      const ids = ["partnerFullName","partnerBusinessType","partnerState","partnerDistrict","partnerService","partnerRegion","partnerDescription"];
+      field(ids[missingIndex])?.focus();
+      return;
     }
-
-    const { data: userData, error: userError } =
-      await supabaseClient.auth.getUser();
-
-    if (userError || !userData.user) {
-      partnerMessage.textContent = "Please sign in first.";
+    if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+      partnerMessage.textContent = "Please enter a valid phone number with 7 to 15 digits.";
+      phoneInput?.focus();
+      return;
+    }
+    if (!experienceRaw || !Number.isInteger(experienceValue) || experienceValue < 0) {
+      partnerMessage.textContent = "Please enter experience as a whole number of years (0 or more).";
+      experienceInput?.focus();
+      return;
+    }
+    const services = (field("partnerService")?.value || "")
+      .split(",").map((service) => service.trim()).filter(Boolean);
+    if (!services.length) {
+      partnerMessage.textContent = "Please enter at least one service.";
+      field("partnerService")?.focus();
       return;
     }
 
-    const services = document.getElementById("partnerService").value
-      .split(",")
-      .map(service => service.trim())
-      .filter(Boolean);
-
-    if (services.length === 0) {
-      throw new Error("Please enter at least one service.");
-    }
-
-    const partnerDetails = {
-      full_name: document.getElementById("partnerFullName").value.trim(),
-      phone: document.getElementById("partnerPhone").value.trim(),
-      business_name: document.getElementById("partnerBusinessName").value.trim(),
-      business_type: document.getElementById("partnerBusinessType").value,
-      state: document.getElementById("partnerState").value.trim(),
-      district: document.getElementById("partnerDistrict").value.trim(),
-      services: services,
-      service_region: document.getElementById("partnerRegion").value.trim(),
-      experience_years: Number(document.getElementById("partnerExperience").value),
-      description: document.getElementById("partnerDescription").value.trim()
-    };
-
-    const { data: existingPartner, error: lookupError } = await supabaseClient
-      .from("partners")
-      .select("id")
-      .eq("user_id", userData.user.id)
-      .maybeSingle();
-
-    if (lookupError) throw lookupError;
-
-    if (existingPartner) {
-      const { error } = await supabaseClient
-        .from("partners")
-        .update(partnerDetails)
-        .eq("id", existingPartner.id);
-      if (error) throw error;
-    } else {
-      const { error } = await supabaseClient
-        .from("partners")
-        .insert({
-          ...partnerDetails,
-          user_id: userData.user.id,
-          status: "pending"
-        });
-      if (error) throw error;
-    }
-
-    partnerMessage.textContent =
-      "Registration submitted! Waiting for admin approval.";
-
-    partnerForm.reset();
-    const { data: sessionData } = await supabaseClient.auth.getSession();
-    await syncDashboardAccess(sessionData.session);
-
-  } catch (error) {
-    partnerMessage.textContent = error.message || "Registration failed. Please try again.";
-  } finally {
-    isPartnerSubmitting = false;
+    isPartnerSubmitting = true;
     if (partnerSubmitButton) {
-      partnerSubmitButton.disabled = false;
-      partnerSubmitButton.textContent = "Submit Partner Registration";
+      partnerSubmitButton.disabled = true;
+      partnerSubmitButton.textContent = "Submitting…";
     }
-  }
-});
-    
+    partnerMessage.textContent = "Submitting registration…";
+
+    try {
+      if (!supabaseClient) throw new Error("Registration service is unavailable. Please try again later.");
+      const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+      if (userError || !userData.user) {
+        partnerMessage.textContent = "Please sign in first.";
+        return;
+      }
+
+      const partnerDetails = {
+        full_name: field("partnerFullName").value.trim(),
+        phone: phoneInput.value.trim(),
+        business_name: field("partnerBusinessName").value.trim(),
+        business_type: field("partnerBusinessType").value,
+        state: field("partnerState").value.trim(),
+        district: field("partnerDistrict").value.trim(),
+        services,
+        service_region: field("partnerRegion").value.trim(),
+        experience_years: experienceValue,
+        description: field("partnerDescription").value.trim()
+      };
+
+      const { data: existingPartner, error: lookupError } = await supabaseClient
+        .from("partners").select("id").eq("user_id", userData.user.id).maybeSingle();
+      if (lookupError) throw lookupError;
+
+      if (existingPartner) {
+        const { error } = await supabaseClient.from("partners").update(partnerDetails).eq("id", existingPartner.id);
+        if (error) throw error;
+      } else {
+        const { error } = await supabaseClient.from("partners").insert({
+          ...partnerDetails, user_id: userData.user.id, status: "pending"
+        });
+        if (error) throw error;
+      }
+
+      partnerMessage.textContent = "Registration submitted! Waiting for admin approval.";
+      partnerForm.reset();
+      const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+      if (sessionError) throw sessionError;
+      await syncDashboardAccess(sessionData.session);
+    } catch (error) {
+      partnerMessage.textContent = "Registration could not be submitted. Please try again.";
+    } finally {
+      isPartnerSubmitting = false;
+      if (partnerSubmitButton) {
+        partnerSubmitButton.disabled = false;
+        partnerSubmitButton.textContent = originalPartnerButtonText;
+      }
+    }
+  });
+}
+
     const refreshPartnerBookings = document.getElementById("refreshPartnerBookings");
     if (refreshPartnerBookings) {
       refreshPartnerBookings.addEventListener("click", () => {
