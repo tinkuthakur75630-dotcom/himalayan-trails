@@ -1909,10 +1909,12 @@
     // Check existing login
     supabaseClient.auth.getSession().then(({ data, error }) => {
       if (error) {
-        showMessage(error.message);
+        showMessage(error.message || "Could not check your sign-in status. Please refresh and try again.");
         return;
       }
       setLoggedIn(data.session);
+    }).catch((error) => {
+      showMessage(error?.message || "Could not check your sign-in status. Please refresh and try again.");
     });
 
     const refreshEditRequests = document.getElementById("refreshPackageEditRequests");
