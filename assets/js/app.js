@@ -472,18 +472,22 @@
         .from("packages")
         .select("id, title, destination, category, price_per_person, duration_days, cover_image_url")
         .eq("status", "approved")
-        .order("created_at", { ascending: false })
-        .limit(4);
+        .order("created_at", { ascending: false });
       if (error) throw error;
       grid.replaceChildren();
       if (!data || data.length === 0) {
-        section.hidden = true;
+        section.hidden = false;
+        const message = document.getElementById("packageResultsMessage");
+        if (message) message.textContent = "No approved packages are available yet. Please check back soon.";
         return;
       }
       data.forEach((item) => {
         const card = document.createElement("article");
         card.className = "experience-card partner-live-card";
         const categoryKey = String(item.category || "").toLowerCase().replace(/[_-]+/g, " ");
+        card.dataset.destination = String(item.destination || "").toLowerCase();
+        card.dataset.price = String(Number(item.price_per_person || 0));
+        card.dataset.duration = String(Number(item.duration_days || 0));
         card.dataset.category = /trek/.test(categoryKey) ? "trekking"
           : /(yatra|pilgrim|devotional|religious)/.test(categoryKey) ? "devotional"
           : /camp/.test(categoryKey) ? "camping"
