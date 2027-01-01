@@ -560,13 +560,6 @@
       const localToday = String(today.getFullYear()) + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
       travelDateField.min = localToday;
     }
-    if (!form.dataset.contactValidationBound) {
-      form.addEventListener("invalid", (event) => {
-        const contactSection = event.target.closest(".booking-contact-details");
-        if (contactSection) contactSection.open = true;
-      }, true);
-      form.dataset.contactValidationBound = "true";
-    }
     summary.textContent = "Loading package…";
     try {
       const { data: item, error } = await supabaseClient.from("packages")
