@@ -147,8 +147,12 @@
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">ACCOUNT DETAILS</p><h3>My Profile</h3></div><span class="dashboard-mini-icon" aria-hidden="true">○</span></div>
         <div class="profile-line"><span>Email address</span><strong id="dashboardEmail">—</strong></div>
         <div class="profile-line"><span>Account type</span><strong>Customer</strong></div>
-        <div class="profile-line"><span>Profile editing</span><strong>Coming soon</strong></div>
-        <p class="dashboard-note">Your account details are shown here. Secure profile editing will be enabled after the profile service is connected.</p>
+        <form id="customerProfileForm" class="trip-completion-form">
+          <label for="customerProfileName">Full name</label><input id="customerProfileName" type="text" maxlength="120" autocomplete="name" required>
+          <label for="customerProfilePhone">Mobile number</label><input id="customerProfilePhone" type="tel" maxlength="20" autocomplete="tel" placeholder="+91">
+          <button class="button button-dark" type="submit">Save profile</button>
+          <p id="customerProfileMessage" class="dashboard-note" role="status" aria-live="polite">Your profile details are private to your account.</p>
+        </form>
       </article>
       <article class="dashboard-panel dashboard-secondary-panel" id="savedTours">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">YOUR SHORTLIST</p><h3>Saved Tours</h3></div><span class="dashboard-mini-icon" aria-hidden="true">♡</span></div>
@@ -277,14 +281,20 @@
       </article>
       <article class="dashboard-panel" id="adminSupport">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">CUSTOMER EXPERIENCE</p><h3>Reviews & Support</h3></div><span class="dashboard-mini-icon" aria-hidden="true">✧</span></div>
-        <div class="dashboard-empty compact"><h4>Support workspace is not connected</h4><p>Moderate reviews and manage customer enquiries, complaints and resolution notes with appropriate access controls.</p></div>
+        <div class="admin-approval-toolbar"><h4>Customer enquiries</h4><button class="button button-outline" id="refreshAdminSupport" type="button">Refresh inbox</button></div>
+        <p id="adminEnquiriesMessage" class="dashboard-note" role="status" aria-live="polite">Loading customer enquiries…</p>
+        <div id="adminEnquiriesList" class="partner-approval-queue"></div>
+        <div class="admin-package-approval"><div class="admin-approval-toolbar"><h4>Review moderation</h4><button class="button button-outline" id="refreshAdminReviews" type="button">Refresh reviews</button></div>
+          <p id="adminReviewsMessage" class="dashboard-note" role="status" aria-live="polite">Loading submitted reviews…</p>
+          <div id="adminReviewsList" class="partner-approval-queue"></div>
+        </div>
       </article>
       <article class="dashboard-panel" id="adminSecurity">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">PLATFORM HEALTH</p><h3>Security & Reports</h3></div><span class="dashboard-mini-icon" aria-hidden="true">⌑</span></div>
-        <div class="profile-line"><span>Security event log</span><strong>Not connected</strong></div>
-        <div class="profile-line"><span>Admin action history</span><strong>Not connected</strong></div>
-        <div class="profile-line"><span>Operational reports</span><strong>Not connected</strong></div>
-        <p class="dashboard-note">Admin access must be assigned only through a trusted, server-controlled process. Sensitive actions should be logged; admin status must never come from public signup or browser-controlled metadata.</p>
+        <div class="admin-approval-toolbar"><h4>Recent admin actions</h4><button class="button button-outline" id="refreshAdminAuditLog" type="button">Refresh log</button></div>
+        <p id="adminAuditLogMessage" class="dashboard-note" role="status" aria-live="polite">Loading recent admin actions…</p>
+        <div id="adminAuditLogList" class="partner-approval-queue"></div>
+        <p class="dashboard-note">Admin access is role-verified. This history shows actions recorded by the application; it is not a replacement for Supabase platform security logs.</p>
       </article>
     </div>
     <p class="dashboard-footnote">Partner and package approvals, booking status, trip completion review, commission settings and payout tracking are connected. Payment gateway and automatic transfers are not enabled.</p>
