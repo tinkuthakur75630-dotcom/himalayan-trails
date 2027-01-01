@@ -103,12 +103,16 @@
 </section>
 <section class="trust-strip" id="trust"><div><strong>01</strong><span>Journeys with meaning</span></div><div><strong>02</strong><span>Local mountain experiences</span></div><div><strong>03</strong><span>Thoughtful trip planning</span></div><div><strong>04</strong><span>Made for every traveller</span></div></section>
 <section class="destinations-section" id="destinations">
-  <div class="section-heading"><div><p class="eyebrow">THE MOUNTAINS ARE MANY</p><h2>Explore <em>destinations.</em></h2></div><p>Explore landscapes, cultures and sacred places across the Himalayas.</p></div>
+  <div class="section-heading"><div><p class="eyebrow">THE MOUNTAINS ARE MANY</p><h2>Explore <em>destinations.</em></h2></div><p>From familiar hill towns to sacred high-altitude trails, discover places across Himachal Pradesh.</p></div>
   <div class="destination-grid">
-    <a class="destination-card destination-large" href="#/explore"><img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=85" alt="Himalayan mountain valley" loading="lazy"><span class="destination-overlay"><small>HIMACHAL PRADESH</small><b>Into the high mountains</b><i>Explore journeys ↗</i></span></a>
-    <a class="destination-card" href="#/explore"><img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=85" alt="Mountain village in the Himalayas" loading="lazy"><span class="destination-overlay"><small>UTTARAKHAND</small><b>Where the soul finds quiet</b><i>Explore journeys ↗</i></span></a>
-    <a class="destination-card" href="#/explore"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85" alt="Dramatic alpine mountain landscape" loading="lazy"><span class="destination-overlay"><small>HIMALAYAN ESCAPES</small><b>Take the scenic route</b><i>Explore journeys ↗</i></span></a>
+    <a class="destination-card destination-large" href="#/explore" data-destination-filter="Shimla"><img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=85" alt="Himalayan mountain landscape near Shimla" loading="lazy"><span class="destination-overlay"><small>HIMACHAL PRADESH</small><b>Shimla</b><i>Explore journeys ↗</i></span></a>
+    <a class="destination-card" href="#/explore" data-destination-filter="Manali"><img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=85" alt="Mountain village landscape near Manali" loading="lazy"><span class="destination-overlay"><small>KULLU DISTRICT</small><b>Manali</b><i>Explore journeys ↗</i></span></a>
+    <a class="destination-card" href="#/explore" data-destination-filter="Kasol"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85" alt="Mountain valley landscape near Kasol" loading="lazy"><span class="destination-overlay"><small>PARVATI VALLEY</small><b>Kasol</b><i>Explore journeys ↗</i></span></a>
+    <a class="destination-card" href="#/explore" data-destination-filter="Triund"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Snow-covered mountain peaks near Triund" loading="lazy"><span class="destination-overlay"><small>DHARAMSHALA REGION</small><b>Triund</b><i>Explore journeys ↗</i></span></a>
+    <a class="destination-card" href="#/explore" data-destination-filter="Kinner Kailash"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="High Himalayan mountain scenery" loading="lazy"><span class="destination-overlay"><small>KINNAUR</small><b>Kinner Kailash</b><i>Explore journeys ↗</i></span></a>
+    <a class="destination-card" href="#/explore" data-destination-filter="Manimahesh"><img src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=900&q=85" alt="Himalayan mountain range near Manimahesh" loading="lazy"><span class="destination-overlay"><small>CHAMBA</small><b>Manimahesh</b><i>Explore journeys ↗</i></span></a>
   </div>
+  <p class="destination-footnote">Package availability varies by season. Select a destination to see matching approved packages, when available.</p>
 </section>
 <section class="why-section compact-info-section" id="why"><div class="why-heading"><p class="eyebrow">THE TRAIL DIFFERENCE</p><h2>Why Choose <em>Himalayan Trails?</em></h2></div><div class="why-list"><div><b>01</b><h3>Local experiences</h3><p>Discover journeys shaped by local knowledge.</p></div><div><b>02</b><h3>Clear information</h3><p>Understand your trip before you book.</p></div><div><b>03</b><h3>More choice</h3><p>Trekking, yatras, camping and adventures.</p></div></div></section>
 <section class="how-section compact-info-section" id="how-it-works"><div class="how-heading"><p class="eyebrow">A SIMPLE WAY TO BEGIN</p><h2>How It <em>Works</em></h2></div><div class="how-steps"><div><b>01</b><strong>Choose a journey</strong></div><span aria-hidden="true">→</span><div><b>02</b><strong>Select a package</strong></div><span aria-hidden="true">→</span><div><b>03</b><strong>Book your trip</strong></div><span aria-hidden="true">→</span><div><b>04</b><strong>Enjoy the Himalayas</strong></div></div></section>
@@ -509,6 +513,14 @@
       event.preventDefault();
       if(type) type.value=link.dataset.exploreCategory||"all";
       if(destination) destination.value="";
+      search?.click();
+    });
+  });
+  document.querySelectorAll("[data-destination-filter]").forEach(link=>{
+    link.addEventListener("click",event=>{
+      event.preventDefault();
+      if(type) type.value="all";
+      if(destination) destination.value=link.dataset.destinationFilter||"";
       search?.click();
     });
   });
