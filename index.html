@@ -459,7 +459,9 @@
   function applyRoute(){
     const raw=decodeURIComponent(window.location.hash.slice(1));
     const isRoute=raw.startsWith("/");
-    const route=(isRoute?raw.slice(1).split(/[?&]/)[0]:"home")||"home";
+    const routeParts=isRoute?raw.slice(1).split(/[?&]/)[0].split("/"):[ "home" ];
+    const route=(routeParts[0]||"home");
+    const accountTarget=isRoute&&route==="account"?routeParts[1]||null:null;
     const anchor=!isRoute&&raw?raw:null;
     const anchorTarget=anchor?document.getElementById(anchor):null;
     const anchorSection=anchorTarget?.closest("main > section");
@@ -472,9 +474,11 @@
     pageSections.forEach(section=>{section.hidden=!routeMap[active].includes(section.id);});
     document.body.dataset.route=active;
     const accountNavLinks=Array.from(document.querySelectorAll(".mobile-bottom-nav a[data-account-target]"));
-    const requestedAccountTarget=accountNavLinks.some(link=>link.dataset.accountTarget===anchor)
-      ? anchor
-      : accountNavLinks[0]?.dataset.accountTarget;
+    const requestedAccountTarget=accountNavLinks.some(link=>link.dataset.accountTarget===accountTarget)
+      ? accountTarget
+      : accountNavLinks.some(link=>link.dataset.accountTarget===anchor)
+        ? anchor
+        : accountNavLinks[0]?.dataset.accountTarget;
     document.querySelectorAll("[data-route-link], [data-mobile-route]").forEach(link=>{
       let selected=(link.dataset.routeLink||link.dataset.mobileRoute)===active;
       if(link.dataset.accountTarget&&active==="account"){
@@ -487,8 +491,13 @@
     document.title=titles[active]||titles.home;
     if(active==="package"&&window.HimalayanTrailsLoadPackageDetails){window.HimalayanTrailsLoadPackageDetails(route.split("/")[1]||"");}
     if(active==="booking"&&window.HimalayanTrailsLoadBookingPage){window.HimalayanTrailsLoadBookingPage(route.split("/")[1]||"");}
+    const accountSection=active==="account"&&requestedAccountTarget
+      ? document.getElementById(requestedAccountTarget)
+      : null;
     if(anchor){
       requestAnimationFrame(()=>document.getElementById(anchor)?.scrollIntoView({behavior:"smooth",block:"start"}));
+    }else if(accountSection&&!accountSection.closest("[hidden]")&&accountSection.offsetParent!==null){
+      requestAnimationFrame(()=>accountSection.scrollIntoView({behavior:"smooth",block:"start"}));
     }else{
       window.scrollTo({top:0,behavior:"auto"});
     }
