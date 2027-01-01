@@ -66,7 +66,9 @@
 
   let dashboardLoadToken = 0;
 
+  let adminPartnerApprovalsRequest = 0;
   async function loadAdminPartnerApprovals() {
+    const requestId = ++adminPartnerApprovalsRequest;
     const queue = document.getElementById("partnerApprovalQueue");
     const message = document.getElementById("partnerApprovalMessage");
     const count = document.getElementById("adminPendingPartnerCount");
@@ -82,6 +84,7 @@
         .order("created_at", { ascending: false });
 
       if (error) throw error;
+      if (requestId !== adminPartnerApprovalsRequest) return;
 
       const applications = data || [];
       const pendingCount = applications.filter(item => item.status === "pending").length;
@@ -175,6 +178,7 @@
       detail.className = "dashboard-note";
       detail.textContent = error.message || "Please refresh and try again.";
       queue.append(detail);
+      if (requestId !== adminPartnerApprovalsRequest) return;
       if (count) count.textContent = "—";
     }
   }
@@ -362,6 +366,7 @@
     const message = document.getElementById("packageApprovalMessage");
     if (!supabaseClient || !packageId || !["approved", "rejected"].includes(newStatus)) return;
     const actionButton = newStatus === "approved" ? approveButton : rejectButton;
+    if (approveButton?.disabled || rejectButton?.disabled) return;
     const label = actionButton.textContent;
     approveButton.disabled = true;
     rejectButton.disabled = true;
@@ -1275,12 +1280,14 @@
     }catch(err){message.textContent="Could not load trips: "+(err.message||"check access");}
   }
 
+  let adminBookingsRequest = 0;
   async function loadAdminBookings(){
+    const requestId = ++adminBookingsRequest;
     const list=document.getElementById("adminBookingsList"),message=document.getElementById("adminBookingsMessage");
     if(!list||!message||!supabaseClient)return;
     try{
       const {data,error}=await supabaseClient.from("bookings").select("id,customer_id,travel_date,traveller_count,status,total_amount,payment_status,created_at,packages!inner(title,destination,partner_id)").order("created_at",{ascending:false});
-      if(error)throw error;list.replaceChildren();message.textContent=(data||[]).length+" booking(s) across the platform.";
+      if(error)throw error;if(requestId!==adminBookingsRequest)return;list.replaceChildren();message.textContent=(data||[]).length+" booking(s) across the platform.";
       const openCount=document.getElementById("adminOpenBookingCount");if(openCount)openCount.textContent=String((data||[]).filter((item)=>["requested","confirmed","in_progress"].includes(item.status)).length);
       if(!data?.length){const e=document.createElement("div");e.className="dashboard-empty compact";e.textContent="No booking requests have been received yet.";list.append(e);return;}
       const partnerIds=[...new Set(data.map(x=>x.packages?.partner_id).filter(Boolean))];
@@ -1289,7 +1296,7 @@
         partnerIds.length?supabaseClient.from("partners").select("id,business_name,full_name").in("id",partnerIds):Promise.resolve({data:[],error:null}),
         customerIds.length?supabaseClient.from("profiles").select("id,full_name").in("id",customerIds):Promise.resolve({data:[],error:null})
       ]);
-      if(pr.error)throw pr.error;if(cu.error)throw cu.error;
+      if(pr.error)throw pr.error;if(cu.error)throw cu.error;if(requestId!==adminBookingsRequest)return;
       const pm=new Map((pr.data||[]).map(x=>[x.id,x])),cm=new Map((cu.data||[]).map(x=>[x.id,x]));
       data.forEach(b=>{
         const card=document.createElement("article");card.className="partner-approval-card";
@@ -1302,7 +1309,7 @@
         choices.forEach(([status,label])=>{const btn=document.createElement("button");btn.type="button";btn.className="button "+(status==="cancelled"?"button-outline":"button-dark");btn.textContent=label;btn.addEventListener("click",async()=>{btn.disabled=true;try{const {error:rpcError}=await supabaseClient.rpc("admin_set_booking_status",{p_booking_id:b.id,p_status:status,p_note:null});if(rpcError)throw rpcError;await loadAdminBookings();}catch(err){message.textContent=err.message||"Could not update booking";btn.disabled=false;}});actions.append(btn);});
         card.append(actions);list.append(card);
       });
-    }catch(err){message.textContent="Could not load bookings: "+(err.message||"check admin access");}
+    }catch(err){if(requestId!==adminBookingsRequest)return;message.textContent="Could not load bookings: "+(err.message||"check admin access");}
   }
 
   async function loadTripCompletionReviews(){
@@ -1350,7 +1357,9 @@
     }catch(err){msg.textContent="Finance data could not load: "+(err.message||"check permissions");}
   }
 
+  let adminUsersRequest = 0;
   async function loadAdminUsers() {
+    const requestId = ++adminUsersRequest;
     const list = document.getElementById("adminUsersList");
     const message = document.getElementById("adminUsersMessage");
     if (!supabaseClient || !list) return;
@@ -1362,6 +1371,7 @@
       ]);
       if (profilesResult.error) throw profilesResult.error;
       if (partnersResult.error) throw partnersResult.error;
+      if (requestId !== adminUsersRequest) return;
       const partnerByUser = new Map((partnersResult.data || []).map((item) => [item.user_id,item]));
       const profiles = profilesResult.data || [];
       if (message) message.textContent = profiles.length + " recent accounts shown.";
@@ -1376,6 +1386,7 @@
       });
       if (!profiles.length) list.textContent = "No accounts found.";
     } catch (error) {
+      if (requestId !== adminUsersRequest) return;
       if (message) message.textContent = "Account directory could not be loaded: " + (error.message || "Please retry.");
     }
   }
