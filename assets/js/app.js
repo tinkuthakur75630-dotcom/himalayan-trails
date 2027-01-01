@@ -996,7 +996,22 @@
     });
   }
 
+  function setMobileAccountTargets(role) {
+    const links = Array.from(document.querySelectorAll(".mobile-bottom-nav a[data-account-target]"));
+    const targets = role === "partner"
+      ? ["partnerBookings", "partnerProfile"]
+      : role === "admin"
+        ? ["adminBookings", "adminUsers"]
+        : ["myBookings", "customerProfile"];
+    links.forEach((link, index) => {
+      link.dataset.accountTarget = targets[index];
+      const label = link.querySelector("small");
+      if (label) label.textContent = role === "admin" && index === 1 ? "Manage" : index === 0 ? "Bookings" : "Profile";
+    });
+  }
+
   function hideDashboards() {
+    setMobileAccountTargets("customer");
     const customerDashboard = document.getElementById("dashboard");
     const partnerDashboard = document.getElementById("partnerDashboard");
     const adminDashboard = document.getElementById("adminDashboard");
@@ -1489,6 +1504,7 @@
       if (profileError || !profile) {
         throw profileError || new Error("Your account profile could not be verified.");
       }
+      setMobileAccountTargets(profile.role);
 
       if (profile.role === "customer") {
         const nameField = document.getElementById("customerProfileName");
@@ -1645,6 +1661,10 @@
   document.querySelectorAll('.mobile-nav a[data-account-target]').forEach((mobileAccountLink) => {
     mobileAccountLink.addEventListener("click", () => {
       if (!hasActiveSession) return;
+      document.querySelectorAll('.mobile-nav a[data-account-target]').forEach((link) => {
+        if (link === mobileAccountLink) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
       const target = mobileAccountLink.dataset.accountTarget;
       window.setTimeout(() => {
         document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "start" });
