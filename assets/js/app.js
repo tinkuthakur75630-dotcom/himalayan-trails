@@ -524,8 +524,8 @@
       actions.className = "package-detail-actions";
       const enquire = document.createElement("a");
       enquire.className = "button button-gold package-detail-action";
-      enquire.href = "#/contact";
-      enquire.textContent = "Enquire about this package";
+      enquire.href = "#/booking/" + encodeURIComponent(item.id);
+      enquire.textContent = "Plan this journey";
       const more = document.createElement("a");
       more.className = "button button-outline package-detail-secondary";
       more.href = "#/explore";
@@ -548,6 +548,43 @@
     }
   }
   window.HimalayanTrailsLoadPackageDetails = loadPublicPackageDetails;
+
+  async function loadBookingPage(packageId) {
+    const summary = document.getElementById("bookingPackageSummary");
+    const form = document.getElementById("bookingEnquiryForm");
+    const status = document.getElementById("bookingEnquiryStatus");
+    if (!summary || !form || !packageId || !supabaseClient) return;
+    summary.textContent = "Loading package…";
+    try {
+      const { data: item, error } = await supabaseClient.from("packages")
+        .select("id,title,destination,category,price_per_person,duration_days,cover_image_url")
+        .eq("id", packageId).eq("status", "approved").maybeSingle();
+      if (error) throw error;
+      if (!item) throw new Error("This package is unavailable.");
+      summary.replaceChildren();
+      const image = document.createElement("img");
+      image.className = "booking-summary-image";
+      if (item.cover_image_url && /^https?:\/\//i.test(item.cover_image_url)) image.src = item.cover_image_url;
+      image.alt = item.title || "Selected package";
+      const title = document.createElement("h2"); title.textContent = item.title || "Himalayan journey";
+      const place = document.createElement("p"); place.textContent = item.destination || "Himalayas";
+      const meta = document.createElement("p"); meta.className = "booking-summary-meta";
+      meta.textContent = (item.duration_days ? item.duration_days + " day(s)" : "Duration to be confirmed") + " · " +
+        (item.price_per_person != null ? "From ₹" + Number(item.price_per_person).toLocaleString("en-IN") + " per person" : "Price to be confirmed");
+      summary.append(image,title,place,meta);
+      form.dataset.packageId = item.id;
+      const date = document.getElementById("bookingTravelDate");
+      if (date) date.min = new Date().toISOString().slice(0,10);
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        if (status) status.textContent = "Your details have not been sent. The booking request connection is not active yet. Please contact our team to discuss this journey.";
+      };
+    } catch (error) {
+      summary.textContent = error.message || "Could not load this package.";
+      form.hidden = true;
+    }
+  }
+  window.HimalayanTrailsLoadBookingPage = loadBookingPage;
 
   async function loadPublicApprovedPackages() {
     const section = document.getElementById("livePackageSection");
