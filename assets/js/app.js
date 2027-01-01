@@ -417,7 +417,11 @@
 
 
 
+  let publicPackageDetailRequest = 0;
+  let bookingPageRequest = 0;
+
   async function loadPublicPackageDetails(packageId) {
+    const requestId = ++publicPackageDetailRequest;
     const content = document.getElementById("packageDetailContent");
     if (!content || !packageId) return;
     content.replaceChildren();
@@ -439,6 +443,7 @@
         .eq("id", packageId)
         .eq("status", "approved")
         .maybeSingle();
+      if (requestId !== publicPackageDetailRequest) return;
       if (error) throw error;
       if (!item) throw new Error("This journey is unavailable or is no longer published.");
 
@@ -446,6 +451,7 @@
       if (item.partner_id) {
         const { data: partner } = await supabaseClient.from("partners")
           .select("business_name, full_name").eq("id", item.partner_id).maybeSingle();
+        if (requestId !== publicPackageDetailRequest) return;
         partnerLabel = partner?.business_name || partner?.full_name || "";
       }
 
@@ -457,6 +463,9 @@
         : "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85";
       image.alt = item.title || "Himalayan journey";
       image.loading = "eager";
+      image.addEventListener("error", () => {
+        image.remove();
+      }, { once: true });
 
       const intro = document.createElement("div");
       intro.className = "package-detail-intro";
@@ -545,6 +554,7 @@
       transparency.textContent = "An enquiry is not a confirmed booking. No payment is collected from this page.";
       content.append(image, intro, information, actions, transparency);
     } catch (error) {
+      if (requestId !== publicPackageDetailRequest) return;
       content.replaceChildren();
       const message = document.createElement("p");
       message.className = "package-detail-error";
@@ -558,6 +568,7 @@
   window.HimalayanTrailsLoadPackageDetails = loadPublicPackageDetails;
 
   async function loadBookingPage(packageId) {
+    const requestId = ++bookingPageRequest;
     const summary = document.getElementById("bookingPackageSummary");
     const form = document.getElementById("bookingEnquiryForm");
     const status = document.getElementById("bookingEnquiryStatus");
@@ -581,6 +592,7 @@
       const { data: item, error } = await supabaseClient.from("packages")
         .select("id,title,destination,category,price_per_person,duration_days,cover_image_url")
         .eq("id", packageId).eq("status", "approved").maybeSingle();
+      if (requestId !== bookingPageRequest) return;
       if (error) throw error;
       if (!item) throw new Error("This package is unavailable.");
       summary.replaceChildren();
@@ -606,6 +618,7 @@
         if (status) status.textContent = "Your trip preferences are ready for review. This is a planning preview only; no booking request has been sent or saved.";
       };
     } catch (error) {
+      if (requestId !== bookingPageRequest) return;
       summary.textContent = error.message || "Could not load this package.";
       form.hidden = true;
     }
