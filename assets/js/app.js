@@ -554,6 +554,12 @@
     const form = document.getElementById("bookingEnquiryForm");
     const status = document.getElementById("bookingEnquiryStatus");
     if (!summary || !form || !packageId || !supabaseClient) return;
+    const travelDateField = document.getElementById("bookingTravelDate");
+    if (travelDateField) {
+      const today = new Date();
+      const localToday = String(today.getFullYear()) + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+      travelDateField.min = localToday;
+    }
     if (!form.dataset.contactValidationBound) {
       form.addEventListener("invalid", (event) => {
         const contactSection = event.target.closest(".booking-contact-details");
@@ -1606,8 +1612,10 @@
     const loggedIn = !!session;
     const authSection = document.getElementById("login");
     const accountNavLink = document.querySelector(".desktop-nav .nav-cta");
+    const mobileAccountLink = document.querySelector('.mobile-menu a[href="#/account"]');
     if (authSection) authSection.classList.toggle("is-authenticated", loggedIn && !isPasswordRecovery);
     if (accountNavLink) accountNavLink.textContent = loggedIn ? "My account" : "Sign in";
+    if (mobileAccountLink) mobileAccountLink.textContent = loggedIn ? "My account / Profile" : "Sign in / Profile";
     if (isPasswordRecovery && loggedIn) {
       hasActiveSession = true;
       authArea.style.display = "block";
