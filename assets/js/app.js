@@ -1529,6 +1529,29 @@
   }
 
   // Guests must be sent to sign-in when they tap the Bookings tab.
+  const mobileMenuToggle = document.querySelector(".mobile-menu-toggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (mobileMenuToggle && mobileMenu) {
+    mobileMenuToggle.addEventListener("click", () => {
+      const expanded = mobileMenuToggle.getAttribute("aria-expanded") === "true";
+      mobileMenuToggle.setAttribute("aria-expanded", String(!expanded));
+      mobileMenuToggle.setAttribute("aria-label", expanded ? "Open menu" : "Close menu");
+      mobileMenu.hidden = expanded;
+    });
+    mobileMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      mobileMenu.hidden = true;
+      mobileMenuToggle.setAttribute("aria-expanded", "false");
+      mobileMenuToggle.setAttribute("aria-label", "Open menu");
+    }));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !mobileMenu.hidden) {
+        mobileMenu.hidden = true;
+        mobileMenuToggle.setAttribute("aria-expanded", "false");
+        mobileMenuToggle.setAttribute("aria-label", "Open menu");
+      }
+    });
+  }
+
   document.querySelectorAll('.mobile-nav a[data-account-target]').forEach((mobileAccountLink) => {
     mobileAccountLink.addEventListener("click", () => {
       if (!hasActiveSession) return;
