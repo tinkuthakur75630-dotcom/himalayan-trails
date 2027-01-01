@@ -599,7 +599,7 @@
       if (error) throw error;
       grid.replaceChildren();
       if (!data || data.length === 0) {
-        section.hidden = false;
+        section.hidden = !["home", "explore"].includes(document.body.dataset.route);
         const message = document.getElementById("packageResultsMessage");
         if (message) message.textContent = "No approved packages are available yet. Please check back soon.";
         return;
@@ -646,10 +646,10 @@
         card.append(photo, info);
         grid.append(card);
       });
-      section.hidden = false;
+      section.hidden = !["home", "explore"].includes(document.body.dataset.route);
     } catch (error) {
       console.warn("Approved partner packages could not be loaded.", error);
-      section.hidden = false;
+      section.hidden = !["home", "explore"].includes(document.body.dataset.route);
       grid.replaceChildren();
       const message = document.createElement("p");
       message.className = "dashboard-note";
