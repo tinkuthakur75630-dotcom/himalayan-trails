@@ -1218,6 +1218,39 @@
     });
     bind("saveCommissionRate",async()=>{const field=document.getElementById("platformCommissionRate");if(!field.value.trim()){document.getElementById("adminFinanceMessage").textContent="Enter a commission rate from 0 to 50 before saving.";return;}const rate=Number(field.value);const {error}=await supabaseClient.rpc("admin_set_commission_rate",{p_rate:rate});document.getElementById("adminFinanceMessage").textContent=error?error.message:"Commission rate saved.";if(!error)await loadAdminFinance();});
   }
+  function bindPublicEnquiryForm() {
+    const form = document.getElementById("publicEnquiryForm");
+    if (!form || form.dataset.bound === "true") return;
+    form.dataset.bound = "true";
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = document.getElementById("publicEnquiryStatus");
+      const trap = document.getElementById("enquiryWebsite");
+      if (trap?.value) return;
+      if (!supabaseClient) { if (status) status.textContent = "Enquiry service is temporarily unavailable. Please try again later."; return; }
+      const payload = {
+        name: document.getElementById("enquiryName").value.trim(),
+        email: document.getElementById("enquiryEmail").value.trim(),
+        subject: document.getElementById("enquirySubject").value,
+        message: document.getElementById("enquiryMessage").value.trim()
+      };
+      if (!payload.name || !payload.email || !payload.subject || !payload.message) { if (status) status.textContent = "Please complete all fields."; return; }
+      const button = form.querySelector('button[type="submit"]');
+      if (button) { button.disabled = true; button.textContent = "Sending…"; }
+      if (status) status.textContent = "";
+      try {
+        const { error } = await supabaseClient.from("enquiries").insert(payload);
+        if (error) throw error;
+        form.reset();
+        if (status) status.textContent = "Thank you. Your enquiry has been received.";
+      } catch (error) {
+        if (status) status.textContent = error.message || "Your enquiry could not be sent. Please try again.";
+      } finally {
+        if (button) { button.disabled = false; button.textContent = "Send enquiry ↗"; }
+      }
+    });
+  }
+  bindPublicEnquiryForm();
   bindOperationsControls();
 
   async function loadCustomerBookings(customerId) {
