@@ -1588,15 +1588,68 @@
   }
 
   function bindOperationsControls(){
-    const bind=(id,fn)=>{const el=document.getElementById(id);if(el)el.addEventListener("click",fn);};
-    bind("refreshAdminSupport",loadAdminSupport);bind("refreshAdminReviews",loadAdminSupport);bind("refreshAdminAuditLog",loadAdminAuditLog);bind("refreshAdminUsers",loadAdminUsers);
-    bind("refreshPartnerProfileRequests",loadAdminPartnerProfileRequests);bind("refreshAdminBookings",loadAdminBookings);bind("refreshTripCompletions",loadTripCompletionReviews);bind("createPartnerPayout",async()=>{
-      const checks=[...document.querySelectorAll("#eligibleCommissionsList input:checked")];if(!checks.length)return;
-      const partnerId=checks[0].dataset.partnerId;if(checks.some(x=>x.dataset.partnerId!==partnerId)){document.getElementById("adminFinanceMessage").textContent="Select commissions for one partner at a time.";return;}
-      const {data,error}=await supabaseClient.rpc("admin_create_partner_payout",{p_partner_id:partnerId,p_commission_ids:checks.map(x=>x.value)});
-      if(error)document.getElementById("adminFinanceMessage").textContent=error.message;else await loadAdminFinance();
+    const bind=(id,fn)=>{
+      const el=document.getElementById(id);
+      if(el&&el.dataset.bound!=="true"){el.dataset.bound="true";el.addEventListener("click",fn);}
+    };
+    bind("refreshAdminSupport",loadAdminSupport);
+    bind("refreshAdminReviews",loadAdminSupport);
+    bind("refreshAdminAuditLog",loadAdminAuditLog);
+    bind("refreshAdminUsers",loadAdminUsers);
+    bind("refreshPartnerProfileRequests",loadAdminPartnerProfileRequests);
+    bind("refreshAdminBookings",loadAdminBookings);
+    bind("refreshTripCompletions",loadTripCompletionReviews);
+    bind("createPartnerPayout",async()=>{
+      const button=document.getElementById("createPartnerPayout");
+      const message=document.getElementById("adminFinanceMessage");
+      if(button?.dataset.busy==="true")return;
+      const checks=[...document.querySelectorAll("#eligibleCommissionsList input:checked")];
+      if(!checks.length){if(message)message.textContent="Select at least one eligible commission first.";return;}
+      const partnerId=checks[0].dataset.partnerId;
+      if(!partnerId||checks.some(x=>x.dataset.partnerId!==partnerId)){
+        if(message)message.textContent="Select commissions for one partner at a time.";
+        return;
+      }
+      if(!supabaseClient){if(message)message.textContent="Finance service is unavailable. Please try again later.";return;}
+      if(button){button.dataset.busy="true";button.disabled=true;button.textContent="Creating payout…";}
+      if(message)message.textContent="Creating partner payout…";
+      try{
+        const {data,error}=await supabaseClient.rpc("admin_create_partner_payout",{p_partner_id:partnerId,p_commission_ids:checks.map(x=>x.value)});
+        if(error)throw error;
+        if(message)message.textContent="Payout created successfully.";
+        await loadAdminFinance();
+      }catch(error){
+        if(message)message.textContent=error.message||"Payout could not be created.";
+      }finally{
+        if(button){delete button.dataset.busy;button.disabled=false;button.textContent="Create partner payout";}
+      }
     });
-    bind("saveCommissionRate",async()=>{const field=document.getElementById("platformCommissionRate");if(!field.value.trim()){document.getElementById("adminFinanceMessage").textContent="Enter a commission rate from 0 to 50 before saving.";return;}const rate=Number(field.value);const {error}=await supabaseClient.rpc("admin_set_commission_rate",{p_rate:rate});document.getElementById("adminFinanceMessage").textContent=error?error.message:"Commission rate saved.";if(!error)await loadAdminFinance();});
+    bind("saveCommissionRate",async()=>{
+      const button=document.getElementById("saveCommissionRate");
+      const field=document.getElementById("platformCommissionRate");
+      const message=document.getElementById("adminFinanceMessage");
+      if(button?.dataset.busy==="true")return;
+      const raw=field?.value.trim()||"";
+      const rate=Number(raw);
+      if(!raw||!Number.isFinite(rate)||rate<0||rate>50){
+        if(message)message.textContent="Enter a valid commission rate from 0 to 50.";
+        field?.focus();
+        return;
+      }
+      if(!supabaseClient){if(message)message.textContent="Finance service is unavailable. Please try again later.";return;}
+      if(button){button.dataset.busy="true";button.disabled=true;button.textContent="Saving…";}
+      if(message)message.textContent="Saving commission rate…";
+      try{
+        const {error}=await supabaseClient.rpc("admin_set_commission_rate",{p_rate:rate});
+        if(error)throw error;
+        if(message)message.textContent="Commission rate saved.";
+        await loadAdminFinance();
+      }catch(error){
+        if(message)message.textContent=error.message||"Commission rate could not be saved.";
+      }finally{
+        if(button){delete button.dataset.busy;button.disabled=false;button.textContent="Save commission rate";}
+      }
+    });
   }
   function bindPublicEnquiryForm() {
     const form = document.getElementById("publicEnquiryForm");
