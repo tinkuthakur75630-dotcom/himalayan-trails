@@ -411,3 +411,18 @@ body[data-route="explore"] #livePackageGrid .partner-package-public-meta{font-si
  body[data-route="explore"] #livePackageGrid .experience-info{padding:15px}
 }
 @media(min-width:701px) and (max-width:1000px){body[data-route="explore"] #livePackageGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Mobile Explore search: compact two-column filters to bring packages above the fold. */
+@media(max-width:700px){
+ body[data-route="explore"] .explore-search-band{padding:15px 16px 16px;margin:12px auto 8px;border-radius:8px}
+ body[data-route="explore"] .explore-search-band .search-intro .eyebrow{font-size:9px;letter-spacing:.14em}
+ body[data-route="explore"] .explore-search-band .search-intro h2{font-size:24px;line-height:1.12;margin:4px 0 0}
+ body[data-route="explore"] .explore-search-band .search-intro p{display:none}
+ body[data-route="explore"] .explore-search-band .search-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px;margin-top:12px}
+ body[data-route="explore"] .explore-search-band .search-fields label{gap:4px;font-size:9px;letter-spacing:.035em}
+ body[data-route="explore"] .explore-search-band .search-fields input,
+ body[data-route="explore"] .explore-search-band .search-fields select{height:44px;min-height:44px;padding:0 11px;font-size:13px}
+ body[data-route="explore"] .explore-search-band .search-fields button{grid-column:1/-1;min-height:48px;height:48px;margin-top:2px;font-size:13px}
+ body[data-route="explore"] #livePackageSection{padding-top:12px}
+}
