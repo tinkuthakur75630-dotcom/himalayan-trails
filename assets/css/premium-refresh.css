@@ -1105,3 +1105,7 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
  .mobile-menu-toggle{display:flex;position:static;flex:0 0 42px}
  .mobile-menu{top:68px}
 }
+/* Keep the brand and menu control on opposite sides on small phones. */
+@media(max-width:640px){
+ .site-header{justify-content:space-between}
+}
