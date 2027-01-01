@@ -844,3 +844,5 @@ body[data-route="explore"] .journey-more-filters label{min-width:150px}
  .auth-section.is-authenticated .auth-layout{max-width:none}
  .auth-section.is-authenticated .auth-card-column .auth-box{padding:11px 13px}
 }
+
+@media(min-width:761px){.auth-section.is-authenticated{padding-top:18px!important;padding-bottom:18px!important}}
