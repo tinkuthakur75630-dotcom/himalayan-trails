@@ -50,7 +50,7 @@
 <section class="search-band explore-search-band" id="search" aria-label="Find Himalayan packages">
   <div class="search-intro"><span class="eyebrow">DISCOVER YOUR NEXT JOURNEY</span><h2>Find your experience.</h2><p>Search verified local partner packages by experience and destination.</p></div>
   <div class="search-fields">
-    <label>Experience<select id="journeyType"><option value="all">All experiences</option><option value="trekking">Trekking</option><option value="devotional">Religious Yatras</option><option value="camping">Camping</option><option value="adventure">Adventure Tours</option></select></label>
+    <label>Experience<select id="journeyType"><option value="all">All experiences</option><option value="trekking">Trekking</option><option value="devotional">Religious Yatras</option><option value="camping">Camping</option><option value="adventure">Adventure Tours</option><option value="custom">Customised Packages</option></select></label>
     <label>Destination<input id="journeyDestination" type="text" placeholder="Where do you want to go?"></label>
     <details class="journey-more-filters"><summary>More filters</summary>
       <label>Duration<select id="journeyDuration"><option value="all">Any duration</option><option value="short">1–3 days</option><option value="medium">4–7 days</option><option value="long">8+ days</option></select></label>
@@ -240,7 +240,7 @@
           <div class="package-form-grid">
             <div><label for="packageTitle">Package title *</label><input id="packageTitle" type="text" maxlength="120" placeholder="e.g. Triund Weekend Trek" required></div>
             <div><label for="packageDestination">Destination *</label><input id="packageDestination" type="text" maxlength="120" placeholder="e.g. Dharamshala, Himachal Pradesh" required></div>
-            <div><label for="packageCategory">Tour category *</label><select id="packageCategory" required><option value="">Choose category</option><option value="Trekking">Trekking</option><option value="Devotional">Devotional / Pilgrimage</option><option value="Adventure">Adventure</option><option value="Custom">Custom Tour</option></select></div>
+            <div><label for="packageCategory">Tour category *</label><select id="packageCategory" required><option value="">Choose category</option><option value="Trekking">Trekking</option><option value="Devotional">Religious Yatras</option><option value="Camping">Camping</option><option value="Adventure">Adventure Tours</option><option value="Custom">Customised Packages</option></select></div>
             <div><label for="packagePrice">Price per person (₹) *</label><input id="packagePrice" type="number" min="1" step="1" placeholder="e.g. 2499" required></div>
             <div><label for="packageDuration">Duration (days) *</label><input id="packageDuration" type="number" min="1" max="90" step="1" placeholder="e.g. 2" required></div>
             <div><label for="packageCoverImage">Cover image URL (optional)</label><input id="packageCoverImage" type="url" maxlength="1000" placeholder="https://..."></div>
@@ -462,7 +462,8 @@
     const isRoute=raw.startsWith("/");
     const route=(isRoute?raw.slice(1).split(/[?&]/)[0]:"home")||"home";
     const isPackageRoute=isRoute&&route.startsWith("package/");
-    const active=isPackageRoute?"package":(routeMap[route]?route:"home");
+    const isBookingRoute=isRoute&&route.startsWith("booking/");
+    const active=isPackageRoute?"package":isBookingRoute?"booking":(routeMap[route]?route:"home");
     const anchor=!isRoute&&raw?raw:null;
     pageSections.forEach(section=>{section.hidden=!routeMap[active].includes(section.id);});
     document.body.dataset.route=active;
