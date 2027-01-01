@@ -436,6 +436,12 @@
       data.forEach((item) => {
         const card = document.createElement("article");
         card.className = "experience-card partner-live-card";
+        const categoryKey = String(item.category || "").toLowerCase().replace(/[_-]+/g, " ");
+        card.dataset.category = /trek/.test(categoryKey) ? "trekking"
+          : /(yatra|pilgrim|devotional|religious)/.test(categoryKey) ? "devotional"
+          : /camp/.test(categoryKey) ? "camping"
+          : /adventure/.test(categoryKey) ? "adventure"
+          : categoryKey.trim();
         const photo = document.createElement("div");
         photo.className = "experience-photo";
         const img = document.createElement("img");
