@@ -646,7 +646,9 @@
     writeSavedTourIds(userId, [...readSavedTourIds(userId), ...guestIds]);
     try { localStorage.removeItem(savedToursStorageKey(null)); } catch (_) {}
   }
+  let customerSavedToursRequest = 0;
   async function renderCustomerSavedTours(userId) {
+    const requestId = ++customerSavedToursRequest;
     const list = document.getElementById("customerSavedToursList");
     const count = document.getElementById("savedTourCount");
     if (!list) return;
@@ -661,13 +663,16 @@
       const link = document.createElement("a"); link.className = "dashboard-text-link"; link.href = "#/explore"; link.textContent = "Browse tours ↗";
       empty.append(title, copy, link); list.append(empty); return;
     }
-    if (!supabaseClient) return;
+    if (!supabaseClient) {
+      const unavailable = document.createElement("p"); unavailable.className = "dashboard-note"; unavailable.textContent = "Saved tour details are temporarily unavailable. Your shortlist is still stored on this device."; list.append(unavailable); return;
+    }
     const loading = document.createElement("p"); loading.className = "dashboard-note"; loading.textContent = "Loading your saved tours…"; list.append(loading);
     try {
       const { data, error } = await supabaseClient.from("packages")
         .select("id,title,destination,category,price_per_person,duration_days,cover_image_url")
         .in("id", ids).eq("status", "approved");
       if (error) throw error;
+      if (requestId !== customerSavedToursRequest) return;
       list.replaceChildren();
       const packages = data || [];
       if (!packages.length) {
@@ -690,6 +695,7 @@
         actions.append(view, remove); card.append(title, meta, actions); list.append(card);
       });
     } catch (_) {
+      if (requestId !== customerSavedToursRequest) return;
       list.replaceChildren();
       const error = document.createElement("p"); error.className = "dashboard-note"; error.textContent = "Your saved tours could not be loaded. Please try again later."; list.append(error);
     }
@@ -1450,6 +1456,9 @@
       const phone = document.getElementById("customerProfilePhone").value.trim();
       const message = document.getElementById("customerProfileMessage");
       if (!name) { if (message) message.textContent = "Please enter your full name."; return; }
+      if (!supabaseClient || !session?.user?.id) { if (message) message.textContent = "Your account session is unavailable. Please sign in again."; return; }
+      if (form.dataset.submitting === "true") return;
+      form.dataset.submitting = "true";
       const button = form.querySelector('button[type="submit"]');
       if (button) button.disabled = true;
       if (message) message.textContent = "Saving your profile…";
@@ -1459,7 +1468,7 @@
         if (message) message.textContent = "Profile updated successfully.";
       } catch (error) {
         if (message) message.textContent = error.message || "Profile could not be saved.";
-      } finally { if (button) button.disabled = false; }
+      } finally { delete form.dataset.submitting; if (button) button.disabled = false; }
     });
   }
 
@@ -1532,7 +1541,9 @@
   bindPublicEnquiryForm();
   bindOperationsControls();
 
+  let customerBookingsRequest = 0;
   async function loadCustomerBookings(customerId) {
+    const requestId = ++customerBookingsRequest;
     const list = document.getElementById("customerBookingsList");
     const empty = document.querySelector("#myBookings .dashboard-empty");
     const count = document.getElementById("bookingCount");
@@ -1572,6 +1583,7 @@
         .eq("customer_id", customerId)
         .order("travel_date", { ascending: true });
       if (error) throw error;
+      if (requestId !== customerBookingsRequest) return;
       const bookings = data || [];
       const bookingIds = bookings.map((item) => item.id);
       let reviews = [];
@@ -1579,6 +1591,7 @@
         const { data: reviewData, error: reviewError } = await supabaseClient.from("reviews")
           .select("booking_id,status,rating,comment").eq("customer_id", customerId).in("booking_id", bookingIds);
         if (reviewError) throw reviewError;
+        if (requestId !== customerBookingsRequest) return;
         reviews = reviewData || [];
       }
       const bookingById = new Map(bookings.map((booking) => [booking.id, booking]));
@@ -1681,6 +1694,8 @@
           reviewForm.append(ratingLabel, commentLabel, reviewButton, reviewMessage);
           reviewForm.addEventListener("submit", async (event) => {
             event.preventDefault();
+            if (reviewForm.dataset.submitting === "true") return;
+            reviewForm.dataset.submitting = "true";
             reviewButton.disabled = true;
             reviewMessage.textContent = "Submitting review…";
             let reviewInsertError = null;
@@ -1699,6 +1714,7 @@
             }
             if (reviewInsertError) {
               reviewMessage.textContent = "Your review could not be submitted. Please try again later.";
+              delete reviewForm.dataset.submitting;
               reviewButton.disabled = false;
               return;
             }
@@ -1722,6 +1738,7 @@
         list.append(card);
       });
     } catch (error) {
+      if (requestId !== customerBookingsRequest) return;
       if (count) count.textContent = "—";
       if (empty) empty.hidden = true;
       list.replaceChildren();
