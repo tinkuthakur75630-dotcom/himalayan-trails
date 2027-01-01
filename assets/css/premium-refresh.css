@@ -828,3 +828,19 @@ body[data-route="explore"] .journey-more-filters label{min-width:150px}
  #dashboard .dashboard-grid,#partnerDashboard .dashboard-grid,#adminDashboard .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  #myBookings,#partnerPackages,#adminApprovals,#adminBookings{grid-column:1/-1}
 }
+
+
+/* Signed-in account view: keep logout available without repeating the sign-in pitch. */
+.auth-section.is-authenticated .auth-layout{display:block;max-width:720px}
+.auth-section.is-authenticated .auth-story-panel{display:none}
+.auth-section.is-authenticated .auth-card-column{max-width:720px}
+.auth-section.is-authenticated .auth-card-column .auth-box{padding:13px 18px;border-radius:10px;box-shadow:0 4px 16px rgba(16,43,70,.045)}
+.auth-section.is-authenticated .auth-card-column .auth-box h2{display:inline-block;margin:0 12px 0 0;font:600 13px/1.4 Arial,sans-serif}
+.auth-section.is-authenticated .auth-card-column .auth-box .intro{display:inline-block;margin:0 12px 0 0;font-size:11px}
+.auth-section.is-authenticated .auth-card-column .auth-box #logoutButton{min-height:32px;padding:6px 14px;font-size:10px}
+.auth-section.is-authenticated .auth-card-column .auth-box #accountMessage{display:block;margin:4px 0 0;font-size:10px}
+@media(max-width:760px){
+ .auth-section.is-authenticated{padding:14px 13px 8px!important}
+ .auth-section.is-authenticated .auth-layout{max-width:none}
+ .auth-section.is-authenticated .auth-card-column .auth-box{padding:11px 13px}
+}
