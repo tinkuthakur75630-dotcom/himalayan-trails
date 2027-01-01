@@ -873,3 +873,16 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
  .booking-contact-card{padding:13px}
  .booking-summary-panel{position:static}
 }
+
+
+/* Customer My Trips: clear travel timeline, separate from account/profile forms. */
+#myBookings .customer-trip-card{gap:9px;margin-top:12px;padding:17px;border:1px solid #e5e9ec;border-radius:10px;background:#fff;box-shadow:0 5px 18px rgba(16,43,70,.035)}
+#myBookings .customer-trip-title{font:600 17px/1.35 Georgia,serif;color:#102b46}
+#myBookings .customer-trip-destination{font-size:11px;color:#71808b}
+#myBookings .customer-trip-details{display:flex;flex-wrap:wrap;gap:7px 16px;padding:10px 0;border-top:1px solid #edf0f2;border-bottom:1px solid #edf0f2;color:#586a79;font-size:10px}
+#myBookings .customer-trip-statuses{display:flex;flex-wrap:wrap;gap:7px}
+#myBookings .customer-trip-status{background:#edf3f7;color:#23445d}
+#myBookings .customer-trip-payment{background:#f6f1e7;color:#78602e}
+#myBookings .customer-trip-note{padding:9px 11px;border-left:2px solid #c69a45;background:#faf8f3;font-size:10px}
+#myBookings .customer-trip-error{padding:12px;border:1px solid #ead9d5;border-radius:8px;background:#fff8f6;color:#8a4438}
+@media(max-width:760px){#myBookings .customer-trip-card{padding:14px}#myBookings .customer-trip-title{font-size:16px}#myBookings .customer-trip-details{gap:7px 12px}}
