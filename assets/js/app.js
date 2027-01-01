@@ -2080,6 +2080,23 @@ partnerForm.addEventListener("submit", async function(event) {
 
   if (isPartnerSubmitting) return;
 
+  const phoneInput = document.getElementById("partnerPhone");
+  const experienceInput = document.getElementById("partnerExperience");
+  const phoneDigits = (phoneInput?.value || "").replace(/\\D/g, "");
+  const experienceValue = Number(experienceInput?.value);
+
+  if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+    partnerMessage.textContent = "Please enter a valid phone number with 7 to 15 digits.";
+    phoneInput?.focus();
+    return;
+  }
+
+  if (!Number.isInteger(experienceValue) || experienceValue < 0) {
+    partnerMessage.textContent = "Please enter experience as a whole number of years (0 or more).";
+    experienceInput?.focus();
+    return;
+  }
+
   isPartnerSubmitting = true;
   if (partnerSubmitButton) {
     partnerSubmitButton.disabled = true;
