@@ -582,6 +582,20 @@
       form.dataset.packageId = item.id;
       const date = document.getElementById("bookingTravelDate");
       if (date) date.min = new Date().toISOString().slice(0,10);
+      // Reuse saved account details so customers do not have to type the same information twice.
+      const { data: authData } = await supabaseClient.auth.getUser();
+      if (authData?.user) {
+        const { data: profile } = await supabaseClient.from("profiles")
+          .select("full_name,phone").eq("id", authData.user.id).maybeSingle();
+        const nameField = document.getElementById("bookingContactName");
+        const phoneField = document.getElementById("bookingContactPhone");
+        const emailField = document.getElementById("bookingContactEmail");
+        if (nameField && profile?.full_name) nameField.value = profile.full_name;
+        if (phoneField && profile?.phone) phoneField.value = profile.phone;
+        if (emailField && authData.user.email) emailField.value = authData.user.email;
+        const hint = document.getElementById("bookingContactHint");
+        if (hint) hint.textContent = "· prefilled from your profile — confirm or edit";
+      }
       form.onsubmit = (event) => {
         event.preventDefault();
         if (status) status.textContent = "Details checked for preview only. Nothing has been sent or saved. Please use Contact Us to discuss this journey with our team.";
