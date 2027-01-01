@@ -1056,3 +1056,44 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
  #partnerDashboard .partner-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
  #partnerDashboard #partnerPackages,#partnerDashboard #partnerBookings{grid-column:1/-1}
 }
+
+
+/* Admin control centre: responsive review queues, finance controls and support tools. */
+#adminDashboard .admin-dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#adminDashboard .dashboard-panel{min-width:0;overflow-wrap:anywhere}
+#adminDashboard .dashboard-panel-heading>div{min-width:0}
+#adminDashboard #adminApprovals,#adminDashboard #adminBookings,
+#adminDashboard #adminFinance{grid-column:1/-1}
+#adminDashboard .dashboard-shortcuts{display:flex;flex-wrap:wrap;gap:8px}
+#adminDashboard .dashboard-shortcuts a{white-space:nowrap}
+#adminDashboard .admin-approval-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+#adminDashboard .admin-approval-toolbar>p,
+#adminDashboard .admin-approval-toolbar>label{min-width:0;flex:1}
+#adminDashboard .admin-approval-toolbar>button{flex:0 0 auto}
+#adminDashboard .admin-approval-toolbar input{min-width:0;max-width:180px;box-sizing:border-box}
+#adminDashboard .partner-approval-queue,
+#adminDashboard .partner-approval-queue>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#adminDashboard #adminFinanceSummary,
+#adminDashboard #eligibleCommissionsList,
+#adminDashboard #adminPayoutsList{min-width:0;overflow-wrap:anywhere}
+#adminDashboard .dashboard-panel button{max-width:100%;white-space:normal}
+@media(max-width:760px){
+ #adminDashboard .admin-dashboard-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+ #adminDashboard #adminUsers,#adminDashboard #adminApprovals,#adminDashboard #adminBookings,
+ #adminDashboard #adminFinance,#adminDashboard #adminSupport,#adminDashboard #adminSecurity{grid-column:1}
+ #adminDashboard .dashboard-panel{padding:15px!important}
+ #adminDashboard #adminApprovals,#adminDashboard #adminBookings,#adminDashboard #adminFinance{padding:16px!important}
+ #adminDashboard .dashboard-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #adminDashboard .dashboard-shortcuts a{min-width:0;white-space:normal;text-align:center;padding:10px 7px}
+ #adminDashboard .admin-approval-toolbar{flex-direction:column;align-items:stretch}
+ #adminDashboard .admin-approval-toolbar>*{width:100%;max-width:none!important;box-sizing:border-box}
+ #adminDashboard .admin-approval-toolbar input{max-width:none;width:100%}
+ #adminDashboard .dashboard-panel-heading{align-items:flex-start}
+ #adminDashboard .dashboard-panel-heading h3{font-size:19px!important}
+ #adminDashboard .partner-approval-queue{display:grid;gap:10px}
+ #adminDashboard .dashboard-panel .button{min-height:40px}
+}
+@media(min-width:761px) and (max-width:1020px){
+ #adminDashboard .admin-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ #adminDashboard #adminApprovals,#adminDashboard #adminBookings,#adminDashboard #adminFinance{grid-column:1/-1}
+}
