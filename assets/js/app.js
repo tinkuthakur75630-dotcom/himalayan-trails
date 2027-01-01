@@ -390,12 +390,12 @@
     const message = document.getElementById("partnerApprovalMessage");
     if (!supabaseClient || !partnerId || !["approved", "rejected"].includes(newStatus)) return;
 
+    const actionButtons = [approveButton, rejectButton].filter(Boolean);
+    const originalLabels = actionButtons.map(button => button.textContent);
+    if (actionButtons.some(button => button.disabled)) return;
+    actionButtons.forEach(button => { button.disabled = true; });
     const actionButton = newStatus === "approved" ? approveButton : rejectButton;
-    const label = actionButton?.textContent || "Review";
-    if (actionButton) {
-      actionButton.disabled = true;
-      actionButton.textContent = "Saving…";
-    }
+    if (actionButton) actionButton.textContent = "Saving…";
     if (message) message.textContent = "Saving review decision securely…";
 
     try {
@@ -413,10 +413,10 @@
       await loadAdminPartnerApprovals();
     } catch (error) {
       if (message) message.textContent = error.message || "The review could not be saved.";
-      if (actionButton) {
-        actionButton.disabled = false;
-        actionButton.textContent = label;
-      }
+      actionButtons.forEach((button, index) => {
+        button.disabled = false;
+        button.textContent = originalLabels[index];
+      });
     }
   }
 
