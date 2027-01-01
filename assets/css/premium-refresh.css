@@ -375,3 +375,39 @@ body[data-route="home"] .hero-inner{padding-top:clamp(125px,16vh,175px)}
 .partner-live-card .partner-package-public-meta{font-size:13px;line-height:1.55;margin:0;color:var(--muted);font-weight:600}
 .partner-live-card .package-details-link{display:flex;width:100%;min-height:46px;margin:6px 0 0;padding:10px 14px;font-size:12px;letter-spacing:.06em}
 .partner-live-card .package-detail-accordion,.partner-live-card .package-booking-form,.partner-live-card .package-booking-message,.partner-live-card .package-book-button{display:none!important}
+
+
+/* Explore page: focused package discovery, no repeated promotional sections. */
+body[data-route="explore"] .explore-search-band{display:grid;grid-template-columns:.8fr 2fr;align-items:center;gap:24px;width:min(1160px,92%);margin:28px auto 18px;padding:22px 26px;border-radius:8px}
+body[data-route="explore"] .explore-search-band .search-intro h2{font-size:clamp(24px,2.8vw,34px);margin:5px 0}
+body[data-route="explore"] .explore-search-band .search-intro p{font-size:11px;line-height:1.5;color:var(--muted);margin:6px 0 0}
+body[data-route="explore"] .explore-search-band .search-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body[data-route="explore"] .explore-search-band .search-fields label{display:grid;gap:6px;font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+body[data-route="explore"] .explore-search-band .search-fields input,
+body[data-route="explore"] .explore-search-band .search-fields select{width:100%;min-width:0;min-height:44px}
+body[data-route="explore"] .explore-search-band .search-fields button{width:100%;min-height:44px;grid-column:1/-1}
+body[data-route="explore"] #livePackageSection{padding:20px clamp(16px,4vw,60px) 70px;background:#fff;min-height:55vh}
+body[data-route="explore"] #livePackageSection .section-heading{margin-bottom:20px}
+body[data-route="explore"] #livePackageSection .section-heading h2{font-size:clamp(27px,3vw,38px)}
+body[data-route="explore"] #livePackageSection .section-heading>p{font-size:12px;max-width:320px}
+body[data-route="explore"] #livePackageGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;overflow:visible;padding:0}
+body[data-route="explore"] #livePackageGrid .partner-live-card{min-width:0;max-width:none}
+body[data-route="explore"] #livePackageGrid .experience-photo{height:190px}
+body[data-route="explore"] #livePackageGrid .experience-info{padding:16px}
+body[data-route="explore"] #livePackageGrid .experience-info h3{font-size:20px}
+body[data-route="explore"] #livePackageGrid .partner-package-public-meta{font-size:12px}
+.package-results-message{min-height:18px;margin:0 0 12px;color:var(--muted);font-size:12px}
+@media(max-width:700px){
+ body[data-route="explore"] .explore-search-band{display:block;width:calc(100% - 32px);margin:16px auto 12px;padding:18px}
+ body[data-route="explore"] .explore-search-band .search-intro h2{font-size:26px}
+ body[data-route="explore"] .explore-search-band .search-fields{grid-template-columns:1fr;gap:10px;margin-top:14px}
+ body[data-route="explore"] .explore-search-band .search-fields button{grid-column:auto}
+ body[data-route="explore"] #livePackageSection{padding:18px 16px 60px;min-height:45vh}
+ body[data-route="explore"] #livePackageSection .section-heading{display:block;margin-bottom:14px}
+ body[data-route="explore"] #livePackageSection .section-heading h2{font-size:27px}
+ body[data-route="explore"] #livePackageSection .section-heading>p{max-width:none;margin-top:6px;font-size:11px}
+ body[data-route="explore"] #livePackageGrid{grid-template-columns:1fr;gap:14px}
+ body[data-route="explore"] #livePackageGrid .experience-photo{height:190px}
+ body[data-route="explore"] #livePackageGrid .experience-info{padding:15px}
+}
+@media(min-width:701px) and (max-width:1000px){body[data-route="explore"] #livePackageGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
