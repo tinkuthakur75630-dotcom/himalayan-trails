@@ -626,6 +626,16 @@ body[data-route="explore"] .journey-more-filters label{min-width:150px}
 }
 @media(max-width:380px){.booking-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-field-wide{grid-column:1/-1}}
 
+/* Booking page account paths */
+.booking-role-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.booking-role-option{display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px 12px;border:1px solid #e2e7eb;border-radius:9px;background:#fff;text-decoration:none;color:var(--navy,#102b46)}
+.booking-role-option strong{font-size:12px;line-height:1.25}
+.booking-role-option span{font-size:10px;line-height:1.35;color:var(--muted)}
+.booking-role-customer{border-color:rgba(198,154,69,.75);background:#fbfaf7}
+.booking-role-option:hover{border-color:var(--gold,#c69a45)}
+.booking-role-admin{border-style:dashed}
+@media(max-width:600px){.booking-role-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.booking-role-option{padding:9px 10px}}
+
 /* Clear path for returning partners */
 .partner-existing-login{margin:12px 0 16px;padding:11px 13px;border:1px solid rgba(198,154,69,.35);border-radius:8px;background:#fbfaf7;color:var(--navy,#102b46);font-size:12px;line-height:1.55}
 .partner-existing-login a{color:var(--navy,#102b46);font-weight:700;text-decoration:underline;text-underline-offset:3px}
