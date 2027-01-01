@@ -1470,26 +1470,49 @@
       const status = document.getElementById("publicEnquiryStatus");
       const trap = document.getElementById("enquiryWebsite");
       if (trap?.value) return;
-      if (!supabaseClient) { if (status) status.textContent = "Enquiry service is temporarily unavailable. Please try again later."; return; }
+      if (form.dataset.submitting === "true") return;
+      if (!supabaseClient) {
+        if (status) status.textContent = "Enquiry service is temporarily unavailable. Please try again later.";
+        return;
+      }
+      const nameField = document.getElementById("enquiryName");
+      const emailField = document.getElementById("enquiryEmail");
+      const subjectField = document.getElementById("enquirySubject");
+      const messageField = document.getElementById("enquiryMessage");
+      if (!nameField || !emailField || !subjectField || !messageField) {
+        if (status) status.textContent = "The enquiry form could not be loaded correctly. Please refresh and try again.";
+        return;
+      }
       const payload = {
-        name: document.getElementById("enquiryName").value.trim(),
-        email: document.getElementById("enquiryEmail").value.trim(),
-        subject: document.getElementById("enquirySubject").value,
-        message: document.getElementById("enquiryMessage").value.trim()
+        name: nameField.value.trim(),
+        email: emailField.value.trim(),
+        subject: subjectField.value.trim(),
+        message: messageField.value.trim()
       };
-      if (!payload.name || !payload.email || !payload.subject || !payload.message) { if (status) status.textContent = "Please complete all fields."; return; }
+      if (!payload.name || !payload.email || !payload.subject || !payload.message) {
+        if (status) status.textContent = "Please complete all fields.";
+        return;
+      }
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(payload.email)) {
+        if (status) status.textContent = "Please enter a valid email address.";
+        emailField.focus();
+        return;
+      }
       const button = form.querySelector('button[type="submit"]');
+      const originalButtonText = button?.textContent || "Send enquiry ↗";
+      form.dataset.submitting = "true";
       if (button) { button.disabled = true; button.textContent = "Sending…"; }
-      if (status) status.textContent = "";
+      if (status) status.textContent = "Sending your enquiry…";
       try {
         const { error } = await supabaseClient.from("enquiries").insert(payload);
         if (error) throw error;
         form.reset();
         if (status) status.textContent = "Thank you. Your enquiry has been received.";
       } catch (error) {
-        if (status) status.textContent = error.message || "Your enquiry could not be sent. Please try again.";
+        if (status) status.textContent = "Your enquiry could not be sent. Please try again.";
       } finally {
-        if (button) { button.disabled = false; button.textContent = "Send enquiry ↗"; }
+        delete form.dataset.submitting;
+        if (button) { button.disabled = false; button.textContent = originalButtonText; }
       }
     });
   }
