@@ -760,6 +760,7 @@
         grid.append(card);
       });
       section.hidden = !["home", "explore"].includes(document.body.dataset.route);
+      window.dispatchEvent(new Event("himalayan:packages-loaded"));
     } catch (error) {
       console.warn("Approved partner packages could not be loaded.", error);
       section.hidden = !["home", "explore"].includes(document.body.dataset.route);
