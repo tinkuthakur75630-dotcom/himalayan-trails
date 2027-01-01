@@ -47,12 +47,14 @@
     </div>
   </div>
 </section>
-<section class="search-band" id="search" aria-label="Explore journeys">
-  <div class="search-intro"><span class="eyebrow">START EXPLORING</span><h2>Where will you go?</h2></div>
+<section class="search-band explore-search-band" id="search" aria-label="Find Himalayan packages">
+  <div class="search-intro"><span class="eyebrow">DISCOVER YOUR NEXT JOURNEY</span><h2>Find your experience.</h2><p>Search verified local partner packages by experience and destination.</p></div>
   <div class="search-fields">
-    <label>I'm interested in<select id="journeyType"><option value="all">All experiences</option><option value="trekking">Trekking</option><option value="devotional">Religious Yatras</option><option value="camping">Camping</option><option value="adventure">Adventure Tours</option></select></label>
-    <label>Destination<input id="journeyDestination" type="text" placeholder="e.g. Himachal Pradesh"></label>
-    <a class="button button-dark" href="#/explore" id="journeySearch">Find a journey <span>→</span></a>
+    <label>Experience<select id="journeyType"><option value="all">All experiences</option><option value="trekking">Trekking</option><option value="devotional">Religious Yatras</option><option value="camping">Camping</option><option value="adventure">Adventure Tours</option></select></label>
+    <label>Destination<input id="journeyDestination" type="text" placeholder="e.g. Kullu, Shimla, Manali"></label>
+    <label>Duration<select id="journeyDuration"><option value="all">Any duration</option><option value="short">1–3 days</option><option value="medium">4–7 days</option><option value="long">8+ days</option></select></label>
+    <label>Budget per person<select id="journeyBudget"><option value="all">Any budget</option><option value="under5000">Under ₹5,000</option><option value="5000to15000">₹5,000–₹15,000</option><option value="over15000">Above ₹15,000</option></select></label>
+    <button class="button button-dark" type="button" id="journeySearch">Find packages <span>→</span></button>
   </div>
 </section>
 <section class="quick-explore" id="quickExplore" aria-labelledby="quickExploreTitle">
@@ -67,8 +69,8 @@
   </div>
 </section>
 <section id="livePackageSection" class="live-package-section trending-section" hidden>
-    <div class="section-heading"><div><p class="eyebrow">HANDPICKED FOR THE SEASON</p><h2>Trending This Season</h2></div><p>A small selection of journeys from our verified local partners.</p></div>
-    <div id="livePackageGrid" class="live-package-grid"></div>
+    <div class="section-heading"><div><p class="eyebrow">EXPLORE VERIFIED LOCAL PARTNERS</p><h2>All Available Packages</h2></div><p>Compare journeys and find the experience that feels right.</p></div>
+    <p id="packageResultsMessage" class="package-results-message" role="status" aria-live="polite"></p><div id="livePackageGrid" class="live-package-grid"></div>
   </section>
 <section class="package-detail-page" id="packageDetails" hidden aria-live="polite"><div class="package-detail-back"><a href="#/explore">← Back to journeys</a></div><div id="packageDetailContent" class="package-detail-content"><p class="package-detail-loading">Loading journey details…</p></div></section>
 <section class="intro-section" id="about">
@@ -414,7 +416,7 @@
 
   const routeMap = {
     home:["home","quickExplore","livePackageSection","destinations","why","how-it-works","partner-cta","final-booking-cta"],
-    explore:["search","quickExplore","livePackageSection","destinations","tours"],
+    explore:["search","livePackageSection"],
     package:["packageDetails"],
     destinations:["search","destinations"],
     about:["about","trust","why","quote","gallery"],
@@ -451,18 +453,31 @@
 
   const type=document.getElementById("journeyType");
   const destination=document.getElementById("journeyDestination");
+  const duration=document.getElementById("journeyDuration");
+  const budget=document.getElementById("journeyBudget");
   const search=document.getElementById("journeySearch");
-  if(search) search.addEventListener("click",function(event){
-    event.preventDefault();
+  function filterJourneyPackages(){
     const chosen=type?.value||"all";
     const term=(destination?.value||"").trim().toLowerCase();
-    document.querySelectorAll(".experience-card").forEach(card=>{
+    const durationChoice=duration?.value||"all";
+    const budgetChoice=budget?.value||"all";
+    const cards=Array.from(document.querySelectorAll("#livePackageGrid .partner-live-card"));
+    let visible=0;
+    cards.forEach(card=>{
+      const price=Number(card.dataset.price||0);
+      const days=Number(card.dataset.duration||0);
       const categoryMatch=chosen==="all"||card.dataset.category===chosen;
-      const textMatch=!term||card.textContent.toLowerCase().includes(term)||term.includes("himalaya")||term.includes("himachal")||term.includes("uttarakhand");
-      card.hidden=!(categoryMatch&&textMatch);
+      const textMatch=!term||card.dataset.destination?.includes(term)||card.textContent.toLowerCase().includes(term);
+      const durationMatch=durationChoice==="all"||(durationChoice==="short"&&days>=1&&days<=3)||(durationChoice==="medium"&&days>=4&&days<=7)||(durationChoice==="long"&&days>=8);
+      const budgetMatch=budgetChoice==="all"||(budgetChoice==="under5000"&&price<5000)||(budgetChoice==="5000to15000"&&price>=5000&&price<=15000)||(budgetChoice==="over15000"&&price>15000);
+      card.hidden=!(categoryMatch&&textMatch&&durationMatch&&budgetMatch);
+      if(!card.hidden) visible++;
     });
-    window.location.hash="/explore";
-  });
+    const message=document.getElementById("packageResultsMessage");
+    if(message) message.textContent=cards.length?(visible?"Showing "+visible+" of "+cards.length+" approved package(s).":"No packages match these filters. Try changing your search."):"Approved packages will appear here when partners publish them.";
+    if(window.location.hash!=="#/explore") window.location.hash="/explore";
+  }
+  if(search) search.addEventListener("click",filterJourneyPackages);
   document.querySelectorAll("[data-explore-category]").forEach(link=>{
     link.addEventListener("click",event=>{
       event.preventDefault();
