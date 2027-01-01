@@ -1059,6 +1059,8 @@
         if (message) message.textContent = "Only an approved, signed-in partner can manage packages.";
         return;
       }
+      if (partnerPackageForm.dataset.submitting === "true") return;
+      partnerPackageForm.dataset.submitting = "true";
       if (button) { button.disabled = true; button.textContent = editingPartnerPackageId ? "Saving changes…" : "Submitting…"; }
       if (message) message.textContent = "Saving package securely…";
       try {
@@ -1081,6 +1083,9 @@
             !Number.isInteger(packageDetails.duration_days) || packageDetails.duration_days < 1 ||
             !packageDetails.description) {
           throw new Error("Please check all required fields and enter a valid price and duration.");
+        }
+        if (packageDetails.cover_image_url && !/^https?:\/\//i.test(packageDetails.cover_image_url)) {
+          throw new Error("Cover image must use a valid HTTP or HTTPS link.");
         }
         if (editingApprovedPackageId) {
           const { error } = await supabaseClient.from("package_edit_requests").insert({
@@ -1119,6 +1124,7 @@
       } catch (error) {
         if (message) message.textContent = error.message || "Package could not be saved. Please try again.";
       } finally {
+        delete partnerPackageForm.dataset.submitting;
         if (button) {
           button.disabled = false;
           if (editingApprovedPackageId) button.textContent = "Submit edit request";
@@ -1255,14 +1261,14 @@
         const hint=document.createElement("small");hint.textContent="Optional: add one HTTPS photo/document link. Admin verifies before completion and commission.";
         form.append(notes,evidence,hint,submit);
         form.addEventListener("submit",async ev=>{
-          ev.preventDefault();submit.disabled=true;
+          ev.preventDefault();if(form.dataset.submitting==="true")return;form.dataset.submitting="true";submit.disabled=true;
           try{
             const urls=evidence.value.trim()?[evidence.value.trim()]:[];
             const {error:rpcError}=await supabaseClient.rpc("submit_trip_completion",{p_booking_id:b.id,p_completion_notes:notes.value.trim(),p_evidence_urls:urls});
             if(rpcError)throw rpcError;
             hint.textContent="Completion submitted for admin review.";form.reset();await loadPartnerTrips(partnerId);
           }catch(err){hint.textContent=err.message||"Could not submit completion.";}
-          finally{submit.disabled=false;}
+          finally{delete form.dataset.submitting;submit.disabled=false;}
         });
         card.append(form);list.append(card);
       });
