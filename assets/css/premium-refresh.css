@@ -886,3 +886,16 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
 #myBookings .customer-trip-note{padding:9px 11px;border-left:2px solid #c69a45;background:#faf8f3;font-size:10px}
 #myBookings .customer-trip-error{padding:12px;border:1px solid #ead9d5;border-radius:8px;background:#fff8f6;color:#8a4438}
 @media(max-width:760px){#myBookings .customer-trip-card{padding:14px}#myBookings .customer-trip-title{font-size:16px}#myBookings .customer-trip-details{gap:7px 12px}}
+
+
+/* Saved tour shortlist and package-card actions. */
+.experience-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.experience-card-actions .button{flex:1;min-width:0}
+.save-tour-button[aria-pressed="true"]{border-color:#c69a45;color:#8a6426;background:#fbf7ef}
+.saved-tours-list{display:grid;gap:10px;margin-top:12px}
+.saved-tour-card{padding:14px;border:1px solid #e8edf0;border-radius:10px;background:#fff}
+.saved-tour-card strong{display:block;color:#102b46;font-size:14px}
+.saved-tour-card p{margin:6px 0 12px;color:#77848e;font-size:10px;line-height:1.6}
+.saved-tour-actions{display:flex;gap:8px;flex-wrap:wrap}
+.saved-tour-actions .button{min-height:34px;padding:8px 12px;font-size:10px}
+@media(max-width:760px){.experience-card-actions .button{font-size:9px;padding:8px 10px}.saved-tour-card{padding:12px}}
