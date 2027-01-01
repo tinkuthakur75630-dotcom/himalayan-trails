@@ -84,9 +84,9 @@
 <section class="experiences-section" id="tours">
   <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR OWN ADVENTURE</p><h2>Journeys for every <em>calling.</em></h2></div><p>From your first trail to a deeply personal pilgrimage, find the experience that feels right.</p></div>
   <div class="experience-grid">
-    <article class="experience-card" data-category="trekking"><div class="experience-photo"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=85" alt="Hikers walking on a mountain trail" loading="lazy"><span>01 / TREK</span></div><div class="experience-info"><h3>Mountain trekking</h3><p>Walk through forests, valleys and unforgettable mountain scenery.</p><a href="#login">Explore trekking <span>↗</span></a></div></article>
-    <article class="experience-card" data-category="devotional"><div class="experience-photo"><img src="https://images.unsplash.com/photo-1609948543911-7f01ff385be5?auto=format&fit=crop&w=1000&q=85" alt="Temple in the Himalayan region" loading="lazy"><span>02 / REFLECT</span></div><div class="experience-info"><h3>Devotional journeys</h3><p>Discover sacred destinations, traditions and peaceful pilgrimages.</p><a href="#login">Explore pilgrimages <span>↗</span></a></div></article>
-    <article class="experience-card" data-category="adventure"><div class="experience-photo"><img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1000&q=85" alt="Mountain camping beneath a starry sky" loading="lazy"><span>03 / DISCOVER</span></div><div class="experience-info"><h3>Outdoor adventures</h3><p>Reconnect with the outdoors through camping and mountain escapes.</p><a href="#login">Explore adventures <span>↗</span></a></div></article>
+    <article class="experience-card" data-category="trekking"><div class="experience-photo"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=85" alt="Hikers walking on a mountain trail" loading="lazy"><span>01 / TREK</span></div><div class="experience-info"><h3>Mountain trekking</h3><p>Walk through forests, valleys and unforgettable mountain scenery.</p><a href="#/explore">Explore trekking <span>↗</span></a></div></article>
+    <article class="experience-card" data-category="devotional"><div class="experience-photo"><img src="https://images.unsplash.com/photo-1609948543911-7f01ff385be5?auto=format&fit=crop&w=1000&q=85" alt="Temple in the Himalayan region" loading="lazy"><span>02 / REFLECT</span></div><div class="experience-info"><h3>Devotional journeys</h3><p>Discover sacred destinations, traditions and peaceful pilgrimages.</p><a href="#/explore">Explore pilgrimages <span>↗</span></a></div></article>
+    <article class="experience-card" data-category="adventure"><div class="experience-photo"><img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1000&q=85" alt="Mountain camping beneath a starry sky" loading="lazy"><span>03 / DISCOVER</span></div><div class="experience-info"><h3>Outdoor adventures</h3><p>Reconnect with the outdoors through camping and mountain escapes.</p><a href="#/explore">Explore adventures <span>↗</span></a></div></article>
   </div>
   
   <div class="custom-trip"><div><p class="eyebrow light">YOUR JOURNEY, YOUR WAY</p><h3>Have somewhere special in mind?</h3><p>Tell us what you are dreaming of and explore a customised mountain experience.</p></div><a class="button button-outline" href="#/contact">Plan a custom trip <span>↗</span></a></div>
@@ -395,12 +395,12 @@
   startSlider();
 
   const routeMap = {
-    home:["home","search","quickExplore","livePackageSection","about","trust","destinations","tours","why","quote","gallery","partner-registration"],
+    home:["home","search","quickExplore","livePackageSection","about","trust","destinations","tours","why","quote","gallery","partner-registration","contact","help","policies"],
     explore:["search","quickExplore","livePackageSection","destinations","tours"],
     destinations:["search","destinations"],
     about:["about","trust","why","quote","gallery"],
     partner:["partner-registration"],
-    contact:["contact"],
+    contact:["contact","help","policies"],
     account:["login","dashboard","partnerDashboard","adminDashboard"]
   };
   const pageSections = Array.from(document.querySelectorAll("main > section"));
@@ -450,7 +450,7 @@
   <a href="#/home" data-mobile-route="home"><span aria-hidden="true">⌂</span><small>Home</small></a>
   <a href="#/explore" data-mobile-route="explore"><span aria-hidden="true">⌕</span><small>Explore</small></a>
   <a href="#/account" data-mobile-route="account" data-account-target="myBookings"><span aria-hidden="true">▤</span><small>Bookings</small></a>
-  <a href="#login" data-mobile-route="account"><span aria-hidden="true">◯</span><small>Profile</small></a>
+  <a href="#/account" data-mobile-route="account" data-account-target="customerProfile"><span aria-hidden="true">◯</span><small>Profile</small></a>
 </nav>
 </body>
 </html>
