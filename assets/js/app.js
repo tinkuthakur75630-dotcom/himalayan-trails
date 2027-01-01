@@ -601,7 +601,7 @@
       }
       form.onsubmit = (event) => {
         event.preventDefault();
-        if (status) status.textContent = "Details checked for preview only. Nothing has been sent or saved. Please use Contact Us to discuss this journey with our team.";
+        if (status) status.textContent = "Your trip details look complete for this preview. This form does not send a booking request yet; please use Contact Us to discuss availability with our team.";
       };
     } catch (error) {
       summary.textContent = error.message || "Could not load this package.";
@@ -1604,6 +1604,10 @@
 
   function setLoggedIn(session) {
     const loggedIn = !!session;
+    const authSection = document.getElementById("login");
+    const accountNavLink = document.querySelector(".desktop-nav .nav-cta");
+    if (authSection) authSection.classList.toggle("is-authenticated", loggedIn && !isPasswordRecovery);
+    if (accountNavLink) accountNavLink.textContent = loggedIn ? "My account" : "Sign in";
     if (isPasswordRecovery && loggedIn) {
       hasActiveSession = true;
       authArea.style.display = "block";
