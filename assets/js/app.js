@@ -1103,8 +1103,113 @@
     }catch(err){msg.textContent="Finance data could not load: "+(err.message||"check permissions");}
   }
 
+  async function loadAdminSupport() {
+    const enquiriesList = document.getElementById("adminEnquiriesList");
+    const reviewsList = document.getElementById("adminReviewsList");
+    const enquiriesMessage = document.getElementById("adminEnquiriesMessage");
+    const reviewsMessage = document.getElementById("adminReviewsMessage");
+    if (!supabaseClient) return;
+    if (enquiriesList) enquiriesList.replaceChildren();
+    if (reviewsList) reviewsList.replaceChildren();
+    try {
+      const { data, error } = await supabaseClient.from("enquiries")
+        .select("id,name,email,subject,message,created_at")
+        .order("created_at", { ascending: false }).limit(50);
+      if (error) throw error;
+      if (enquiriesMessage) enquiriesMessage.textContent = (data?.length || 0) + " recent customer enquiries.";
+      (data || []).forEach((item) => {
+        const card = document.createElement("article"); card.className = "partner-approval-card";
+        const title = document.createElement("h4"); title.textContent = item.subject || "Customer enquiry";
+        const meta = document.createElement("p"); meta.textContent = item.name + " · " + item.email + " · " + (item.created_at ? new Date(item.created_at).toLocaleString("en-IN") : "");
+        const body = document.createElement("p"); body.textContent = item.message;
+        card.append(title, meta, body); enquiriesList?.append(card);
+      });
+      if (!data?.length && enquiriesList) enquiriesList.textContent = "No enquiries received yet.";
+    } catch (error) {
+      if (enquiriesMessage) enquiriesMessage.textContent = "Enquiries could not be loaded: " + (error.message || "Please retry.");
+    }
+    try {
+      const { data, error } = await supabaseClient.from("reviews")
+        .select("id,rating,comment,status,created_at,packages(title)")
+        .order("created_at", { ascending: false }).limit(50);
+      if (error) throw error;
+      if (reviewsMessage) reviewsMessage.textContent = (data?.length || 0) + " submitted reviews. Only approved reviews are shown publicly.";
+      (data || []).forEach((item) => {
+        const card = document.createElement("article"); card.className = "partner-approval-card";
+        const title = document.createElement("h4"); title.textContent = (item.packages?.title || "Package review") + " · " + "★".repeat(Math.max(0, Math.min(5, Number(item.rating) || 0)));
+        const meta = document.createElement("p"); meta.textContent = "Status: " + (item.status || "pending") + (item.created_at ? " · " + new Date(item.created_at).toLocaleDateString("en-IN") : "");
+        const body = document.createElement("p"); body.textContent = item.comment || "No written comment.";
+        card.append(title, meta, body);
+        if (item.status === "pending") {
+          ["approved","rejected"].forEach((status) => {
+            const button = document.createElement("button"); button.type = "button"; button.className = "button " + (status === "approved" ? "button-dark" : "button-outline");
+            button.textContent = status === "approved" ? "Approve review" : "Reject review";
+            button.addEventListener("click", async () => {
+              button.disabled = true;
+              const { error: updateError } = await supabaseClient.from("reviews").update({ status }).eq("id", item.id);
+              if (updateError) { button.disabled = false; if (reviewsMessage) reviewsMessage.textContent = updateError.message; return; }
+              await loadAdminSupport();
+            });
+            card.append(button);
+          });
+        }
+        reviewsList?.append(card);
+      });
+      if (!data?.length && reviewsList) reviewsList.textContent = "No reviews submitted yet. No sample ratings are fabricated.";
+    } catch (error) {
+      if (reviewsMessage) reviewsMessage.textContent = "Reviews could not be loaded: " + (error.message || "Please retry.");
+    }
+  }
+
+  async function loadAdminAuditLog() {
+    const list = document.getElementById("adminAuditLogList");
+    const message = document.getElementById("adminAuditLogMessage");
+    if (!supabaseClient || !list) return;
+    list.replaceChildren();
+    try {
+      const { data, error } = await supabaseClient.from("admin_action_log")
+        .select("action,entity_type,entity_id,details,created_at")
+        .order("created_at", { ascending: false }).limit(30);
+      if (error) throw error;
+      if (message) message.textContent = (data?.length || 0) + " recorded admin actions.";
+      (data || []).forEach((item) => {
+        const row = document.createElement("article"); row.className = "partner-approval-card";
+        const title = document.createElement("strong"); title.textContent = item.action + " · " + item.entity_type;
+        const detail = document.createElement("p"); detail.textContent = "Reference: " + (item.entity_id || "—") + " · " + (item.created_at ? new Date(item.created_at).toLocaleString("en-IN") : "");
+        row.append(title, detail); list.append(row);
+      });
+      if (!data?.length) list.textContent = "No admin actions have been recorded yet.";
+    } catch (error) {
+      if (message) message.textContent = "Admin action history is unavailable: " + (error.message || "Please retry.");
+    }
+  }
+
+  function bindCustomerProfileForm(session) {
+    const form = document.getElementById("customerProfileForm");
+    if (!form || form.dataset.bound === "true") return;
+    form.dataset.bound = "true";
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const name = document.getElementById("customerProfileName").value.trim();
+      const phone = document.getElementById("customerProfilePhone").value.trim();
+      const message = document.getElementById("customerProfileMessage");
+      if (!name) { if (message) message.textContent = "Please enter your full name."; return; }
+      const button = form.querySelector('button[type="submit"]');
+      if (button) button.disabled = true;
+      if (message) message.textContent = "Saving your profile…";
+      try {
+        const { error } = await supabaseClient.from("profiles").update({ full_name: name, phone: phone || null }).eq("id", session.user.id);
+        if (error) throw error;
+        if (message) message.textContent = "Profile updated successfully.";
+      } catch (error) {
+        if (message) message.textContent = error.message || "Profile could not be saved.";
+      } finally { if (button) button.disabled = false; }
+    });
+  }
+
   function bindOperationsControls(){
     const bind=(id,fn)=>{const el=document.getElementById(id);if(el)el.addEventListener("click",fn);};
+    bind("refreshAdminSupport",loadAdminSupport);bind("refreshAdminReviews",loadAdminSupport);bind("refreshAdminAuditLog",loadAdminAuditLog);
     bind("refreshPartnerProfileRequests",loadAdminPartnerProfileRequests);bind("refreshAdminBookings",loadAdminBookings);bind("refreshTripCompletions",loadTripCompletionReviews);bind("createPartnerPayout",async()=>{
       const checks=[...document.querySelectorAll("#eligibleCommissionsList input:checked")];if(!checks.length)return;
       const partnerId=checks[0].dataset.partnerId;if(checks.some(x=>x.dataset.partnerId!==partnerId)){document.getElementById("adminFinanceMessage").textContent="Select commissions for one partner at a time.";return;}
@@ -1173,13 +1278,21 @@
     try {
       const { data: profile, error: profileError } = await supabaseClient
         .from("profiles")
-        .select("id, full_name, role")
+        .select("id, full_name, role, phone")
         .eq("id", session.user.id)
         .single();
 
       if (requestToken !== dashboardLoadToken) return;
       if (profileError || !profile) {
         throw profileError || new Error("Your account profile could not be verified.");
+      }
+
+      if (profile.role === "customer") {
+        const nameField = document.getElementById("customerProfileName");
+        const phoneField = document.getElementById("customerProfilePhone");
+        if (nameField) nameField.value = profile.full_name || "";
+        if (phoneField) phoneField.value = profile.phone || "";
+        bindCustomerProfileForm(session);
       }
 
       const { data: partner, error: partnerError } = await supabaseClient
@@ -1205,7 +1318,7 @@
         await loadAdminPackageApprovals();
         await loadAdminPackageEditRequests();
         await loadAdminPartnerProfileRequests();
-        await Promise.all([loadAdminBookings(),loadTripCompletionReviews(),loadAdminFinance()]);
+        await Promise.all([loadAdminBookings(),loadTripCompletionReviews(),loadAdminFinance(),loadAdminSupport(),loadAdminAuditLog()]);
         return;
       }
 
