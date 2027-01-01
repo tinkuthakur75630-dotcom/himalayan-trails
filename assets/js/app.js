@@ -2118,7 +2118,7 @@ if (partnerForm) {
     const field = (id) => document.getElementById(id);
     const phoneInput = field("partnerPhone");
     const experienceInput = field("partnerExperience");
-    const phoneDigits = (phoneInput?.value || "").replace(/\\D/g, "");
+    const phoneDigits = (phoneInput?.value || "").replace(/\D/g, "");
     const experienceRaw = experienceInput?.value.trim() || "";
     const experienceValue = Number(experienceRaw);
     const requiredValues = ["partnerFullName","partnerBusinessType","partnerState","partnerDistrict","partnerService","partnerRegion","partnerDescription"]
