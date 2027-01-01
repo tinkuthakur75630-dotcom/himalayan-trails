@@ -470,7 +470,7 @@
     try {
       const { data, error } = await supabaseClient
         .from("packages")
-        .select("id, title, destination, category, price_per_person, duration_days, description, itinerary, inclusions, exclusions, cover_image_url")
+        .select("id, title, destination, category, price_per_person, duration_days, cover_image_url")
         .eq("status", "approved")
         .order("created_at", { ascending: false })
         .limit(4);
@@ -489,164 +489,33 @@
           : /camp/.test(categoryKey) ? "camping"
           : /adventure/.test(categoryKey) ? "adventure"
           : categoryKey.trim();
+
         const photo = document.createElement("div");
         photo.className = "experience-photo";
         const img = document.createElement("img");
         img.src = item.cover_image_url && /^https?:\/\//i.test(item.cover_image_url)
           ? item.cover_image_url
           : "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85";
-        img.alt = item.title;
+        img.alt = item.title || "Himalayan journey";
         img.loading = "lazy";
         const tag = document.createElement("span");
         tag.textContent = item.category || "HIMALAYAN JOURNEY";
         photo.append(img, tag);
+
         const info = document.createElement("div");
         info.className = "experience-info";
         const title = document.createElement("h3");
-        title.textContent = item.title;
-        const destination = document.createElement("p");
-        destination.textContent = item.destination;
-        const description = document.createElement("p");
-        description.className = "package-short-description";
-        description.textContent = item.description;
+        title.textContent = item.title || "Himalayan journey";
+        const meta = document.createElement("p");
+        meta.className = "partner-package-public-meta";
+        meta.textContent = `${item.destination || "Himalayas"} · ${item.duration_days || "—"} day(s) · ₹${Number(item.price_per_person || 0).toLocaleString("en-IN")} per person`;
+
         const detailsLink = document.createElement("a");
         detailsLink.className = "button button-outline package-details-link";
         detailsLink.href = "#/package/" + encodeURIComponent(item.id);
-        detailsLink.textContent = "View package details";
-        const detailValues = [
-          ["Full itinerary", item.itinerary],
-          ["What's included", item.inclusions],
-          ["What's not included", item.exclusions]
-        ].filter((entry) => entry[1] && String(entry[1]).trim());
-        let detailPanel = null;
-        if (detailValues.length) {
-          detailPanel = document.createElement("details");
-          detailPanel.className = "package-detail-accordion";
-          const summary = document.createElement("summary");
-          summary.textContent = "View full package details";
-          detailPanel.append(summary);
-          detailValues.forEach(([label, value]) => {
-            const heading = document.createElement("strong");
-            heading.textContent = label;
-            const content = document.createElement("p");
-            content.textContent = value;
-            detailPanel.append(heading, content);
-          });
-        }
-        const meta = document.createElement("p");
-        meta.className = "partner-package-public-meta";
-        meta.textContent = `${item.destination || "Himalayas"} · ${item.duration_days} day(s) · ₹${Number(item.price_per_person).toLocaleString("en-IN")} per person`;
-        const bookingButton = document.createElement("button");
-        bookingButton.type = "button";
-        bookingButton.className = "button button-dark package-book-button";
-        bookingButton.textContent = "Request to book";
-        const bookingMessage = document.createElement("p");
-        bookingMessage.className = "dashboard-note package-booking-message";
-        bookingMessage.setAttribute("role", "status");
-        const bookingForm = document.createElement("form");
-        bookingForm.className = "package-booking-form";
-        bookingForm.hidden = true;
-        const dateLabel = document.createElement("label");
-        dateLabel.textContent = "Preferred travel date";
-        const dateInput = document.createElement("input");
-        dateInput.type = "date";
-        dateInput.required = true;
-        const today = new Date();
-        dateInput.min = [today.getFullYear(), String(today.getMonth()+1).padStart(2,"0"), String(today.getDate()).padStart(2,"0")].join("-");
-        dateLabel.append(dateInput);
-        const countLabel = document.createElement("label");
-        countLabel.textContent = "Travellers";
-        const countInput = document.createElement("input");
-        countInput.type = "number";
-        countInput.min = "1";
-        countInput.max = "20";
-        countInput.step = "1";
-        countInput.value = "1";
-        countInput.required = true;
-        countLabel.append(countInput);
-        const notesLabel = document.createElement("label");
-        notesLabel.textContent = "Pickup / special requests (optional)";
-        const notesInput = document.createElement("textarea");
-        notesInput.rows = 3;
-        notesInput.maxLength = 1000;
-        notesInput.placeholder = "Preferred pickup (for example, Shimla — extra charges may apply), or any other requests";
-        notesLabel.append(notesInput);
-        const total = document.createElement("p");
-        total.className = "package-booking-total";
-        const updateTotal = () => {
-          const count = Math.max(1, Number(countInput.value) || 1);
-          total.textContent = "Estimated total: ₹" + (Number(item.price_per_person) * count).toLocaleString("en-IN") + " · Payment is not collected at this stage.";
-        };
-        countInput.addEventListener("input", updateTotal);
-        updateTotal();
-        const submit = document.createElement("button");
-        submit.type = "submit";
-        submit.className = "button button-gold";
-        submit.textContent = "Send booking request";
-        const cancel = document.createElement("button");
-        cancel.type = "button";
-        cancel.className = "button button-outline";
-        cancel.textContent = "Cancel";
-        cancel.addEventListener("click", () => { bookingForm.hidden = true; bookingButton.hidden = false; });
-        bookingForm.append(dateLabel, countLabel, notesLabel, total, submit, cancel);
-        bookingButton.addEventListener("click", () => {
-          if (bookingButton.dataset.bookingSubmitted === "true") { window.location.hash = "/account"; return; }
-          if (!hasActiveSession) {
-            accountMessage.textContent = "Please sign in or create an account before requesting a booking.";
-            window.location.hash = "/account";
-            return;
-          }
-          bookingButton.hidden = true;
-          bookingForm.hidden = false;
-          dateInput.focus();
-        });
-        bookingForm.addEventListener("submit", async (event) => {
-          event.preventDefault();
-          if (!supabaseClient || !hasActiveSession) {
-            bookingMessage.textContent = "Your session has expired. Please sign in again.";
-            window.location.hash = "/account";
-            return;
-          }
-          const travellerCount = Number(countInput.value);
-          if (!Number.isInteger(travellerCount) || travellerCount < 1 || travellerCount > 20) {
-            bookingMessage.textContent = "Please enter between 1 and 20 travellers.";
-            return;
-          }
-          submit.disabled = true;
-          submit.textContent = "Sending request…";
-          bookingMessage.textContent = "";
-          try {
-            const { data: userData, error: userError } = await supabaseClient.auth.getUser();
-            if (userError || !userData.user) throw userError || new Error("Please sign in again.");
-            const totalAmount = Math.round(Number(item.price_per_person) * travellerCount * 100) / 100;
-            const { data: booking, error } = await supabaseClient.from("bookings").insert({
-              customer_id: userData.user.id,
-              package_id: item.id,
-              travel_date: dateInput.value,
-              traveller_count: travellerCount,
-              customer_notes: notesInput.value.trim() || null,
-              status: "requested",
-              total_amount: totalAmount,
-              payment_status: "unpaid",
-              payment_method: null
-            }).select("id").single();
-            if (error) throw error;
-            bookingForm.hidden = true;
-            bookingButton.hidden = false;
-            bookingButton.textContent = "Request sent · View bookings";
-            bookingButton.dataset.bookingSubmitted = "true";
-            bookingMessage.textContent = "Your request has been sent. Reference: " + booking.id.slice(0, 8).toUpperCase() + ". The partner will review it; no payment has been taken.";
-            await loadCustomerBookings(userData.user.id);
-          } catch (error) {
-            bookingMessage.textContent = error.message || "Your booking request could not be sent. Please try again.";
-          } finally {
-            submit.disabled = false;
-            submit.textContent = "Send booking request";
-          }
-        });
-        info.append(title, destination, description, detailsLink);
-        if (detailPanel) info.append(detailPanel);
-        info.append(meta, bookingButton, bookingForm, bookingMessage);
+        detailsLink.textContent = "View Details";
+
+        info.append(title, meta, detailsLink);
         card.append(photo, info);
         grid.append(card);
       });
@@ -657,20 +526,9 @@
       grid.replaceChildren();
       const message = document.createElement("p");
       message.className = "dashboard-note";
-      message.textContent = "Partner journeys are temporarily unavailable. Please refresh the page. (" + (error.message || "Unable to load approved packages") + ")";
+      message.textContent = "Approved journeys are temporarily unavailable. Please try again later.";
       grid.append(message);
     }
-  }
-
-  function resetPartnerPackageEditor() {
-    editingPartnerPackageId = null;
-    editingApprovedPackageId = null;
-    const form = document.getElementById("partnerPackageForm");
-    const button = document.getElementById("submitPackageButton");
-    const cancel = document.getElementById("cancelPackageEditButton");
-    if (form) form.reset();
-    if (button) button.innerHTML = 'Submit package for approval <span>↗</span>';
-    if (cancel) cancel.hidden = true;
   }
 
   async function loadPartnerBookings(partnerId) {
