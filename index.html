@@ -94,7 +94,7 @@
           <div class="booking-field booking-field-wide"><label for="bookingPickup">Pickup point</label><select id="bookingPickup" required><option value="">Choose pickup point</option><option value="At destination">At destination</option><option value="Shimla">Shimla (additional charges may apply)</option><option value="Other">Other / discuss with partner</option></select></div>
         </div>
         <details class="booking-contact-details">
-          <summary>Contact details <span>· required</span></summary>
+          <summary>Confirm contact details <span id="bookingContactHint">· required for this trip</span></summary>
           <div class="booking-form-grid booking-contact-grid">
             <div class="booking-field"><label for="bookingContactName">Your name</label><input id="bookingContactName" type="text" maxlength="120" autocomplete="name" required></div>
             <div class="booking-field"><label for="bookingContactPhone">Contact number</label><input id="bookingContactPhone" type="tel" maxlength="20" autocomplete="tel" required></div>
@@ -198,12 +198,12 @@
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">ACCOUNT DETAILS</p><h3>My Profile</h3></div><span class="dashboard-mini-icon" aria-hidden="true">○</span></div>
         <div class="profile-line"><span>Email address</span><strong id="dashboardEmail">—</strong></div>
         <div class="profile-line"><span>Account type</span><strong>Customer</strong></div>
-        <form id="customerProfileForm" class="trip-completion-form">
+        <details class="customer-profile-editor"><summary>Edit account details <span>Name and phone used to prefill booking contact details</span></summary><form id="customerProfileForm" class="trip-completion-form">
           <label for="customerProfileName">Full name</label><input id="customerProfileName" type="text" maxlength="120" autocomplete="name" required>
           <label for="customerProfilePhone">Mobile number</label><input id="customerProfilePhone" type="tel" maxlength="20" autocomplete="tel" placeholder="+91">
           <button class="button button-dark" type="submit">Save profile</button>
           <p id="customerProfileMessage" class="dashboard-note" role="status" aria-live="polite">Your profile details are private to your account.</p>
-        </form>
+        </form></details>
       </article>
       <article class="dashboard-panel dashboard-secondary-panel" id="savedTours">
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">YOUR SHORTLIST</p><h3>Saved Tours</h3></div><span class="dashboard-mini-icon" aria-hidden="true">♡</span></div>
