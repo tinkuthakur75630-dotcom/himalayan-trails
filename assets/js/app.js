@@ -989,6 +989,16 @@
     currentPartnerCanSubmit = false;
   }
 
+  function setBookingAdminOptionVisibility(visible) {
+    const option = document.querySelector(".booking-role-admin");
+    if (option) {
+      option.hidden = !visible;
+      option.setAttribute("aria-hidden", String(!visible));
+      if (!visible) option.setAttribute("tabindex", "-1");
+      else option.removeAttribute("tabindex");
+    }
+  }
+
   function setPartnerRegistrationVisibility(visible) {
     const section = document.getElementById("partner-registration");
     if (section) section.hidden = !visible || window.location.hash !== "#/partner";
@@ -1482,6 +1492,9 @@
       const adminDashboard = document.getElementById("adminDashboard");
       const roleStatus = document.getElementById("dashboardRoleStatus");
 
+      // Admin access shortcut is visible only to a verified partner account.
+      setBookingAdminOptionVisibility(profile.role === "partner");
+
       // Approved partners and admins should not see the public partner-registration CTA.
       setPartnerRegistrationVisibility(profile.role !== "partner" && profile.role !== "admin");
 
@@ -1564,6 +1577,7 @@
     hideDashboards();
 
     if (loggedIn) {
+      setBookingAdminOptionVisibility(false);
       userEmail.textContent = session.user.email || "Your account";
       const dashboardEmail = document.getElementById("dashboardEmail");
       if (dashboardEmail) dashboardEmail.textContent = session.user.email || "Not available";
@@ -1572,6 +1586,7 @@
     } else {
       dashboardLoadToken++;
       setPartnerRegistrationVisibility(true);
+      setBookingAdminOptionVisibility(false);
       userEmail.textContent = "";
       const dashboardEmail = document.getElementById("dashboardEmail");
       if (dashboardEmail) dashboardEmail.textContent = "—";
