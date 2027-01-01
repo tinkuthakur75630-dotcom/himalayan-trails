@@ -1098,9 +1098,13 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
  #adminDashboard #adminApprovals,#adminDashboard #adminBookings,#adminDashboard #adminFinance{grid-column:1/-1}
 }
 
-/* Tablet navigation: keep a working menu visible while desktop links are collapsed. */
-@media(min-width:641px) and (max-width:760px){
- .site-header{position:sticky;top:0;z-index:31}
  .mobile-menu-toggle{display:flex;position:absolute;right:16px;top:13px}
+ .mobile-menu{top:68px}
+}
+/* Tablet header: replace the crowded desktop links with the compact menu. */
+@media(min-width:641px) and (max-width:760px){
+ .site-header{height:68px;min-height:68px;padding:0 18px;justify-content:space-between}
+ .desktop-nav{display:none}
+ .mobile-menu-toggle{display:flex;position:static;flex:0 0 42px}
  .mobile-menu{top:68px}
 }
