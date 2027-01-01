@@ -467,6 +467,7 @@
     const titles={home:"HIMALAYAN TRAILS | Where Every Journey Becomes a Story",explore:"Explore Himalayan Journeys | HIMALAYAN TRAILS",package:"Journey Details | HIMALAYAN TRAILS",booking:"Plan Your Journey | HIMALAYAN TRAILS",destinations:"Himalayan Destinations | HIMALAYAN TRAILS",about:"Our Story | HIMALAYAN TRAILS",partner:"Partner with Himalayan Trails",contact:"Contact | HIMALAYAN TRAILS",account:"Your Travel Space | HIMALAYAN TRAILS"};
     document.title=titles[active]||titles.home;
     if(active==="package"&&window.HimalayanTrailsLoadPackageDetails){window.HimalayanTrailsLoadPackageDetails(route.split("/")[1]||"");}
+    if(active==="booking"&&window.HimalayanTrailsLoadBookingPage){window.HimalayanTrailsLoadBookingPage(route.split("/")[1]||"");}
     if(anchor){
       requestAnimationFrame(()=>document.getElementById(anchor)?.scrollIntoView({behavior:"smooth",block:"start"}));
     }else{
