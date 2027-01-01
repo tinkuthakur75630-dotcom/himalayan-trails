@@ -330,6 +330,7 @@
         owner.className = "dashboard-note";
         owner.textContent = `Partner: ${partner?.business_name || partner?.full_name || "Partner account"}`;
         const description = document.createElement("p");
+        description.className = "package-short-description";
         description.textContent = item.description;
         const actions = document.createElement("div");
         actions.className = "partner-approval-actions";
