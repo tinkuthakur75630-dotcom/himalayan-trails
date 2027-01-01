@@ -132,7 +132,8 @@
 
 <section class="quote-section" id="quote"><p class="eyebrow light">A DIFFERENT KIND OF JOURNEY</p><blockquote>“The mountains are not just a destination. They are a feeling you carry home.”</blockquote><span>— THE HIMALAYAN TRAILS SPIRIT</span></section>
 <section class="gallery-section" id="gallery"><div class="section-heading"><div><p class="eyebrow">MOMENTS FROM THE MOUNTAINS</p><h2>A glimpse of <em>the journey.</em></h2></div><p>Big horizons, quiet moments and memories waiting to happen.</p></div><div class="gallery-grid"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Snowy mountain peaks" loading="lazy"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Mountain lake landscape" loading="lazy"><img src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=900&q=85" alt="Himalayan mountain range" loading="lazy"></div></section>
-<section class="partner-banner" id="partner-registration" hidden><div class="partner-copy"><p class="eyebrow light">GROW WITH THE MOUNTAINS</p><h2>Are you a local<br><em>travel partner?</em></h2><p>Bring your local expertise to travellers looking for meaningful Himalayan experiences. Register your interest to join our partner network.</p></div><div class="partner-form-wrap"><h3>Become a partner</h3><p>Share a few details about your services.</p>
+<section class="partner-banner" id="partner-registration" hidden><div class="partner-copy"><p class="eyebrow light">GROW WITH THE MOUNTAINS</p><h2>Are you a local<br><em>travel partner?</em></h2><p>Bring your local expertise to travellers looking for meaningful Himalayan experiences. Register your interest to join our partner network.</p></div><div class="partner-form-wrap"><h3>New partner registration</h3><p>Are you joining Himalayan Trails for the first time? Share a few details about your services.</p>
+<p class="partner-existing-login">Already registered as a partner? <a href="#/account">Sign in to your account</a> to open your Partner Dashboard.</p>
 <form id="partnerForm">
 <label for="partnerFullName">Full name</label><input id="partnerFullName" type="text" autocomplete="name" required>
 <label for="partnerPhone">Phone number</label><input id="partnerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" minlength="7" maxlength="20" required>
@@ -380,21 +381,6 @@
 </main>
 <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">H</span><span>HIMALAYAN <b>TRAILS</b><small>WHERE EVERY JOURNEY BECOMES A STORY</small></span></a><div class="footer-links"><a href="#/about">Our story</a><a href="#/destinations">Destinations</a><a href="#/explore">Experiences</a><a href="#/partner">Partner with us</a><a href="#/contact">Contact</a><a href="#/contact">Help & Support</a><a href="#/contact">Policies</a></div><p>Discover the Himalayas with us.</p><small>© 2026 Himalayan Trails. All rights reserved.</small></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./assets/js/app.js"></script><script>
-(function(){
-  const partnerPage=document.getElementById("partner-registration");
-  if(!partnerPage)return;
-  function syncPartnerPage(){
-    const isPartner=window.location.hash==="#/partner";
-    partnerPage.hidden=!isPartner;
-    document.body.dataset.route=isPartner?"partner":"home";
-    if(isPartner) window.scrollTo(0,0);
-  }
-  window.addEventListener("hashchange",syncPartnerPage);
-  syncPartnerPage();
-})();
-</script>
-
-<script>
 (function(){
   const slides = Array.from(document.querySelectorAll(".hero-slide"));
   const dots = Array.from(document.querySelectorAll("[data-hero-dot]"));
