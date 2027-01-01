@@ -426,3 +426,18 @@ body[data-route="explore"] #livePackageGrid .partner-package-public-meta{font-si
  body[data-route="explore"] .explore-search-band .search-fields button{grid-column:1/-1;min-height:48px;height:48px;margin-top:2px;font-size:13px}
  body[data-route="explore"] #livePackageSection{padding-top:12px}
 }
+
+
+/* Strong mobile override: keep Explore filters compact in a true 2-column grid. */
+@media(max-width:700px){
+ body[data-route="explore"] section#search.explore-search-band{padding:12px 14px!important;margin:10px auto 6px!important;width:calc(100% - 28px)!important}
+ body[data-route="explore"] section#search .search-intro .eyebrow{font-size:8px!important;margin:0!important}
+ body[data-route="explore"] section#search .search-intro h2{font-size:21px!important;line-height:1.08!important;margin:3px 0 0!important}
+ body[data-route="explore"] section#search .search-intro p{display:none!important}
+ body[data-route="explore"] section#search .search-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px 8px!important;margin-top:9px!important}
+ body[data-route="explore"] section#search .search-fields label{display:flex!important;flex-direction:column!important;gap:3px!important;font-size:8px!important;line-height:1.2!important}
+ body[data-route="explore"] section#search .search-fields input,
+ body[data-route="explore"] section#search .search-fields select{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:38px!important;min-height:38px!important;padding:0 9px!important;font-size:12px!important}
+ body[data-route="explore"] section#search .search-fields button{grid-column:1/-1!important;width:100%!important;height:42px!important;min-height:42px!important;margin:1px 0 0!important;padding:0 12px!important;font-size:11px!important}
+ body[data-route="explore"] #livePackageSection{padding-top:8px!important}
+}
