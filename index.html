@@ -70,6 +70,7 @@
     <div class="section-heading"><div><p class="eyebrow">HANDPICKED FOR THE SEASON</p><h2>Trending This Season</h2></div><p>A small selection of journeys from our verified local partners.</p></div>
     <div id="livePackageGrid" class="live-package-grid"></div>
   </section>
+<section class="package-detail-page" id="packageDetails" hidden aria-live="polite"><div class="package-detail-back"><a href="#/explore">← Back to journeys</a></div><div id="packageDetailContent" class="package-detail-content"><p class="package-detail-loading">Loading journey details…</p></div></section>
 <section class="intro-section" id="about">
   <div class="intro-image"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1100&q=85" alt="Snow-covered Himalayan mountain under a starry sky" loading="lazy"><span class="image-stamp">THE HIMALAYAS<br>ARE CALLING</span></div>
   <div class="intro-copy"><p class="eyebrow">A LITTLE MORE THAN TRAVEL</p><h2>Go beyond the<br><em>ordinary.</em></h2><p>Himalayan Trails brings together mountain escapes, meaningful pilgrimages and outdoor adventures across India. We believe the best journeys are thoughtfully planned, locally rooted and remembered for a lifetime.</p><p>Whether you seek a new summit, a peaceful temple town or a slower way to experience the mountains, your journey begins here.</p><a class="text-link" href="#/destinations">Get to know the Himalayas <span>→</span></a></div>
@@ -414,6 +415,7 @@
   const routeMap = {
     home:["home","quickExplore","livePackageSection","destinations","why","how-it-works","partner-cta","final-booking-cta"],
     explore:["search","quickExplore","livePackageSection","destinations","tours"],
+    package:["packageDetails"],
     destinations:["search","destinations"],
     about:["about","trust","why","quote","gallery"],
     partner:["partner-registration"],
@@ -425,7 +427,8 @@
     const raw=decodeURIComponent(window.location.hash.slice(1));
     const isRoute=raw.startsWith("/");
     const route=(isRoute?raw.slice(1).split(/[?&]/)[0]:"home")||"home";
-    const active=routeMap[route]?route:"home";
+    const isPackageRoute=isRoute&&route.startsWith("package/");
+    const active=isPackageRoute?"package":(routeMap[route]?route:"home");
     const anchor=!isRoute&&raw?raw:null;
     pageSections.forEach(section=>{section.hidden=!routeMap[active].includes(section.id);});
     document.body.dataset.route=active;
@@ -434,8 +437,9 @@
       if(selected) link.setAttribute("aria-current","page");
       else link.removeAttribute("aria-current");
     });
-    const titles={home:"HIMALAYAN TRAILS | Where Every Journey Becomes a Story",explore:"Explore Himalayan Journeys | HIMALAYAN TRAILS",destinations:"Himalayan Destinations | HIMALAYAN TRAILS",about:"Our Story | HIMALAYAN TRAILS",partner:"Partner with Himalayan Trails",contact:"Contact | HIMALAYAN TRAILS",account:"Your Travel Space | HIMALAYAN TRAILS"};
+    const titles={home:"HIMALAYAN TRAILS | Where Every Journey Becomes a Story",explore:"Explore Himalayan Journeys | HIMALAYAN TRAILS",package:"Journey Details | HIMALAYAN TRAILS",destinations:"Himalayan Destinations | HIMALAYAN TRAILS",about:"Our Story | HIMALAYAN TRAILS",partner:"Partner with Himalayan Trails",contact:"Contact | HIMALAYAN TRAILS",account:"Your Travel Space | HIMALAYAN TRAILS"};
     document.title=titles[active]||titles.home;
+    if(active==="package"&&window.HimalayanTrailsLoadPackageDetails){window.HimalayanTrailsLoadPackageDetails(route.split("/")[1]||"");}
     if(anchor){
       requestAnimationFrame(()=>document.getElementById(anchor)?.scrollIntoView({behavior:"smooth",block:"start"}));
     }else{
