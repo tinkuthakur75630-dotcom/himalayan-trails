@@ -587,3 +587,7 @@ body[data-route="explore"] .journey-more-filters label{min-width:150px}
  .booking-enquiry-form .booking-field input,.booking-enquiry-form .booking-field select{min-height:42px}
 }
 @media(max-width:380px){.booking-form-grid{grid-template-columns:1fr}.booking-field-wide{grid-column:auto}}
+
+/* Clear path for returning partners */
+.partner-existing-login{margin:12px 0 16px;padding:11px 13px;border:1px solid rgba(198,154,69,.35);border-radius:8px;background:#fbfaf7;color:var(--navy,#102b46);font-size:12px;line-height:1.55}
+.partner-existing-login a{color:var(--navy,#102b46);font-weight:700;text-decoration:underline;text-underline-offset:3px}
