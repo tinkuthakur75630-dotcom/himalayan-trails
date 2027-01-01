@@ -329,3 +329,21 @@ body[data-route="home"] .hero-inner{padding-top:clamp(125px,16vh,175px)}
  .partner-cta-section h2{font-size:21px}
  .partner-cta-section .button{min-height:40px;padding:10px 15px}
 }
+
+
+/* Final homepage booking CTA and tighter trending cards */
+.final-booking-cta{padding:0 clamp(20px,6vw,90px) 38px;background:#fff}
+.final-booking-cta .custom-trip{width:min(1160px,100%);margin:0 auto;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.final-booking-cta .custom-trip h3{font:500 23px/1.2 Georgia,serif;color:#fff;margin:4px 0 6px}
+.final-booking-cta .custom-trip p:not(.eyebrow){font-size:11px;line-height:1.55;color:rgba(255,255,255,.82);margin:0}
+.final-booking-cta .button-outline{color:#fff;border-color:rgba(255,255,255,.58);white-space:nowrap}
+.live-package-grid .experience-card{flex-basis:clamp(210px,21vw,245px)}
+.live-package-grid .experience-photo{height:124px}
+@media(max-width:640px){
+ .final-booking-cta{padding:0 16px 30px}
+ .final-booking-cta .custom-trip{padding:20px;align-items:flex-start;flex-direction:column;gap:14px}
+ .final-booking-cta .custom-trip h3{font-size:21px}
+ .final-booking-cta .button-outline{min-height:40px;padding:10px 15px}
+ .live-package-grid .experience-card{flex-basis:72%}
+ .live-package-grid .experience-photo{height:116px}
+}
