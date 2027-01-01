@@ -1103,6 +1103,35 @@
     }catch(err){msg.textContent="Finance data could not load: "+(err.message||"check permissions");}
   }
 
+  async function loadAdminUsers() {
+    const list = document.getElementById("adminUsersList");
+    const message = document.getElementById("adminUsersMessage");
+    if (!supabaseClient || !list) return;
+    list.replaceChildren();
+    try {
+      const [profilesResult, partnersResult] = await Promise.all([
+        supabaseClient.from("profiles").select("id,full_name,role,phone,created_at").order("created_at",{ascending:false}).limit(100),
+        supabaseClient.from("partners").select("user_id,business_name,business_type,status")
+      ]);
+      if (profilesResult.error) throw profilesResult.error;
+      if (partnersResult.error) throw partnersResult.error;
+      const partnerByUser = new Map((partnersResult.data || []).map((item) => [item.user_id,item]));
+      const profiles = profilesResult.data || [];
+      if (message) message.textContent = profiles.length + " recent accounts shown.";
+      profiles.forEach((profile) => {
+        const partner = partnerByUser.get(profile.id);
+        const card = document.createElement("article"); card.className = "partner-approval-card";
+        const title = document.createElement("h4"); title.textContent = profile.full_name || "Unnamed account";
+        const meta = document.createElement("p"); meta.textContent = "Role: " + profile.role + " · " + (profile.phone || "No phone on profile");
+        const status = document.createElement("p"); status.textContent = partner ? ((partner.business_name || partner.business_type) + " · Partner status: " + partner.status) : "Customer account";
+        card.append(title,meta,status); list.append(card);
+      });
+      if (!profiles.length) list.textContent = "No accounts found.";
+    } catch (error) {
+      if (message) message.textContent = "Account directory could not be loaded: " + (error.message || "Please retry.");
+    }
+  }
+
   async function loadAdminSupport() {
     const enquiriesList = document.getElementById("adminEnquiriesList");
     const reviewsList = document.getElementById("adminReviewsList");
@@ -1261,11 +1290,34 @@
     try {
       const { data, error } = await supabaseClient
         .from("bookings")
-        .select("id, travel_date, traveller_count, customer_notes, status, total_amount, payment_status, created_at, packages!inner(title, destination)")
+        .select("id, package_id, travel_date, traveller_count, customer_notes, status, total_amount, payment_status, created_at, packages!inner(title, destination)")
         .eq("customer_id", customerId)
         .order("travel_date", { ascending: true });
       if (error) throw error;
       const bookings = data || [];
+      const bookingIds = bookings.map((item) => item.id);
+      let reviews = [];
+      if (bookingIds.length) {
+        const { data: reviewData, error: reviewError } = await supabaseClient.from("reviews")
+          .select("booking_id,status,rating,comment").eq("customer_id", customerId).in("booking_id", bookingIds);
+        if (reviewError) throw reviewError;
+        reviews = reviewData || [];
+      }
+      const reviewByBooking = new Map(reviews.map((review) => [review.booking_id, review]));
+      const reviewList = document.getElementById("customerReviewsList");
+      const reviewCount = document.getElementById("reviewCount");
+      if (reviewCount) reviewCount.textContent = String(reviews.length);
+      if (reviewList) {
+        reviewList.replaceChildren();
+        reviews.forEach((review) => {
+          const row = document.createElement("article"); row.className = "partner-booking-item";
+          const title = document.createElement("strong"); title.textContent = "Your review · " + "★".repeat(Math.max(0, Math.min(5, Number(review.rating) || 0)));
+          const status = document.createElement("span"); status.className = "package-status"; status.textContent = "Moderation: " + (review.status || "pending");
+          const comment = document.createElement("p"); comment.textContent = review.comment || "No written comment.";
+          row.append(title, status, comment); reviewList.append(row);
+        });
+        if (!reviews.length) reviewList.textContent = "No reviews submitted yet.";
+      }
       if (count) count.textContent = String(bookings.length);
       list.replaceChildren();
       if (!bookings.length) {
@@ -1289,6 +1341,34 @@
         status.className = "package-status";
         status.textContent = "Booking: " + String(booking.status || "requested").replaceAll("_", " ") + " · Payment: " + String(booking.payment_status || "unpaid").replaceAll("_", " ");
         card.append(title, destination, details, status);
+        const existingReview = reviewByBooking.get(booking.id);
+        if (booking.status === "completed" && !existingReview) {
+          const reviewForm = document.createElement("form"); reviewForm.className = "trip-completion-form";
+          const ratingLabel = document.createElement("label"); ratingLabel.textContent = "Rate this trip";
+          const ratingSelect = document.createElement("select");
+          [5,4,3,2,1].forEach((value) => { const option = document.createElement("option"); option.value = String(value); option.textContent = value + " / 5"; ratingSelect.append(option); });
+          ratingLabel.append(ratingSelect);
+          const commentLabel = document.createElement("label"); commentLabel.textContent = "Your feedback (optional)";
+          const commentInput = document.createElement("textarea"); commentInput.rows = 3; commentInput.maxLength = 1500; commentInput.placeholder = "Share what went well…"; commentLabel.append(commentInput);
+          const reviewButton = document.createElement("button"); reviewButton.type = "submit"; reviewButton.className = "button button-dark"; reviewButton.textContent = "Submit review";
+          const reviewMessage = document.createElement("p"); reviewMessage.className = "dashboard-note";
+          reviewForm.append(ratingLabel, commentLabel, reviewButton, reviewMessage);
+          reviewForm.addEventListener("submit", async (event) => {
+            event.preventDefault(); reviewButton.disabled = true; reviewMessage.textContent = "Submitting review…";
+            const { error: reviewInsertError } = await supabaseClient.from("reviews").insert({
+              booking_id: booking.id, customer_id: customerId, package_id: booking.package_id,
+              rating: Number(ratingSelect.value), comment: commentInput.value.trim() || null, status: "pending"
+            });
+            if (reviewInsertError) { reviewMessage.textContent = reviewInsertError.message; reviewButton.disabled = false; return; }
+            reviewMessage.textContent = "Review submitted. It will appear publicly after admin approval.";
+            await loadCustomerBookings(customerId);
+          });
+          card.append(reviewForm);
+        } else if (existingReview) {
+          const reviewStatus = document.createElement("p"); reviewStatus.className = "dashboard-note";
+          reviewStatus.textContent = "Review submitted · " + (existingReview.status || "pending") + " moderation";
+          card.append(reviewStatus);
+        }
         if (booking.customer_notes) {
           const note = document.createElement("p");
           note.textContent = "Your note: " + booking.customer_notes;
@@ -1351,7 +1431,7 @@
         await loadAdminPackageApprovals();
         await loadAdminPackageEditRequests();
         await loadAdminPartnerProfileRequests();
-        await Promise.all([loadAdminBookings(),loadTripCompletionReviews(),loadAdminFinance(),loadAdminSupport(),loadAdminAuditLog()]);
+        await Promise.all([loadAdminBookings(),loadTripCompletionReviews(),loadAdminFinance(),loadAdminSupport(),loadAdminAuditLog(),loadAdminUsers()]);
         return;
       }
 
