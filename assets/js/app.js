@@ -1407,17 +1407,20 @@
   }
 
   // Guests must be sent to sign-in when they tap the Bookings tab.
-  const mobileBookingsLink = document.querySelector('.mobile-nav a[href="#dashboard"]');
-  if (mobileBookingsLink) {
-    mobileBookingsLink.addEventListener("click", (event) => {
+  document.querySelectorAll('.mobile-nav a[href="#dashboard"]').forEach((mobileAccountLink) => {
+    mobileAccountLink.addEventListener("click", (event) => {
       if (!hasActiveSession) {
         event.preventDefault();
         const loginSection = document.getElementById("login");
         if (window.location.hash !== "#login") window.location.hash = "login";
         loginSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.setTimeout(() => {
+          document.getElementById("dashboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 250);
       }
     });
-  }
+  });
 
   if (!window.supabase) {
     showMessage("Supabase library could not load. Please refresh the page.");
