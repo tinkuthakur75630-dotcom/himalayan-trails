@@ -46,7 +46,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 .quick-category strong{font-size:12px;letter-spacing:.02em}
 .quick-category small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
 .trending-section{padding:52px clamp(20px,6vw,90px) 72px;background:#F7F8FA}
-.trending-section .section-heading{width:min(1160px,100%);margin:0 auto 26px}
+.trending-section .section-heading{width:min(1160px,100%);margin:0 auto 26px}\n.trending-section .section-heading h2{font-size:clamp(28px,3.2vw,38px);line-height:1.15}\n.trending-section .section-heading>p{max-width:300px;font-size:12px;line-height:1.55;color:var(--muted)}\n.live-package-grid .package-short-description{font-size:11px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .live-package-grid{width:min(1160px,100%);margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .live-package-grid .experience-card{background:#fff;border:1px solid var(--line);border-radius:7px;overflow:hidden;box-shadow:none}
 .live-package-grid .experience-photo{height:190px;overflow:hidden}
