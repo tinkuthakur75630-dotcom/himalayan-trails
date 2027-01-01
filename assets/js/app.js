@@ -2082,7 +2082,7 @@ partnerForm.addEventListener("submit", async function(event) {
 
   const phoneInput = document.getElementById("partnerPhone");
   const experienceInput = document.getElementById("partnerExperience");
-  const phoneDigits = (phoneInput?.value || "").replace(/\\D/g, "");
+  const phoneDigits = (phoneInput?.value || "").replace(/\D/g, "");
   const experienceValue = Number(experienceInput?.value);
 
   if (phoneDigits.length < 7 || phoneDigits.length > 15) {
