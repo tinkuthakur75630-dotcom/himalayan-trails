@@ -671,3 +671,72 @@ body[data-route="explore"] .journey-more-filters label{min-width:150px}
 .customer-profile-editor[open]>summary:after{content:"−"}
 .customer-profile-editor>summary span{font-size:10px;font-weight:450;color:var(--muted)}
 .customer-profile-editor .trip-completion-form{padding:0 15px 15px}
+
+
+/* Refined booking journey and account entry experience */
+.booking-assurance-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px;padding:16px 18px;background:#f7f8fa;border:1px solid #e8edf1;border-radius:12px}
+.booking-assurance-strip>div{display:flex;align-items:center;gap:11px;min-width:0}
+.booking-assurance-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:#f4eddf;color:#9a7436;font-size:11px;font-weight:800}
+.booking-assurance-strip strong,.booking-assurance-strip small{display:block}
+.booking-assurance-strip strong{font-size:12px;color:#102b46}
+.booking-assurance-strip small{margin-top:3px;font-size:10px;line-height:1.4;color:#71808d}
+.booking-form-section-heading{display:flex;align-items:flex-start;gap:13px;margin:0 0 17px;padding-bottom:15px;border-bottom:1px solid #edf0f2}
+.booking-form-section-heading>span{padding:6px 8px;border-radius:4px;background:#f4eddf;color:#92703a;font-size:9px;font-weight:800;letter-spacing:.08em}
+.booking-form-section-heading h2{margin:0!important;font:500 22px/1.2 Georgia,serif!important;color:#102b46}
+.booking-form-section-heading p{margin:5px 0 0;color:#74818c;font-size:11px;line-height:1.5}
+.booking-contact-heading{margin-top:25px}
+.booking-enquiry-form{border-radius:14px}
+.booking-contact-details{margin-top:16px;padding:13px 14px;border:1px solid #e4e9ed;border-radius:9px;background:#fbfcfd}
+.booking-contact-details summary{font-size:12px;font-weight:700;color:#102b46;cursor:pointer;list-style:none}
+.booking-contact-details summary::-webkit-details-marker{display:none}
+.booking-contact-details summary span{display:block;margin:4px 0 0 22px;color:#7b8791;font-size:10px;font-weight:400}
+.booking-extra-details{padding:12px 2px 0!important}
+.booking-summary-panel{border-radius:14px}
+.booking-summary-panel>.eyebrow{letter-spacing:.13em}
+.booking-disclaimer{padding:10px 12px;background:#f7f8fa;border-radius:7px}
+.auth-section{background:#f5f7f8!important;padding:clamp(44px,6vw,76px) clamp(18px,6vw,80px)!important}
+.auth-layout{width:min(1080px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.82fr);align-items:stretch;gap:clamp(28px,6vw,76px)}
+.auth-story-panel{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-height:470px;padding:clamp(28px,4vw,52px);border-radius:16px;background:linear-gradient(145deg,rgba(8,31,51,.97),rgba(16,57,79,.88)),url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85") center/cover;color:#fff}
+.auth-story-panel:after{content:"";position:absolute;width:260px;height:260px;right:-100px;bottom:-120px;border:1px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);pointer-events:none}
+.auth-story-panel .eyebrow{color:#d6ad60}
+.auth-story-panel h2{margin:10px 0 14px;font:500 clamp(34px,4vw,48px)/1.12 Georgia,serif;color:#fff;letter-spacing:-.03em}
+.auth-story-panel h2 em{color:#d6ad60}
+.auth-story-panel>p:not(.eyebrow){max-width:410px;color:rgba(255,255,255,.76);font-size:13px;line-height:1.8}
+.auth-benefit-list{display:grid;gap:17px;margin:30px 0}
+.auth-benefit-list>div{display:flex;align-items:center;gap:13px}
+.auth-benefit-list>div>span{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(214,173,96,.55);border-radius:50%;color:#d6ad60;font-size:9px;font-weight:800}
+.auth-benefit-list p{margin:0}
+.auth-benefit-list strong,.auth-benefit-list small{display:block}
+.auth-benefit-list strong{font-size:12px;color:#fff}
+.auth-benefit-list small{margin-top:4px;font-size:10px;color:rgba(255,255,255,.62)}
+.auth-explore-link{align-self:flex-start;color:#e5c98f;text-decoration:none;font-size:11px;font-weight:700;border-bottom:1px solid rgba(229,201,143,.45);padding-bottom:5px}
+.auth-explore-link span{margin-left:6px}
+.auth-card-column{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.auth-card-column .auth-box{width:100%;box-sizing:border-box;margin:0;padding:clamp(24px,3vw,36px);border:1px solid #e5e9ed;border-radius:14px;background:#fff;box-shadow:0 16px 45px rgba(16,43,70,.07)}
+.auth-card-column .auth-box h2{margin:0 0 7px;font:500 27px Georgia,serif;color:#102b46}
+.auth-card-column .auth-box .intro{margin:0 0 22px;color:#75818b;font-size:12px;line-height:1.6}
+.auth-card-column .auth-box label{display:block;margin:13px 0 6px;color:#526474;font-size:11px;font-weight:700}
+.auth-card-column .auth-box input{width:100%;box-sizing:border-box;margin:0 0 5px;min-height:46px;border-radius:7px}
+.auth-card-column .auth-box form>.button{width:100%;min-height:47px;margin-top:14px;border-radius:6px}
+.auth-card-column .switch{margin-top:18px;text-align:center;color:#73808a;font-size:11px}
+.auth-card-column .switch button,.auth-card-column #forgotPasswordButton{color:#9a7436;font-size:11px;font-weight:800}
+.auth-card-column #message,.auth-card-column #passwordResetMessage{font-size:11px;line-height:1.5}
+.auth-card-column #accountArea{margin-top:12px}
+.auth-signed-in-box{border-color:#e2e9e4!important;background:#fbfdfb!important}
+@media(max-width:760px){
+ .booking-assurance-strip{grid-template-columns:1fr;gap:11px;padding:13px 14px}
+ .booking-assurance-strip>div{gap:10px}
+ .booking-assurance-icon{width:29px;height:29px;flex-basis:29px}
+ .booking-form-section-heading h2{font-size:20px!important}
+ .auth-section{padding:28px 15px 82px!important}
+ .auth-layout{grid-template-columns:1fr;gap:14px}
+ .auth-story-panel{min-height:0;padding:24px 22px;border-radius:12px}
+ .auth-story-panel h2{font-size:32px}
+ .auth-benefit-list{grid-template-columns:1fr;gap:12px;margin:18px 0}
+ .auth-benefit-list>div>span{width:26px;height:26px;flex-basis:26px}
+ .auth-card-column .auth-box{padding:23px 20px;border-radius:12px}
+}
+@media(min-width:761px) and (max-width:980px){
+ .auth-layout{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:24px}
+ .auth-story-panel{padding:28px;min-height:430px}
+}
