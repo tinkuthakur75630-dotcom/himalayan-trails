@@ -806,7 +806,9 @@
     }
   }
 
+  let partnerBookingsRequest = 0;
   async function loadPartnerBookings(partnerId) {
+    const requestId = ++partnerBookingsRequest;
     const list = document.getElementById("partnerBookingsList");
     const message = document.getElementById("partnerBookingsMessage");
     if (!list || !message || !supabaseClient || !partnerId) return;
@@ -824,6 +826,7 @@
         .eq("packages.partner_id", partnerId)
         .order("travel_date", { ascending: true });
       if (error) throw error;
+      if (requestId !== partnerBookingsRequest) return;
 
       const bookings = data || [];
       const newBookingCount = document.getElementById("partnerNewBookingCount");
@@ -872,6 +875,7 @@
         list.append(card);
       });
     } catch (error) {
+      if (requestId !== partnerBookingsRequest) return;
       list.replaceChildren();
       message.textContent = "Could not load your bookings.";
       const detail = document.createElement("p");
@@ -880,7 +884,9 @@
     }
   }
 
+  let partnerPackagesRequest = 0;
   async function loadPartnerPackages(partnerId) {
+    const requestId = ++partnerPackagesRequest;
     const list = document.getElementById("partnerPackageList");
     if (!list || !supabaseClient || !partnerId) return;
     list.replaceChildren();
@@ -895,6 +901,7 @@
         .eq("partner_id", partnerId)
         .order("created_at", { ascending: false });
       if (error) throw error;
+      if (requestId !== partnerPackagesRequest) return;
       const packageIds = (data || []).map((item) => item.id);
       const activePackageCount = document.getElementById("partnerActivePackageCount");
       if (activePackageCount) activePackageCount.textContent = String((data || []).filter((item) => item.status === "approved").length);
@@ -906,6 +913,7 @@
           .in("package_id", packageIds)
           .order("created_at", { ascending: false });
         if (requestError) throw requestError;
+        if (requestId !== partnerPackagesRequest) return;
         editRequests = requestData || [];
       }
       const latestRequestByPackage = new Map();
@@ -1027,6 +1035,7 @@
         list.append(card);
       });
     } catch (error) {
+      if (requestId !== partnerPackagesRequest) return;
       list.replaceChildren();
       const detail = document.createElement("p");
       detail.textContent = error.message || "Could not load your packages. Please refresh and try again.";
@@ -1178,19 +1187,20 @@
     const fields={partnerPublicName:partner.full_name,partnerProfileBusinessName:partner.business_name,partnerPublicDescription:partner.description,partnerProfileExperience:partner.experience_years,partnerServiceRegion:partner.service_region,partnerPhotoUrl:partner.profile_photo_url,partnerInstagramUrl:partner.instagram_url,partnerYoutubeUrl:partner.youtube_url,partnerGalleryUrls:(partner.gallery_urls||[]).join("\n")};
     Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value??"";});
     const status=document.getElementById("partnerProfileRequestStatus"),msg=document.getElementById("partnerProfileMessage");
+    if (!supabaseClient) { if (msg) msg.textContent = "Partner profile service is temporarily unavailable."; return; }
     const {data,error}=await supabaseClient.from("partner_profile_edit_requests").select("id,status,review_note,created_at").eq("partner_id",partner.id).order("created_at",{ascending:false}).limit(5);
     if(error){msg.textContent="Profile request history could not load: "+error.message;return;}
     status.replaceChildren();(data||[]).forEach(req=>{const p=document.createElement("p");p.className="dashboard-note";p.textContent="Profile request: "+req.status+(req.review_note?" · Admin note: "+req.review_note:"");status.append(p);});
     if(form.dataset.submitBound!=="true"){
       form.dataset.submitBound="true";
       form.addEventListener("submit",async ev=>{
-      ev.preventDefault();const button=form.querySelector('button[type="submit"]');if(button?.disabled)return;if(button)button.disabled=true;
+      ev.preventDefault();if(form.dataset.submitting==="true")return;form.dataset.submitting="true";const button=form.querySelector('button[type="submit"]');if(button)button.disabled=true;
       try{
         const urls=document.getElementById("partnerGalleryUrls").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
         const proposed={full_name:document.getElementById("partnerPublicName").value.trim(),business_name:document.getElementById("partnerProfileBusinessName").value.trim(),description:document.getElementById("partnerPublicDescription").value.trim(),experience_years:Number(document.getElementById("partnerProfileExperience").value||0),service_region:document.getElementById("partnerServiceRegion").value.trim(),profile_photo_url:document.getElementById("partnerPhotoUrl").value.trim(),instagram_url:document.getElementById("partnerInstagramUrl").value.trim(),youtube_url:document.getElementById("partnerYoutubeUrl").value.trim(),gallery_urls:urls};
         const {error:rpcError}=await supabaseClient.rpc("submit_partner_profile_changes",{p_proposed_data:proposed});if(rpcError)throw rpcError;
         msg.textContent="Profile changes submitted. They will appear publicly after admin approval.";form.reset();await loadPartnerProfile(partner);
-      }catch(err){msg.textContent=err.message||"Could not submit profile changes.";}finally{if(button)button.disabled=false;}
+      }catch(err){msg.textContent=err.message||"Could not submit profile changes.";}finally{delete form.dataset.submitting;if(button)button.disabled=false;}
       });
     }
   }
