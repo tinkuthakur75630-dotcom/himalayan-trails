@@ -79,22 +79,22 @@
   <div class="booking-page-wrap">
     <a class="package-detail-back" href="#/explore">← Back to journeys</a>
     <div class="booking-page-heading"><p class="eyebrow">YOUR NEXT HIMALAYAN STORY</p><h1>Plan your <em>journey.</em></h1><p>Share your preferred date and travel details. The partner must confirm availability and any additional charges before a booking is final.</p></div>
-    <nav class="booking-role-options" aria-label="Choose account type">
-      <a class="booking-role-option booking-role-customer" href="#bookingEnquiryForm" aria-current="page"><strong>Customer</strong><span>Continue with trip details</span></a>
-      <a class="booking-role-option" href="#/account"><strong>Existing Partner</strong><span>Partner sign in</span></a>
-      <a class="booking-role-option booking-role-admin" href="#/account" hidden><strong>Admin access</strong><span>Partner-only access option</span></a>
-      <a class="booking-role-option" href="#/partner"><strong>New Partner</strong><span>Register your services</span></a>
-    </nav>
+    <div class="booking-assurance-strip" aria-label="Booking information">
+      <div><span class="booking-assurance-icon">01</span><span><strong>Choose your dates</strong><small>Tell us when you want to travel</small></span></div>
+      <div><span class="booking-assurance-icon">02</span><span><strong>Confirm trip details</strong><small>Pickup and traveller information</small></span></div>
+      <div><span class="booking-assurance-icon">03</span><span><strong>Partner confirms</strong><small>Availability and final charges checked</small></span></div>
+    </div>
     <div class="booking-page-grid">
       <form id="bookingEnquiryForm" class="booking-enquiry-form">
-        <h2>Booking details</h2>
+        <div class="booking-form-section-heading"><span>STEP 1</span><div><h2>Your trip preferences</h2><p>Set the essentials for your Himalayan journey.</p></div></div>
         <div class="booking-form-grid">
           <div class="booking-field"><label for="bookingTravelDate">Travel date</label><input id="bookingTravelDate" type="date" required></div>
           <div class="booking-field"><label for="bookingTravellerCount">Travellers</label><input id="bookingTravellerCount" type="number" min="1" max="30" value="1" required></div>
           <div class="booking-field booking-field-wide"><label for="bookingPickup">Pickup point</label><select id="bookingPickup" required><option value="">Choose pickup point</option><option value="At destination">At destination</option><option value="Shimla">Shimla (additional charges may apply)</option><option value="Other">Other / discuss with partner</option></select></div>
         </div>
+        <div class="booking-form-section-heading booking-contact-heading"><span>STEP 2</span><div><h2>Traveller contact</h2><p>We’ll use these details to coordinate with the local partner.</p></div></div>
         <details class="booking-contact-details">
-          <summary>Confirm contact details <span id="bookingContactHint">· required for this trip</span></summary>
+          <summary>＋ Add / confirm contact details <span id="bookingContactHint">· required for this trip</span></summary>
           <div class="booking-form-grid booking-contact-grid">
             <div class="booking-field"><label for="bookingContactName">Your name</label><input id="bookingContactName" type="text" maxlength="120" autocomplete="name" required></div>
             <div class="booking-field"><label for="bookingContactPhone">Contact number</label><input id="bookingContactPhone" type="tel" maxlength="20" autocomplete="tel" required></div>
@@ -150,9 +150,25 @@
 <label for="partnerDescription">About your services</label><textarea id="partnerDescription" rows="3" required></textarea>
 <button class="button button-dark" type="submit">Submit interest <span>↗</span></button><p id="partnerMessage" role="status" aria-live="polite"></p>
 </form></div></section>
-<section class="auth-section" id="login"><div class="auth-heading"><p class="eyebrow">YOUR TRAVEL SPACE</p><h2>Your next journey<br><em>starts here.</em></h2><p>Sign in or create an account to continue.</p></div>
+<section class="auth-section" id="login">
+<div class="auth-layout">
+  <div class="auth-story-panel">
+    <p class="eyebrow">YOUR TRAVEL SPACE</p>
+    <h2>Every great journey<br>begins with a <em>hello.</em></h2>
+    <p>Sign in to keep your Himalayan plans, booking activity and account details together.</p>
+    <div class="auth-benefit-list">
+      <div><span>01</span><p><strong>Your journeys, together</strong><small>Find your booking activity in one place.</small></p></div>
+      <div><span>02</span><p><strong>Simple trip planning</strong><small>Keep traveller details ready for your next booking.</small></p></div>
+      <div><span>03</span><p><strong>Local experiences</strong><small>Discover journeys offered by local travel partners.</small></p></div>
+    </div>
+    <a class="auth-explore-link" href="#/explore">Explore journeys before signing in <span>↗</span></a>
+  </div>
+  <div class="auth-card-column">
 <div class="auth-box" id="authArea"><h2 id="formTitle">Welcome Back</h2><p class="intro" id="formIntro">Sign in to your account.</p><form id="authForm"><div id="nameField" class="hidden"><label for="fullName">Full Name</label><input id="fullName" type="text" placeholder="Enter your full name"></div><label for="email">Email Address</label><input id="email" type="email" placeholder="Enter your email" required><label for="password">Password</label><input id="password" type="password" placeholder="At least 6 characters" required minlength="6"><button class="button button-dark" id="submitButton" type="submit">Sign In</button></form><div class="switch" id="switchArea"><span id="switchText">Don't have an account?</span> <button type="button" id="switchButton">Create Account</button></div><div class="switch" id="forgotPasswordArea"><button type="button" id="forgotPasswordButton">Forgot password?</button></div><form id="passwordResetForm" class="hidden"><h3>Set a new password</h3><label for="newPassword">New password</label><input id="newPassword" type="password" placeholder="At least 6 characters" minlength="6" required><button class="button button-dark" type="submit">Update password</button></form><p id="passwordResetMessage" role="status" aria-live="polite"></p><p id="message" role="status" aria-live="polite"></p></div>
-<div class="auth-box" id="accountArea"><h2>You are signed in!</h2><p class="intro" id="userEmail"></p><button class="button button-dark" id="logoutButton" type="button">Logout</button><p id="accountMessage" role="status"></p></div></section>
+<div class="auth-box auth-signed-in-box" id="accountArea"><h2>You are signed in!</h2><p class="intro" id="userEmail"></p><button class="button button-dark" id="logoutButton" type="button">Logout</button><p id="accountMessage" role="status"></p></div>
+  </div>
+</div>
+</section>
 <section id="dashboard" style="display:none" aria-labelledby="dashboardTitle">
   <div class="dashboard-wrap">
     <div class="dashboard-heading">
