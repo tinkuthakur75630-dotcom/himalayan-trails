@@ -585,23 +585,10 @@
         const now = new Date();
         date.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0,10);
       }
-      // Reuse saved account details so customers do not have to type the same information twice.
-      const { data: authData } = await supabaseClient.auth.getUser();
-      if (authData?.user) {
-        const { data: profile } = await supabaseClient.from("profiles")
-          .select("full_name,phone").eq("id", authData.user.id).maybeSingle();
-        const nameField = document.getElementById("bookingContactName");
-        const phoneField = document.getElementById("bookingContactPhone");
-        const emailField = document.getElementById("bookingContactEmail");
-        if (nameField && profile?.full_name) nameField.value = profile.full_name;
-        if (phoneField && profile?.phone) phoneField.value = profile.phone;
-        if (emailField && authData.user.email) emailField.value = authData.user.email;
-        const hint = document.getElementById("bookingContactHint");
-        if (hint) hint.textContent = "· prefilled from your profile — confirm or edit";
-      }
+      // Booking is intentionally a trip-planning preview, not an account or contact-registration form.
       form.onsubmit = (event) => {
         event.preventDefault();
-        if (status) status.textContent = "Your trip details look complete for this preview. This form does not send a booking request yet; please use Contact Us to discuss availability with our team.";
+        if (status) status.textContent = "Your trip preferences are ready for review. This is a planning preview only; no booking request has been sent or saved.";
       };
     } catch (error) {
       summary.textContent = error.message || "Could not load this package.";
