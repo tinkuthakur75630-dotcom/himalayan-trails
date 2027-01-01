@@ -1529,18 +1529,13 @@
   }
 
   // Guests must be sent to sign-in when they tap the Bookings tab.
-  document.querySelectorAll('.mobile-nav a[href="#dashboard"]').forEach((mobileAccountLink) => {
-    mobileAccountLink.addEventListener("click", (event) => {
-      if (!hasActiveSession) {
-        event.preventDefault();
-        const loginSection = document.getElementById("login");
-        if (window.location.hash !== "#login") window.location.hash = "login";
-        loginSection?.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        window.setTimeout(() => {
-          document.getElementById("dashboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 250);
-      }
+  document.querySelectorAll('.mobile-nav a[data-account-target]').forEach((mobileAccountLink) => {
+    mobileAccountLink.addEventListener("click", () => {
+      if (!hasActiveSession) return;
+      const target = mobileAccountLink.dataset.accountTarget;
+      window.setTimeout(() => {
+        document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 350);
     });
   });
 
