@@ -477,7 +477,7 @@
         }
         const meta = document.createElement("p");
         meta.className = "partner-package-public-meta";
-        meta.textContent = `${item.duration_days} day(s) · ₹${Number(item.price_per_person).toLocaleString("en-IN")} per person`;
+        meta.textContent = `${item.destination || "Himalayas"} · ${item.duration_days} day(s) · ₹${Number(item.price_per_person).toLocaleString("en-IN")} per person`;
         const bookingButton = document.createElement("button");
         bookingButton.type = "button";
         bookingButton.className = "button button-dark package-book-button";
