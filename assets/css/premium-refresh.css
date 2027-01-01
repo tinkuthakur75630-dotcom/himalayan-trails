@@ -961,3 +961,51 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
  .auth-story-panel{padding:24px;min-height:440px}
  .auth-story-panel h2{font-size:34px}
 }
+
+
+/* Customer dashboard: consistent cards, readable trip/review rows and mobile-safe profile editing. */
+#dashboard .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+#dashboard #myBookings{grid-column:1/-1}
+#dashboard #customerProfile,#dashboard #savedTours{grid-column:auto;min-width:0}
+#dashboard #myReviews{grid-column:1/-1;min-width:0}
+#dashboard .dashboard-panel{min-width:0;overflow-wrap:anywhere}
+#dashboard .dashboard-panel>p{line-height:1.65}
+#dashboard .dashboard-panel-heading{gap:12px;align-items:center}
+#dashboard .dashboard-panel-heading>div{min-width:0}
+#dashboard .dashboard-mini-icon{flex:0 0 auto}
+#customerBookingsList,#customerSavedToursList,#customerReviewsList{min-width:0;display:grid;gap:10px}
+#customerReviewsList>.partner-booking-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:start;padding:14px;border:1px solid #e5e9ec;border-radius:10px;background:#fff}
+#customerReviewsList>.partner-booking-item strong{min-width:0;color:#102b46;line-height:1.45}
+#customerReviewsList>.partner-booking-item .package-status{justify-self:end;max-width:100%;white-space:normal;text-align:center}
+#customerReviewsList>.partner-booking-item p{grid-column:1/-1;margin:0;color:#667684;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+#dashboard .customer-profile-editor{border-top:1px solid #edf0f2;padding-top:13px}
+#dashboard .customer-profile-editor summary{display:flex;flex-direction:column;gap:4px;cursor:pointer;color:#102b46;font-size:12px;font-weight:650;line-height:1.5}
+#dashboard .customer-profile-editor summary span{font-size:10px;font-weight:400;color:#77848e}
+#dashboard .customer-profile-editor form{margin-top:12px;min-width:0}
+#dashboard .customer-profile-editor form input{min-width:0;max-width:100%;min-height:44px;box-sizing:border-box}
+#dashboard .customer-profile-editor form button{width:100%;justify-content:center;min-height:42px}
+#dashboard .profile-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf0f2;font-size:11px}
+#dashboard .profile-line strong{min-width:0;text-align:right;overflow-wrap:anywhere}
+#dashboard .saved-tour-card{min-width:0}
+#dashboard .saved-tour-card strong{line-height:1.45;overflow-wrap:anywhere}
+#dashboard .saved-tour-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#dashboard .saved-tour-actions .button{width:100%;min-width:0;justify-content:center;white-space:normal}
+#dashboard .customer-trip-card{min-width:0}
+@media(max-width:760px){
+ #dashboard .dashboard-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+ #dashboard #myBookings,#dashboard #customerProfile,#dashboard #savedTours,#dashboard #myReviews{grid-column:1}
+ #dashboard .dashboard-panel{padding:15px!important}
+ #dashboard #myBookings{padding:16px!important}
+ #dashboard .dashboard-panel-heading h3{font-size:19px!important}
+ #dashboard .profile-line{align-items:flex-start}
+ #dashboard .customer-profile-editor summary{padding:5px 0}
+ #customerReviewsList>.partner-booking-item{grid-template-columns:minmax(0,1fr);gap:7px;padding:12px}
+ #customerReviewsList>.partner-booking-item .package-status{justify-self:start}
+ #customerReviewsList>.partner-booking-item p{grid-column:auto}
+ #dashboard .saved-tour-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #dashboard .saved-tour-actions .button{font-size:10px;padding:8px 7px}
+}
+@media(min-width:761px) and (max-width:1020px){
+ #dashboard .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ #dashboard #myBookings,#dashboard #myReviews{grid-column:1/-1}
+}
