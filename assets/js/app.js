@@ -584,7 +584,7 @@
       if (date) date.min = new Date().toISOString().slice(0,10);
       form.onsubmit = (event) => {
         event.preventDefault();
-        if (status) status.textContent = "Your details have not been sent. The booking request connection is not active yet. Please contact our team to discuss this journey.";
+        if (status) status.textContent = "Details checked for preview only. Nothing has been sent or saved. Please use Contact Us to discuss this journey with our team.";
       };
     } catch (error) {
       summary.textContent = error.message || "Could not load this package.";
