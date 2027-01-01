@@ -1113,3 +1113,12 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
 @media(max-width:640px){
  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 }
+
+/* Navigation visibility: keep the app bar on phones/tablets, not desktop. */
+.mobile-bottom-nav{box-sizing:border-box;height:76px}
+@media(min-width:761px){
+ .mobile-bottom-nav{display:none}
+}
+@media(max-width:760px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
