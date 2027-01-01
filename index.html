@@ -92,7 +92,7 @@
           <div class="booking-field"><label for="bookingTravellerCount">Travellers</label><input id="bookingTravellerCount" type="number" min="1" max="30" value="1" required></div>
           <div class="booking-field booking-field-wide"><label for="bookingPickup">Pickup point</label><select id="bookingPickup" required><option value="">Choose pickup point</option><option value="At destination">At destination</option><option value="Shimla">Shimla (additional charges may apply)</option><option value="Other">Other / discuss with partner</option></select></div>
         </div>
-        <div class="booking-form-section-heading booking-contact-heading"><span>STEP 2</span><div><h2>Anything else for your trip?</h2><p>Add an optional note for your own planning.</p></div></div>
+        <div class="booking-form-section-heading booking-extra-heading"><span>STEP 2</span><div><h2>Anything else for your trip?</h2><p>Add an optional note for your own planning.</p></div></div>
         <details class="booking-extra-details"><summary>＋ Add a special request <span>(optional)</span></summary><label for="bookingExtraNotes">Trip preferences or other requirements</label><textarea id="bookingExtraNotes" rows="3" maxlength="1500" placeholder="For example: pickup preference, preferred route or other trip details"></textarea></details>
         <button class="button button-gold booking-review-button" type="submit">Review trip details ↗</button>
         <p id="bookingEnquiryStatus" role="status" aria-live="polite"></p>
@@ -198,7 +198,7 @@
         <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">ACCOUNT DETAILS</p><h3>My Profile</h3></div><span class="dashboard-mini-icon" aria-hidden="true">○</span></div>
         <div class="profile-line"><span>Email address</span><strong id="dashboardEmail">—</strong></div>
         <div class="profile-line"><span>Account type</span><strong>Customer</strong></div>
-        <details class="customer-profile-editor"><summary>Edit account details <span>Name and phone used to prefill booking contact details</span></summary><form id="customerProfileForm" class="trip-completion-form">
+        <details class="customer-profile-editor"><summary>Edit account details <span>Name and phone saved in your customer profile</span></summary><form id="customerProfileForm" class="trip-completion-form">
           <label for="customerProfileName">Full name</label><input id="customerProfileName" type="text" maxlength="120" autocomplete="name" required>
           <label for="customerProfilePhone">Mobile number</label><input id="customerProfilePhone" type="tel" maxlength="20" autocomplete="tel" placeholder="+91">
           <button class="button button-dark" type="submit">Save profile</button>
