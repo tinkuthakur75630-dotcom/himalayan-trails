@@ -554,6 +554,13 @@
     const form = document.getElementById("bookingEnquiryForm");
     const status = document.getElementById("bookingEnquiryStatus");
     if (!summary || !form || !packageId || !supabaseClient) return;
+    if (!form.dataset.contactValidationBound) {
+      form.addEventListener("invalid", (event) => {
+        const contactSection = event.target.closest(".booking-contact-details");
+        if (contactSection) contactSection.open = true;
+      }, true);
+      form.dataset.contactValidationBound = "true";
+    }
     summary.textContent = "Loading package…";
     try {
       const { data: item, error } = await supabaseClient.from("packages")
