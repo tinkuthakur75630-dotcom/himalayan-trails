@@ -647,3 +647,14 @@ body[data-route="explore"] .journey-more-filters label{min-width:150px}
 .contact-shortcuts a span{color:var(--gold)}
 .contact-shortcuts a:hover{color:var(--gold)}
 .help-grid a{color:var(--pine);font-weight:700;text-decoration:underline;text-decoration-color:rgba(198,154,69,.7);text-underline-offset:3px}
+
+
+/* Keep the partner workspace compact: open the package editor only on demand. */
+.partner-editor-details{margin:14px 0 18px;border:1px solid #e4e9ed;border-radius:10px;background:#fff;overflow:hidden}
+.partner-editor-details>summary{display:flex;flex-direction:column;gap:4px;padding:13px 15px;cursor:pointer;list-style:none;color:var(--navy,#102b46);font-size:13px;font-weight:750}
+.partner-editor-details>summary::-webkit-details-marker{display:none}
+.partner-editor-details>summary:after{content:"＋";position:absolute;right:18px;color:var(--gold,#c69a45)}
+.partner-editor-details[open]>summary:after{content:"−"}
+.partner-editor-details>summary span{font-size:10px;font-weight:450;color:var(--muted)}
+.partner-editor-details .partner-package-form{padding:0 15px 15px;border:0;margin:0}
+.partner-editor-details[hidden]{display:none!important}
