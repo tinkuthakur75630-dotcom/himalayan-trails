@@ -427,12 +427,17 @@
     try {
       const { data: item, error } = await supabaseClient
         .from("packages")
-        .select("id, title, destination, category, price_per_person, duration_days, description, itinerary, inclusions, exclusions, cover_image_url")
+        .select("id, partner_id, title, destination, category, price_per_person, duration_days, description, itinerary, inclusions, exclusions, cover_image_url")
         .eq("id", packageId)
         .eq("status", "approved")
         .maybeSingle();
       if (error) throw error;
       if (!item) throw new Error("This journey is unavailable or is no longer published.");
+      let partnerLabel = "";
+      if (item.partner_id) {
+        const { data: partner } = await supabaseClient.from("partners").select("business_name, full_name").eq("id", item.partner_id).maybeSingle();
+        partnerLabel = partner?.business_name || partner?.full_name || "";
+      }
       content.replaceChildren();
       const image = document.createElement("img");
       image.className = "package-detail-hero-image";
@@ -442,17 +447,18 @@
       const intro = document.createElement("div"); intro.className = "package-detail-intro";
       const eyebrow = document.createElement("p"); eyebrow.className = "eyebrow"; eyebrow.textContent = item.category || "HIMALAYAN EXPERIENCE";
       const heading = document.createElement("h1"); heading.textContent = item.title || "Himalayan journey";
-      const destination = document.createElement("p"); destination.className = "package-detail-destination"; destination.textContent = item.destination || "Himalayas";
+      const destination = document.createElement("p"); destination.className = "package-detail-destination"; destination.textContent = "⌖ " + (item.destination || "Himalayas");
       const summary = document.createElement("p"); summary.className = "package-detail-summary"; summary.textContent = item.description || "Explore this journey with Himalayan Trails.";
       const meta = document.createElement("div"); meta.className = "package-detail-meta";
-      [String(item.duration_days || "—") + " day(s)", "₹" + Number(item.price_per_person || 0).toLocaleString("en-IN") + " per person"].forEach(value => { const chip = document.createElement("span"); chip.textContent = value; meta.append(chip); });
+      [["Duration",String(item.duration_days || "—") + " day(s)"],["Starting price","₹" + Number(item.price_per_person || 0).toLocaleString("en-IN") + " / person"]].forEach(([label,value]) => { const chip = document.createElement("span"); const small = document.createElement("small"); small.textContent = label; const strong = document.createElement("strong"); strong.textContent = value; chip.append(small,strong); meta.append(chip); });
       intro.append(eyebrow, heading, destination, summary, meta);
+      if (partnerLabel) { const partner = document.createElement("p"); partner.className = "package-detail-partner"; partner.textContent = "Offered by " + partnerLabel; intro.append(partner); }
       const grid = document.createElement("div"); grid.className = "package-detail-information";
       const addInfo = (label, value) => { if (!value || !String(value).trim()) return; const panel = document.createElement("section"); panel.className = "package-detail-panel"; const title = document.createElement("h2"); title.textContent = label; const text = document.createElement("p"); text.textContent = value; text.style.whiteSpace = "pre-line"; panel.append(title, text); grid.append(panel); };
       addInfo("Your itinerary", item.itinerary);
       addInfo("What's included", item.inclusions);
       addInfo("What's not included", item.exclusions);
-      const action = document.createElement("a"); action.className = "button button-gold package-detail-action"; action.href = "#/explore"; action.textContent = "Back to packages to request booking";
+      const action = document.createElement("a"); action.className = "button button-gold package-detail-action"; action.href = "#/explore"; action.textContent = "Explore more packages";
       content.append(image, intro, grid, action);
     } catch (error) {
       content.replaceChildren();
