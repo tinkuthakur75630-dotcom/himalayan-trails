@@ -812,6 +812,8 @@
             if (submit) submit.textContent = "Save package changes";
             if (cancel) cancel.hidden = false;
             if (note) note.textContent = "Editing a pending package. It remains pending until admin approval.";
+            const editor = document.getElementById("partnerPackageEditor");
+            if (editor) { editor.open = true; editor.querySelector("summary").firstChild.textContent = "✎ Edit package"; }
             document.getElementById("partnerPackageForm")?.scrollIntoView({ behavior: "smooth", block: "start" });
           });
           card.append(edit);
@@ -1514,7 +1516,9 @@
         currentPartnerId = partner?.id || null;
         currentPartnerCanSubmit = partner?.status === "approved" && !!currentPartnerId;
         const packageForm = document.getElementById("partnerPackageForm");
+        const packageEditor = document.getElementById("partnerPackageEditor");
         if (packageForm) packageForm.hidden = !currentPartnerCanSubmit;
+        if (packageEditor) packageEditor.hidden = !currentPartnerCanSubmit;
         const packageMessage = document.getElementById("partnerPackageMessage");
         if (packageMessage && !currentPartnerCanSubmit) packageMessage.textContent = "Your partner profile must be approved before you can submit packages.";
         if (currentPartnerCanSubmit) {
