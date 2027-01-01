@@ -81,17 +81,19 @@
     <div class="booking-page-heading"><p class="eyebrow">YOUR NEXT HIMALAYAN STORY</p><h1>Plan your <em>journey.</em></h1><p>Share your preferred date and travel details. The partner must confirm availability and any additional charges before a booking is final.</p></div>
     <div class="booking-page-grid">
       <form id="bookingEnquiryForm" class="booking-enquiry-form">
-        <h2>Travel details</h2>
-        <label for="bookingTravelDate">Preferred travel date</label><input id="bookingTravelDate" type="date" required>
-        <label for="bookingTravellerCount">Number of travellers</label><input id="bookingTravellerCount" type="number" min="1" max="30" value="1" required>
-        <label for="bookingPickup">Preferred pickup point</label><select id="bookingPickup" required><option value="">Choose pickup point</option><option value="At destination">At destination</option><option value="Shimla">Shimla (additional charges may apply)</option><option value="Other">Other / discuss with partner</option></select>
-        <label for="bookingContactName">Your name</label><input id="bookingContactName" type="text" maxlength="120" autocomplete="name" required>
-        <label for="bookingContactPhone">Contact number</label><input id="bookingContactPhone" type="tel" maxlength="20" autocomplete="tel" required>
-        <label for="bookingContactEmail">Email address</label><input id="bookingContactEmail" type="email" maxlength="254" autocomplete="email" required>
-        <label for="bookingExtraNotes">Additional requests (optional)</label><textarea id="bookingExtraNotes" rows="3" maxlength="1500" placeholder="Tell us about your pickup or trip preferences"></textarea>
+        <h2>Booking details</h2>
+        <div class="booking-form-grid">
+          <div class="booking-field"><label for="bookingTravelDate">Travel date</label><input id="bookingTravelDate" type="date" required></div>
+          <div class="booking-field"><label for="bookingTravellerCount">Travellers</label><input id="bookingTravellerCount" type="number" min="1" max="30" value="1" required></div>
+          <div class="booking-field booking-field-wide"><label for="bookingPickup">Pickup point</label><select id="bookingPickup" required><option value="">Choose pickup point</option><option value="At destination">At destination</option><option value="Shimla">Shimla (additional charges may apply)</option><option value="Other">Other / discuss with partner</option></select></div>
+          <div class="booking-field"><label for="bookingContactName">Your name</label><input id="bookingContactName" type="text" maxlength="120" autocomplete="name" required></div>
+          <div class="booking-field"><label for="bookingContactPhone">Contact number</label><input id="bookingContactPhone" type="tel" maxlength="20" autocomplete="tel" required></div>
+          <div class="booking-field booking-field-wide"><label for="bookingContactEmail">Email address</label><input id="bookingContactEmail" type="email" maxlength="254" autocomplete="email" required></div>
+        </div>
+        <details class="booking-extra-details"><summary>+ Add special requests <span>(optional)</span></summary><label for="bookingExtraNotes">Anything else we should know?</label><textarea id="bookingExtraNotes" rows="2" maxlength="1500" placeholder="Pickup preferences or other trip requirements"></textarea></details>
         <button class="button button-gold" type="submit">Continue to sign in ↗</button>
         <p id="bookingEnquiryStatus" role="status" aria-live="polite"></p>
-        <p class="booking-disclaimer">This preview form does not send or save a booking request. No payment is collected. Booking submission will be connected after the existing database flow is verified.</p>
+        <p class="booking-disclaimer">Preview only: no booking request is sent or saved, and no payment is collected.</p>
       </form>
       <aside class="booking-summary-panel"><p class="eyebrow">YOUR SELECTED JOURNEY</p><div id="bookingPackageSummary"><p>Loading package summary…</p></div><a class="button button-outline" href="#/explore">Choose another package</a></aside>
     </div>
