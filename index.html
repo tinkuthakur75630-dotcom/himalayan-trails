@@ -461,10 +461,15 @@
     const raw=decodeURIComponent(window.location.hash.slice(1));
     const isRoute=raw.startsWith("/");
     const route=(isRoute?raw.slice(1).split(/[?&]/)[0]:"home")||"home";
+    const anchor=!isRoute&&raw?raw:null;
+    const anchorTarget=anchor?document.getElementById(anchor):null;
+    const anchorSection=anchorTarget?.closest("main > section");
+    const anchorRoute=anchorSection
+      ? Object.keys(routeMap).find(key=>routeMap[key].includes(anchorSection.id))
+      : null;
     const isPackageRoute=isRoute&&route.startsWith("package/");
     const isBookingRoute=isRoute&&route.startsWith("booking/");
-    const active=isPackageRoute?"package":isBookingRoute?"booking":(routeMap[route]?route:"home");
-    const anchor=!isRoute&&raw?raw:null;
+    const active=isPackageRoute?"package":isBookingRoute?"booking":(anchorRoute||(routeMap[route]?route:"home"));
     pageSections.forEach(section=>{section.hidden=!routeMap[active].includes(section.id);});
     document.body.dataset.route=active;
     document.querySelectorAll("[data-route-link], [data-mobile-route]").forEach(link=>{
