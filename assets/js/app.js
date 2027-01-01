@@ -419,8 +419,15 @@
 
   async function loadPublicPackageDetails(packageId) {
     const content = document.getElementById("packageDetailContent");
-    if (!content || !packageId || !supabaseClient) return;
+    if (!content || !packageId) return;
     content.replaceChildren();
+    if (!supabaseClient) {
+      const message = document.createElement("p");
+      message.className = "package-detail-error";
+      message.textContent = "Journey details are temporarily unavailable. Please try again later.";
+      content.append(message);
+      return;
+    }
     const loading = document.createElement("p");
     loading.className = "package-detail-loading";
     loading.textContent = "Loading journey details…";
@@ -554,7 +561,15 @@
     const summary = document.getElementById("bookingPackageSummary");
     const form = document.getElementById("bookingEnquiryForm");
     const status = document.getElementById("bookingEnquiryStatus");
-    if (!summary || !form || !packageId || !supabaseClient) return;
+    if (!summary || !form || !packageId) return;
+    form.hidden = false;
+    form.dataset.packageId = "";
+    if (status) status.textContent = "";
+    if (!supabaseClient) {
+      summary.textContent = "Package details are temporarily unavailable. Please try again later.";
+      form.hidden = true;
+      return;
+    }
     const travelDateField = document.getElementById("bookingTravelDate");
     if (travelDateField) {
       const today = new Date();
