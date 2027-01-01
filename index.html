@@ -75,6 +75,28 @@
     <p id="packageResultsMessage" class="package-results-message" role="status" aria-live="polite"></p><div id="livePackageGrid" class="live-package-grid"></div>
   </section>
 <section class="package-detail-page" id="packageDetails" hidden aria-live="polite"><div class="package-detail-back"><a href="#/explore">← Back to journeys</a></div><div id="packageDetailContent" class="package-detail-content"><p class="package-detail-loading">Loading journey details…</p></div></section>
+<section class="booking-page" id="bookingPage" hidden aria-live="polite">
+  <div class="booking-page-wrap">
+    <a class="package-detail-back" href="#/explore">← Back to journeys</a>
+    <div class="booking-page-heading"><p class="eyebrow">YOUR NEXT HIMALAYAN STORY</p><h1>Plan your <em>journey.</em></h1><p>Share your preferred date and travel details. The partner must confirm availability and any additional charges before a booking is final.</p></div>
+    <div class="booking-page-grid">
+      <form id="bookingEnquiryForm" class="booking-enquiry-form">
+        <h2>Travel details</h2>
+        <label for="bookingTravelDate">Preferred travel date</label><input id="bookingTravelDate" type="date" required>
+        <label for="bookingTravellerCount">Number of travellers</label><input id="bookingTravellerCount" type="number" min="1" max="30" value="1" required>
+        <label for="bookingPickup">Preferred pickup point</label><select id="bookingPickup" required><option value="">Choose pickup point</option><option value="At destination">At destination</option><option value="Shimla">Shimla (additional charges may apply)</option><option value="Other">Other / discuss with partner</option></select>
+        <label for="bookingContactName">Your name</label><input id="bookingContactName" type="text" maxlength="120" autocomplete="name" required>
+        <label for="bookingContactPhone">Contact number</label><input id="bookingContactPhone" type="tel" maxlength="20" autocomplete="tel" required>
+        <label for="bookingContactEmail">Email address</label><input id="bookingContactEmail" type="email" maxlength="254" autocomplete="email" required>
+        <label for="bookingExtraNotes">Additional requests (optional)</label><textarea id="bookingExtraNotes" rows="3" maxlength="1500" placeholder="Tell us about your pickup or trip preferences"></textarea>
+        <button class="button button-gold" type="submit">Continue to sign in ↗</button>
+        <p id="bookingEnquiryStatus" role="status" aria-live="polite"></p>
+        <p class="booking-disclaimer">This preview form does not send or save a booking request. No payment is collected. Booking submission will be connected after the existing database flow is verified.</p>
+      </form>
+      <aside class="booking-summary-panel"><p class="eyebrow">YOUR SELECTED JOURNEY</p><div id="bookingPackageSummary"><p>Loading package summary…</p></div><a class="button button-outline" href="#/explore">Choose another package</a></aside>
+    </div>
+  </div>
+</section>
 <section class="intro-section" id="about">
   <div class="intro-image"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1100&q=85" alt="Snow-covered Himalayan mountain under a starry sky" loading="lazy"><span class="image-stamp">THE HIMALAYAS<br>ARE CALLING</span></div>
   <div class="intro-copy"><p class="eyebrow">A LITTLE MORE THAN TRAVEL</p><h2>Go beyond the<br><em>ordinary.</em></h2><p>Himalayan Trails brings together mountain escapes, meaningful pilgrimages and outdoor adventures across India. We believe the best journeys are thoughtfully planned, locally rooted and remembered for a lifetime.</p><p>Whether you seek a new summit, a peaceful temple town or a slower way to experience the mountains, your journey begins here.</p><a class="text-link" href="#/destinations">Get to know the Himalayas <span>→</span></a></div>
@@ -420,6 +442,7 @@
     home:["home","quickExplore","livePackageSection","destinations","why","how-it-works","partner-cta","final-booking-cta"],
     explore:["search","livePackageSection"],
     package:["packageDetails"],
+    booking:["bookingPage"],
     destinations:["search","destinations"],
     about:["about","trust","why","quote","gallery"],
     partner:["partner-registration"],
@@ -441,7 +464,7 @@
       if(selected) link.setAttribute("aria-current","page");
       else link.removeAttribute("aria-current");
     });
-    const titles={home:"HIMALAYAN TRAILS | Where Every Journey Becomes a Story",explore:"Explore Himalayan Journeys | HIMALAYAN TRAILS",package:"Journey Details | HIMALAYAN TRAILS",destinations:"Himalayan Destinations | HIMALAYAN TRAILS",about:"Our Story | HIMALAYAN TRAILS",partner:"Partner with Himalayan Trails",contact:"Contact | HIMALAYAN TRAILS",account:"Your Travel Space | HIMALAYAN TRAILS"};
+    const titles={home:"HIMALAYAN TRAILS | Where Every Journey Becomes a Story",explore:"Explore Himalayan Journeys | HIMALAYAN TRAILS",package:"Journey Details | HIMALAYAN TRAILS",booking:"Plan Your Journey | HIMALAYAN TRAILS",destinations:"Himalayan Destinations | HIMALAYAN TRAILS",about:"Our Story | HIMALAYAN TRAILS",partner:"Partner with Himalayan Trails",contact:"Contact | HIMALAYAN TRAILS",account:"Your Travel Space | HIMALAYAN TRAILS"};
     document.title=titles[active]||titles.home;
     if(active==="package"&&window.HimalayanTrailsLoadPackageDetails){window.HimalayanTrailsLoadPackageDetails(route.split("/")[1]||"");}
     if(anchor){
