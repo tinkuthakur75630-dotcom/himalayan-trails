@@ -441,3 +441,31 @@ body[data-route="explore"] #livePackageGrid .partner-package-public-meta{font-si
  body[data-route="explore"] section#search .search-fields button{grid-column:1/-1!important;width:100%!important;height:42px!important;min-height:42px!important;margin:1px 0 0!important;padding:0 12px!important;font-size:11px!important}
  body[data-route="explore"] #livePackageSection{padding-top:8px!important}
 }
+
+
+/* Compact Explore search: essentials first, optional filters collapsed. */
+body[data-route="explore"] section#search.explore-search-band{display:block;width:min(900px,92%);margin:18px auto 10px;padding:16px 20px}
+body[data-route="explore"] section#search .search-intro h2{font-size:clamp(21px,2.2vw,28px);margin:3px 0}
+body[data-route="explore"] section#search .search-intro p{display:none}
+body[data-route="explore"] section#search .search-fields{display:grid;grid-template-columns:1fr 1.4fr auto;align-items:end;gap:10px;margin-top:10px}
+body[data-route="explore"] section#search .search-fields label{display:grid;gap:4px;font-size:9px}
+body[data-route="explore"] section#search .search-fields input,
+body[data-route="explore"] section#search .search-fields select{height:40px;min-height:40px;padding:0 10px;font-size:12px}
+body[data-route="explore"] section#search .search-fields button{height:40px;min-height:40px;padding:0 18px;font-size:11px;white-space:nowrap}
+body[data-route="explore"] .journey-more-filters{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+body[data-route="explore"] .journey-more-filters summary{cursor:pointer;color:var(--muted);font-size:10px;font-weight:700;list-style-position:inside}
+body[data-route="explore"] .journey-more-filters[open]{padding-top:8px}
+body[data-route="explore"] .journey-more-filters label{min-width:150px}
+@media(max-width:700px){
+ body[data-route="explore"] section#search.explore-search-band{width:calc(100% - 32px)!important;margin:10px auto 6px!important;padding:12px 14px!important}
+ body[data-route="explore"] section#search .search-intro .eyebrow{font-size:8px}
+ body[data-route="explore"] section#search .search-intro h2{font-size:20px!important;line-height:1.1;margin:2px 0!important}
+ body[data-route="explore"] section#search .search-fields{grid-template-columns:1fr 1.2fr auto!important;gap:7px!important;margin-top:8px!important;align-items:end}
+ body[data-route="explore"] section#search .search-fields label{font-size:8px!important;min-width:0}
+ body[data-route="explore"] section#search .search-fields input,
+ body[data-route="explore"] section#search .search-fields select{height:36px!important;min-height:36px!important;padding:0 7px!important;font-size:11px!important}
+ body[data-route="explore"] section#search .search-fields button{grid-column:auto!important;height:36px!important;min-height:36px!important;padding:0 9px!important;font-size:9px!important}
+ body[data-route="explore"] .journey-more-filters{grid-column:1/-1}
+ body[data-route="explore"] .journey-more-filters summary{font-size:9px}
+ body[data-route="explore"] #livePackageSection{padding-top:8px!important}
+}
