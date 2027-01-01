@@ -300,9 +300,47 @@
     <p class="dashboard-footnote">Partner and package approvals, booking status, trip completion review, commission settings and payout tracking are connected. Payment gateway and automatic transfers are not enabled.</p>
   </div>
 </section>
-<section class="contact-section" id="contact"><p class="eyebrow">LET'S GET YOU OUT THERE</p><h2>Have a journey<br><em>in mind?</em></h2><p>Explore our experiences and sign in to get started. Our direct contact and enquiry service will be added once the official contact details and secure enquiry channel are configured.</p><a class="button button-gold" href="#tours">Explore experiences <span>↗</span></a></section>
+<section class="contact-section" id="contact">
+  <div class="contact-layout">
+    <div><p class="eyebrow">LET'S GET YOU OUT THERE</p><h2>Have a journey<br><em>in mind?</em></h2>
+      <p>Tell us what you are planning. Our team can review your enquiry and help you find the right Himalayan experience.</p>
+      <a class="button button-outline" href="#tours">Explore experiences <span>↗</span></a>
+      <div class="contact-note"><strong>Booking transparency</strong><span>Submitting an enquiry does not confirm a booking or collect payment.</span></div>
+    </div>
+    <form id="publicEnquiryForm" class="public-enquiry-form">
+      <h3>Send an enquiry</h3>
+      <label for="enquiryName">Your name</label><input id="enquiryName" type="text" maxlength="120" autocomplete="name" required>
+      <label for="enquiryEmail">Email address</label><input id="enquiryEmail" type="email" maxlength="254" autocomplete="email" required>
+      <label for="enquirySubject">What can we help with?</label><select id="enquirySubject" required><option value="">Choose a topic</option><option>Package information</option><option>Custom trip planning</option><option>Booking support</option><option>Partner enquiry</option><option>Other</option></select>
+      <label for="enquiryMessage">Message</label><textarea id="enquiryMessage" rows="4" maxlength="3000" required></textarea>
+      <label class="enquiry-honeypot" aria-hidden="true">Leave this field empty<input id="enquiryWebsite" type="text" tabindex="-1" autocomplete="off"></label>
+      <button class="button button-gold" type="submit">Send enquiry ↗</button>
+      <p id="publicEnquiryStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<section class="help-policy-section" id="help">
+  <div class="section-heading"><div><p class="eyebrow">A LITTLE CLARITY BEFORE YOU GO</p><h2>Help & <em>information.</em></h2></div><p>Quick answers about exploring, booking and working with Himalayan Trails.</p></div>
+  <div class="help-grid">
+    <details><summary>Can I browse packages without signing in?</summary><p>Yes. You can explore destinations and approved packages without an account. Sign-in is required before sending a booking request.</p></details>
+    <details><summary>Is my booking confirmed when I submit a request?</summary><p>No. A booking request is sent to the partner for review. It is not confirmed until the status is updated by the platform.</p></details>
+    <details><summary>Do I pay online right now?</summary><p>No online payment gateway is connected yet. The current booking request does not collect money. Do not send payment to anyone claiming to represent the website until an official payment flow is published.</p></details>
+    <details><summary>How do I become a travel partner?</summary><p>Use the Partner With Us form. Applications are reviewed before partner dashboard access and public package publishing are enabled.</p></details>
+    <details><summary>When are partners paid?</summary><p>The intended process is after the trip is completed and verified, with commission and any adjustments reconciled. Automatic transfers are not active.</p></details>
+    <details><summary>Can I request pickup from Shimla?</summary><p>Yes, mention your preferred pickup point in the booking request. Any additional charge must be confirmed by the partner before the booking is final.</p></details>
+  </div>
+</section>
+<section class="help-policy-section policy-draft" id="policies">
+  <div class="section-heading"><div><p class="eyebrow">CLEAR EXPECTATIONS</p><h2>Policies & <em>agreements.</em></h2></div><p>These are working drafts for review, not final legal terms. They must be checked and completed before accepting live payments.</p></div>
+  <div class="policy-grid">
+    <details><summary>Terms & Conditions — draft</summary><p>Package information is supplied by travel partners and should be checked before booking. A booking request is not a confirmed reservation. The platform will display the final itinerary, inclusions, exclusions, total price and partner confirmation before a booking is treated as final. Users must provide accurate traveller and contact details and follow the safety instructions shared for each trip.</p></details>
+    <details><summary>Privacy Policy — draft</summary><p>Account details, contact information, booking requests and support messages are used to operate the travel marketplace, communicate about journeys and provide customer support. Access should be limited to the customer, the relevant partner and authorised administrators according to their role. Payment details must only be handled through a verified payment provider after a secure gateway is integrated. Add the final data-retention, processor and contact details before publication.</p></details>
+    <details><summary>Cancellation & Refund — draft</summary><p>Cancellation windows, refund eligibility, partner charges and any non-refundable costs must be shown for each package before payment is enabled. No online payment is currently collected by this website, so this draft does not promise a refund timeline. Do not publish a live cancellation commitment until the operational process and partner agreement are finalised.</p></details>
+    <details><summary>Partner Agreement — draft</summary><p>Partners must provide accurate package details, maintain appropriate permits and safety standards, communicate changes promptly and deliver the approved itinerary. Platform commission, payment gateway fees, cancellation adjustments and payout timing must be disclosed before partner acceptance. Payout eligibility is intended to follow trip completion and verification; automatic partner transfers are not enabled.</p></details>
+  </div>
+</section>
 </main>
-<footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">H</span><span>HIMALAYAN <b>TRAILS</b><small>WHERE EVERY JOURNEY BECOMES A STORY</small></span></a><div class="footer-links"><a href="#about">Our story</a><a href="#destinations">Destinations</a><a href="#tours">Experiences</a><a href="#partner-registration">Partner with us</a><a href="#contact">Contact</a></div><p>Discover the Himalayas with us.</p><small>© 2026 Himalayan Trails. All rights reserved.</small></footer>
+<footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">H</span><span>HIMALAYAN <b>TRAILS</b><small>WHERE EVERY JOURNEY BECOMES A STORY</small></span></a><div class="footer-links"><a href="#about">Our story</a><a href="#destinations">Destinations</a><a href="#tours">Experiences</a><a href="#partner-registration">Partner with us</a><a href="#contact">Contact</a><a href="#help">Help & Support</a><a href="#policies">Policies</a></div><p>Discover the Himalayas with us.</p><small>© 2026 Himalayan Trails. All rights reserved.</small></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./assets/js/app.js"></script>
 <script>
 (function(){
