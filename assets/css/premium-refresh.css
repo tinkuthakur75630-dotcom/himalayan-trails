@@ -551,3 +551,39 @@ body[data-route="explore"] .journey-more-filters label{min-width:150px}
 .booking-summary-meta{padding:12px;background:#f7f8f9;border-radius:8px}
 .booking-summary-panel .button{margin-top:12px;display:inline-flex;text-decoration:none}
 @media(max-width:760px){.booking-page{padding:22px 15px 88px}.booking-page-grid{grid-template-columns:1fr;gap:14px}.booking-summary-panel{position:static;grid-row:1}.booking-summary-image{height:160px}.booking-enquiry-form{grid-row:2}}
+
+/* Compact booking form layout */
+.booking-page{padding-top:clamp(20px,3vw,38px)}
+.booking-page-heading{margin:16px 0 20px}
+.booking-page-heading h1{font-size:clamp(30px,4vw,44px);margin:5px 0 8px}
+.booking-page-heading>p:last-child{font-size:13px;line-height:1.5;margin:0}
+.booking-page-grid{grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:18px}
+.booking-enquiry-form,.booking-summary-panel{padding:18px}
+.booking-enquiry-form h2{font-size:19px;margin:0 0 12px}
+.booking-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.booking-field{min-width:0}
+.booking-field-wide{grid-column:1/-1}
+.booking-enquiry-form .booking-field label{margin:0 0 5px;font-size:11px}
+.booking-enquiry-form .booking-field input,.booking-enquiry-form .booking-field select{min-height:40px;padding:8px 10px;font-size:13px}
+.booking-extra-details{margin-top:13px;border-top:1px solid #e9edf0;padding-top:10px}
+.booking-extra-details summary{cursor:pointer;color:var(--navy,#102b46);font-size:12px;font-weight:650;list-style:none}
+.booking-extra-details summary::-webkit-details-marker{display:none}
+.booking-extra-details summary span{font-weight:400;color:var(--muted)}
+.booking-enquiry-form .booking-extra-details label{margin:10px 0 5px;font-size:11px}
+.booking-enquiry-form .booking-extra-details textarea{min-height:64px;padding:8px 10px;font-size:13px}
+.booking-enquiry-form button{margin-top:14px;min-height:44px}
+.booking-disclaimer{font-size:10px;margin-top:9px}
+.booking-summary-image{height:150px}
+@media(max-width:760px){
+ .booking-page{padding:18px 14px 84px}
+ .booking-page-heading{margin:14px 0 16px}
+ .booking-page-heading h1{font-size:32px}
+ .booking-page-heading>p:last-child{font-size:12px}
+ .booking-page-grid{grid-template-columns:1fr;gap:12px}
+ .booking-summary-panel{grid-row:1;padding:14px}
+ .booking-enquiry-form{grid-row:2;padding:15px}
+ .booking-summary-image{height:125px;margin:8px 0}
+ .booking-form-grid{gap:10px}
+ .booking-enquiry-form .booking-field input,.booking-enquiry-form .booking-field select{min-height:42px}
+}
+@media(max-width:380px){.booking-form-grid{grid-template-columns:1fr}.booking-field-wide{grid-column:auto}}
