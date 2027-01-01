@@ -518,7 +518,7 @@
   const duration=document.getElementById("journeyDuration");
   const budget=document.getElementById("journeyBudget");
   const search=document.getElementById("journeySearch");
-  function filterJourneyPackages(){
+  function filterJourneyPackages(shouldNavigate=true){
     const chosen=type?.value||"all";
     const term=(destination?.value||"").trim().toLowerCase();
     const durationChoice=duration?.value||"all";
@@ -537,8 +537,9 @@
     });
     const message=document.getElementById("packageResultsMessage");
     if(message) message.textContent=cards.length?(visible?"Showing "+visible+" of "+cards.length+" approved package(s).":"No packages match these filters. Try changing your search."):"Approved packages will appear here when partners publish them.";
-    if(window.location.hash!=="#/explore") window.location.hash="/explore";
+    if(shouldNavigate&&window.location.hash!=="#/explore") window.location.hash="/explore";
   }
+  window.addEventListener("himalayan:packages-loaded",()=>filterJourneyPackages(false));
   if(search) search.addEventListener("click",filterJourneyPackages);
   if(destination) destination.addEventListener("keydown",event=>{
     if(event.key==="Enter"){event.preventDefault();search?.click();}
