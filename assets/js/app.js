@@ -1162,15 +1162,18 @@
     const {data,error}=await supabaseClient.from("partner_profile_edit_requests").select("id,status,review_note,created_at").eq("partner_id",partner.id).order("created_at",{ascending:false}).limit(5);
     if(error){msg.textContent="Profile request history could not load: "+error.message;return;}
     status.replaceChildren();(data||[]).forEach(req=>{const p=document.createElement("p");p.className="dashboard-note";p.textContent="Profile request: "+req.status+(req.review_note?" · Admin note: "+req.review_note:"");status.append(p);});
-    form.addEventListener("submit",async ev=>{
-      ev.preventDefault();const button=form.querySelector('button[type="submit"]');button.disabled=true;
+    if(form.dataset.submitBound!=="true"){
+      form.dataset.submitBound="true";
+      form.addEventListener("submit",async ev=>{
+      ev.preventDefault();const button=form.querySelector('button[type="submit"]');if(button?.disabled)return;if(button)button.disabled=true;
       try{
         const urls=document.getElementById("partnerGalleryUrls").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
         const proposed={full_name:document.getElementById("partnerPublicName").value.trim(),business_name:document.getElementById("partnerProfileBusinessName").value.trim(),description:document.getElementById("partnerPublicDescription").value.trim(),experience_years:Number(document.getElementById("partnerProfileExperience").value||0),service_region:document.getElementById("partnerServiceRegion").value.trim(),profile_photo_url:document.getElementById("partnerPhotoUrl").value.trim(),instagram_url:document.getElementById("partnerInstagramUrl").value.trim(),youtube_url:document.getElementById("partnerYoutubeUrl").value.trim(),gallery_urls:urls};
         const {error:rpcError}=await supabaseClient.rpc("submit_partner_profile_changes",{p_proposed_data:proposed});if(rpcError)throw rpcError;
         msg.textContent="Profile changes submitted. They will appear publicly after admin approval.";form.reset();await loadPartnerProfile(partner);
-      }catch(err){msg.textContent=err.message||"Could not submit profile changes.";}finally{button.disabled=false;}
-    },{once:true});
+      }catch(err){msg.textContent=err.message||"Could not submit profile changes.";}finally{if(button)button.disabled=false;}
+      });
+    }
   }
 
   async function loadAdminPartnerProfileRequests(){
