@@ -1109,3 +1109,7 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
 @media(max-width:640px){
  .site-header{justify-content:space-between}
 }
+/* Reserve room for the fixed bottom bar, including iPhone safe-area insets. */
+@media(max-width:640px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
