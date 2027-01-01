@@ -540,6 +540,9 @@
     if(window.location.hash!=="#/explore") window.location.hash="/explore";
   }
   if(search) search.addEventListener("click",filterJourneyPackages);
+  if(destination) destination.addEventListener("keydown",event=>{
+    if(event.key==="Enter"){event.preventDefault();search?.click();}
+  });
   document.querySelectorAll("[data-explore-category]").forEach(link=>{
     link.addEventListener("click",event=>{
       event.preventDefault();
