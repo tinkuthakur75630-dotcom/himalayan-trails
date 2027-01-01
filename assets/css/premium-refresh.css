@@ -1098,9 +1098,6 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
  #adminDashboard #adminApprovals,#adminDashboard #adminBookings,#adminDashboard #adminFinance{grid-column:1/-1}
 }
 
- .mobile-menu-toggle{display:flex;position:absolute;right:16px;top:13px}
- .mobile-menu{top:68px}
-}
 /* Tablet header: replace the crowded desktop links with the compact menu. */
 @media(min-width:641px) and (max-width:760px){
  .site-header{height:68px;min-height:68px;padding:0 18px;justify-content:space-between}
