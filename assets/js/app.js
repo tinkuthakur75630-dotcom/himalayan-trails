@@ -433,37 +433,117 @@
         .maybeSingle();
       if (error) throw error;
       if (!item) throw new Error("This journey is unavailable or is no longer published.");
+
       let partnerLabel = "";
       if (item.partner_id) {
-        const { data: partner } = await supabaseClient.from("partners").select("business_name, full_name").eq("id", item.partner_id).maybeSingle();
+        const { data: partner } = await supabaseClient.from("partners")
+          .select("business_name, full_name").eq("id", item.partner_id).maybeSingle();
         partnerLabel = partner?.business_name || partner?.full_name || "";
       }
+
       content.replaceChildren();
       const image = document.createElement("img");
       image.className = "package-detail-hero-image";
-      image.src = item.cover_image_url && /^https?:\/\//i.test(item.cover_image_url) ? item.cover_image_url : "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85";
+      image.src = item.cover_image_url && /^https?:\/\//i.test(item.cover_image_url)
+        ? item.cover_image_url
+        : "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85";
       image.alt = item.title || "Himalayan journey";
       image.loading = "eager";
-      const intro = document.createElement("div"); intro.className = "package-detail-intro";
-      const eyebrow = document.createElement("p"); eyebrow.className = "eyebrow"; eyebrow.textContent = item.category || "HIMALAYAN EXPERIENCE";
-      const heading = document.createElement("h1"); heading.textContent = item.title || "Himalayan journey";
-      const destination = document.createElement("p"); destination.className = "package-detail-destination"; destination.textContent = "⌖ " + (item.destination || "Himalayas");
-      const summary = document.createElement("p"); summary.className = "package-detail-summary"; summary.textContent = item.description || "Explore this journey with Himalayan Trails.";
-      const meta = document.createElement("div"); meta.className = "package-detail-meta";
-      [["Duration",String(item.duration_days || "—") + " day(s)"],["Starting price","₹" + Number(item.price_per_person || 0).toLocaleString("en-IN") + " / person"]].forEach(([label,value]) => { const chip = document.createElement("span"); const small = document.createElement("small"); small.textContent = label; const strong = document.createElement("strong"); strong.textContent = value; chip.append(small,strong); meta.append(chip); });
+
+      const intro = document.createElement("div");
+      intro.className = "package-detail-intro";
+      const eyebrow = document.createElement("p");
+      eyebrow.className = "eyebrow";
+      eyebrow.textContent = item.category || "HIMALAYAN EXPERIENCE";
+      const heading = document.createElement("h1");
+      heading.textContent = item.title || "Himalayan journey";
+      const destination = document.createElement("p");
+      destination.className = "package-detail-destination";
+      destination.textContent = "⌖ " + (item.destination || "Himalayas");
+      const summary = document.createElement("p");
+      summary.className = "package-detail-summary";
+      summary.textContent = item.description || "Explore this journey with Himalayan Trails.";
+
+      const meta = document.createElement("div");
+      meta.className = "package-detail-meta";
+      [["Duration", item.duration_days ? String(item.duration_days) + " day(s)" : "To be confirmed"],
+       ["Starting price", item.price_per_person != null ? "₹" + Number(item.price_per_person).toLocaleString("en-IN") + " / person" : "Price to be confirmed"]]
+        .forEach(([label, value]) => {
+          const chip = document.createElement("span");
+          const small = document.createElement("small");
+          small.textContent = label;
+          const strong = document.createElement("strong");
+          strong.textContent = value;
+          chip.append(small, strong);
+          meta.append(chip);
+        });
       intro.append(eyebrow, heading, destination, summary, meta);
-      if (partnerLabel) { const partner = document.createElement("p"); partner.className = "package-detail-partner"; partner.textContent = "Offered by " + partnerLabel; intro.append(partner); }
-      const grid = document.createElement("div"); grid.className = "package-detail-information";
-      const addInfo = (label, value) => { if (!value || !String(value).trim()) return; const panel = document.createElement("section"); panel.className = "package-detail-panel"; const title = document.createElement("h2"); title.textContent = label; const text = document.createElement("p"); text.textContent = value; text.style.whiteSpace = "pre-line"; panel.append(title, text); grid.append(panel); };
+      if (partnerLabel) {
+        const partner = document.createElement("p");
+        partner.className = "package-detail-partner";
+        partner.textContent = "Offered by " + partnerLabel;
+        intro.append(partner);
+      }
+
+      const information = document.createElement("div");
+      information.className = "package-detail-information";
+      const addInfo = (label, value, extraClass) => {
+        if (!value || !String(value).trim()) return;
+        const panel = document.createElement("section");
+        panel.className = "package-detail-panel" + (extraClass ? " " + extraClass : "");
+        const title = document.createElement("h2");
+        title.textContent = label;
+        const body = document.createElement("p");
+        body.textContent = String(value);
+        body.style.whiteSpace = "pre-line";
+        panel.append(title, body);
+        information.append(panel);
+      };
       addInfo("Your itinerary", item.itinerary);
       addInfo("What's included", item.inclusions);
       addInfo("What's not included", item.exclusions);
-      const action = document.createElement("a"); action.className = "button button-gold package-detail-action"; action.href = "#/explore"; action.textContent = "Explore more packages";
-      content.append(image, intro, grid, action);
+
+      const notes = document.createElement("section");
+      notes.className = "package-detail-panel package-detail-notes";
+      const notesTitle = document.createElement("h2");
+      notesTitle.textContent = "Before you enquire";
+      const notesList = document.createElement("ul");
+      [
+        "Available travel dates and slot confirmation must be checked with the travel partner.",
+        "Cancellation and refund terms should be confirmed with the partner before you proceed.",
+        "Any pickup or customisation, including Shimla pickup, may involve an additional charge. Confirm the amount before booking."
+      ].forEach((value) => {
+        const li = document.createElement("li");
+        li.textContent = value;
+        notesList.append(li);
+      });
+      notes.append(notesTitle, notesList);
+      information.append(notes);
+
+      const actions = document.createElement("div");
+      actions.className = "package-detail-actions";
+      const enquire = document.createElement("a");
+      enquire.className = "button button-gold package-detail-action";
+      enquire.href = "#/contact";
+      enquire.textContent = "Enquire about this package";
+      const more = document.createElement("a");
+      more.className = "button button-outline package-detail-secondary";
+      more.href = "#/explore";
+      more.textContent = "Explore more packages";
+      actions.append(enquire, more);
+
+      const transparency = document.createElement("p");
+      transparency.className = "package-detail-transparency";
+      transparency.textContent = "An enquiry is not a confirmed booking. No payment is collected from this page.";
+      content.append(image, intro, information, actions, transparency);
     } catch (error) {
       content.replaceChildren();
-      const message = document.createElement("p"); message.className = "package-detail-error"; message.textContent = error.message || "Could not load this journey. Please try again.";
-      const back = document.createElement("a"); back.href = "#/explore"; back.textContent = "Back to journeys";
+      const message = document.createElement("p");
+      message.className = "package-detail-error";
+      message.textContent = error.message || "Could not load this journey. Please try again.";
+      const back = document.createElement("a");
+      back.href = "#/explore";
+      back.textContent = "Back to journeys";
       content.append(message, back);
     }
   }
