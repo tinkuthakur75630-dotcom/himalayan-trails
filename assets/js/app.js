@@ -1005,6 +1005,7 @@
         : ["myBookings", "customerProfile"];
     links.forEach((link, index) => {
       link.dataset.accountTarget = targets[index];
+      link.href = "#/account/" + targets[index];
       const label = link.querySelector("small");
       if (label) label.textContent = role === "admin" && index === 1 ? "Manage" : index === 0 ? "Bookings" : "Profile";
     });
