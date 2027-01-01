@@ -1154,3 +1154,43 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
  .mobile-menu-toggle{display:flex;position:static;flex:0 0 42px}
  .mobile-menu{top:68px}
 }
+
+
+/* Package and booking pages: final narrow-screen overflow and touch-target safeguards. */
+.package-detail-page,.booking-page{box-sizing:border-box;width:100%;min-width:0;overflow-x:clip}
+.package-detail-content,.package-detail-intro,.package-detail-information,.package-detail-panel,
+.booking-page-wrap,.booking-page-grid,.booking-enquiry-form,.booking-summary-panel{min-width:0;max-width:100%}
+.package-detail-hero-image{display:block;max-width:100%;min-width:0}
+.package-detail-meta span{min-width:0;overflow-wrap:anywhere}
+.package-detail-panel p,.package-detail-summary{overflow-wrap:anywhere}
+.package-detail-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.package-detail-action,.package-detail-secondary{min-height:44px;box-sizing:border-box}
+.booking-enquiry-form input,.booking-enquiry-form select,.booking-enquiry-form textarea{max-width:100%;min-width:0}
+.booking-enquiry-form button{min-height:46px}
+@media(min-width:641px) and (max-width:900px){
+ .package-detail-content{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 26px}
+ .package-detail-hero-image{height:340px;grid-row:auto}
+ .package-detail-information{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .package-detail-panel:last-child{grid-column:1/-1}
+ .booking-page-grid{grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);gap:14px}
+}
+@media(max-width:640px){
+ .package-detail-page{padding:18px 14px calc(92px + env(safe-area-inset-bottom))}
+ .package-detail-content{display:flex;flex-direction:column;gap:16px}
+ .package-detail-hero-image{width:100%;height:clamp(190px,58vw,270px);grid-row:auto;object-position:center}
+ .package-detail-intro{padding:0}
+ .package-detail-intro h1{font-size:clamp(28px,8vw,36px);overflow-wrap:anywhere}
+ .package-detail-meta{gap:8px;margin-top:13px}
+ .package-detail-meta span{flex:1 1 130px}
+ .package-detail-information{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .package-detail-panel{padding:15px}
+ .package-detail-actions{width:100%;display:grid;grid-template-columns:1fr}
+ .package-detail-action,.package-detail-secondary{width:100%;justify-content:center;text-align:center}
+ .booking-page{padding:18px 14px calc(92px + env(safe-area-inset-bottom))}
+ .booking-page-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ .booking-summary-panel,.booking-enquiry-form{width:100%;box-sizing:border-box}
+ .booking-form-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+ .booking-field-wide{grid-column:auto}
+ .booking-assurance-strip{grid-template-columns:1fr;gap:9px}
+ .booking-enquiry-form .booking-field input,.booking-enquiry-form .booking-field select{min-height:44px}
+}
