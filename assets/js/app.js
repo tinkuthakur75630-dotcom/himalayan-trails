@@ -422,10 +422,10 @@
     try {
       const { data, error } = await supabaseClient
         .from("packages")
-        .select("id, title, destination, category, price_per_person, duration_days, description, cover_image_url")
+        .select("id, title, destination, category, price_per_person, duration_days, description, itinerary, inclusions, exclusions, cover_image_url")
         .eq("status", "approved")
         .order("created_at", { ascending: false })
-        .limit(12);
+        .limit(4);
       if (error) throw error;
       grid.replaceChildren();
       if (!data || data.length === 0) {
@@ -454,6 +454,26 @@
         destination.textContent = item.destination;
         const description = document.createElement("p");
         description.textContent = item.description;
+        const detailValues = [
+          ["Full itinerary", item.itinerary],
+          ["What's included", item.inclusions],
+          ["What's not included", item.exclusions]
+        ].filter((entry) => entry[1] && String(entry[1]).trim());
+        let detailPanel = null;
+        if (detailValues.length) {
+          detailPanel = document.createElement("details");
+          detailPanel.className = "package-detail-accordion";
+          const summary = document.createElement("summary");
+          summary.textContent = "View full package details";
+          detailPanel.append(summary);
+          detailValues.forEach(([label, value]) => {
+            const heading = document.createElement("strong");
+            heading.textContent = label;
+            const content = document.createElement("p");
+            content.textContent = value;
+            detailPanel.append(heading, content);
+          });
+        }
         const meta = document.createElement("p");
         meta.className = "partner-package-public-meta";
         meta.textContent = `${item.duration_days} day(s) · ₹${Number(item.price_per_person).toLocaleString("en-IN")} per person`;
@@ -486,11 +506,11 @@
         countInput.required = true;
         countLabel.append(countInput);
         const notesLabel = document.createElement("label");
-        notesLabel.textContent = "Additional notes (optional)";
+        notesLabel.textContent = "Pickup / special requests (optional)";
         const notesInput = document.createElement("textarea");
         notesInput.rows = 3;
         notesInput.maxLength = 1000;
-        notesInput.placeholder = "Any requests or details for the travel partner";
+        notesInput.placeholder = "Preferred pickup (for example, Shimla — extra charges may apply), or any other requests";
         notesLabel.append(notesInput);
         const total = document.createElement("p");
         total.className = "package-booking-total";
@@ -565,7 +585,9 @@
             submit.textContent = "Send booking request";
           }
         });
-        info.append(title, destination, description, meta, bookingButton, bookingForm, bookingMessage);
+        info.append(title, destination, description);
+        if (detailPanel) info.append(detailPanel);
+        info.append(meta, bookingButton, bookingForm, bookingMessage);
         card.append(photo, info);
         grid.append(card);
       });
