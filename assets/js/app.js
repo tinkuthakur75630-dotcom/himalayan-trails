@@ -29,6 +29,7 @@
   let hasActiveSession = false;
   let isPasswordRecovery = false;
   let currentPartnerId = null;
+  let currentSavedTourUserId = null;
   let currentPartnerCanSubmit = false;
   let editingPartnerPackageId = null;
   let editingApprovedPackageId = null;
@@ -1619,15 +1620,19 @@
             let reviewInsertError = null;
             try {
               const result = await supabaseClient.from("reviews").insert({
-              booking_id: booking.id,
-              customer_id: customerId,
-              package_id: booking.package_id,
-              rating: Number(ratingSelect.value),
-              comment: commentInput.value.trim() || null,
-              status: "pending"
-            });
+                booking_id: booking.id,
+                customer_id: customerId,
+                package_id: booking.package_id,
+                rating: Number(ratingSelect.value),
+                comment: commentInput.value.trim() || null,
+                status: "pending"
+              });
+              reviewInsertError = result.error;
+            } catch (_) {
+              reviewInsertError = new Error("submission_failed");
+            }
             if (reviewInsertError) {
-              reviewMessage.textContent = reviewInsertError.message || "Your review could not be submitted.";
+              reviewMessage.textContent = "Your review could not be submitted. Please try again later.";
               reviewButton.disabled = false;
               return;
             }
@@ -1665,6 +1670,7 @@
   async function syncDashboardAccess(session) {
     const requestToken = ++dashboardLoadToken;
     hideDashboards();
+    currentSavedTourUserId = session?.user?.id || null;
 
     if (!session || !supabaseClient) return;
 
@@ -1754,7 +1760,9 @@
       if (profile.role === "customer") {
         if (customerDashboard) customerDashboard.style.display = "block";
         if (roleStatus) roleStatus.textContent = "Customer area";
-        await loadCustomerBookings(session.user.id);
+        migrateGuestSavedTours(session.user.id);
+        await Promise.all([loadCustomerBookings(session.user.id), renderCustomerSavedTours(session.user.id)]);
+        updatePublicSaveButtons(session.user.id);
 
         // Keep the customer workspace separate; show partner application status
         // in the customer role indicator instead of opening a second dashboard.
