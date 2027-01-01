@@ -985,6 +985,7 @@
     if (customerDashboard) customerDashboard.style.display = "none";
     if (partnerDashboard) partnerDashboard.hidden = true;
     if (adminDashboard) adminDashboard.hidden = true;
+    setBookingAdminOptionVisibility(false);
     currentPartnerId = null;
     currentPartnerCanSubmit = false;
   }
@@ -1525,11 +1526,15 @@
             loadPartnerProfile(partner)
           ]);
         }
-        const status = partnerDashboard?.querySelector(".dashboard-status");
+        const status = document.getElementById("partnerDashboardStatus");
         if (status) {
-          status.textContent = partner?.status === "approved"
-            ? "Approved partner"
-            : "Partner access pending verification";
+          status.textContent = !partner
+            ? "Partner profile not found · contact support"
+            : partner.status === "approved"
+              ? "Approved partner · package tools enabled"
+              : partner.status === "rejected"
+                ? "Application not approved · contact support"
+                : "Application under review · package tools locked";
         }
         return;
       }
