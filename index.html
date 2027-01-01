@@ -464,8 +464,15 @@
     const active=isPackageRoute?"package":isBookingRoute?"booking":(anchorRoute||(routeMap[route]?route:"home"));
     pageSections.forEach(section=>{section.hidden=!routeMap[active].includes(section.id);});
     document.body.dataset.route=active;
+    const accountNavLinks=Array.from(document.querySelectorAll(".mobile-bottom-nav a[data-account-target]"));
+    const requestedAccountTarget=accountNavLinks.some(link=>link.dataset.accountTarget===anchor)
+      ? anchor
+      : accountNavLinks[0]?.dataset.accountTarget;
     document.querySelectorAll("[data-route-link], [data-mobile-route]").forEach(link=>{
-      const selected=(link.dataset.routeLink||link.dataset.mobileRoute)===active;
+      let selected=(link.dataset.routeLink||link.dataset.mobileRoute)===active;
+      if(link.dataset.accountTarget&&active==="account"){
+        selected=link.dataset.accountTarget===requestedAccountTarget;
+      }
       if(selected) link.setAttribute("aria-current","page");
       else link.removeAttribute("aria-current");
     });
