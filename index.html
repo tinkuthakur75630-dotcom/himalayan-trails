@@ -177,10 +177,10 @@
       <a href="#partnerPackages">My packages</a><a href="#partnerBookings">Bookings</a><a href="#partnerTrips">Upcoming trips</a><a href="#partnerEarnings">Earnings</a><a href="#partnerProfile">Profile & gallery</a>
     </div>
     <div class="dashboard-stats">
-      <article class="dashboard-stat"><span>Active packages</span><strong>—</strong><small>Approved packages only</small></article>
-      <article class="dashboard-stat"><span>New bookings</span><strong>—</strong><small>Requests awaiting attention</small></article>
-      <article class="dashboard-stat"><span>Upcoming trips</span><strong>—</strong><small>Scheduled journeys</small></article>
-      <article class="dashboard-stat"><span>Available earnings</span><strong>—</strong><small>After trip completion checks</small></article>
+      <article class="dashboard-stat"><span>Active packages</span><strong id="partnerActivePackageCount">—</strong><small>Approved packages only</small></article>
+      <article class="dashboard-stat"><span>New bookings</span><strong id="partnerNewBookingCount">—</strong><small>Requests awaiting attention</small></article>
+      <article class="dashboard-stat"><span>Upcoming trips</span><strong id="partnerUpcomingTripCount">—</strong><small>Scheduled journeys</small></article>
+      <article class="dashboard-stat"><span>Calculated partner share</span><strong id="partnerShareCount">—</strong><small>Before payout processing</small></article>
     </div>
     <div class="dashboard-grid partner-dashboard-grid">
       <article class="dashboard-panel" id="partnerPackages">
@@ -239,14 +239,14 @@
       <a href="#adminUsers">Users & partners</a><a href="#adminApprovals">Approvals</a><a href="#adminBookings">Bookings</a><a href="#adminFinance">Finance</a><a href="#adminSupport">Support & reviews</a><a href="#adminSecurity">Security & reports</a>
     </div>
     <div class="dashboard-stats">
-      <article class="dashboard-stat"><span>Registered users</span><strong>—</strong><small>Customer and partner accounts</small></article>
+      <article class="dashboard-stat"><span>Registered users</span><strong id="adminRegisteredUserCount">—</strong><small>Customer and partner accounts</small></article>
       <article class="dashboard-stat"><span>Pending partner reviews</span><strong id="adminPendingPartnerCount">—</strong><small>Verification queue</small></article>
-      <article class="dashboard-stat"><span>Open booking requests</span><strong>—</strong><small>All platform bookings</small></article>
-      <article class="dashboard-stat"><span>Open support items</span><strong>—</strong><small>Enquiries and complaints</small></article>
+      <article class="dashboard-stat"><span>Open booking requests</span><strong id="adminOpenBookingCount">—</strong><small>All platform bookings</small></article>
+      <article class="dashboard-stat"><span>Customer enquiries</span><strong id="adminEnquiryCount">—</strong><small>Enquiries and complaints</small></article>
     </div>
     <div class="dashboard-grid admin-dashboard-grid">
       <article class="dashboard-panel" id="adminUsers">
-        <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">ACCOUNT OVERSIGHT</p><h3>Users & Partners</h3></div><span class="dashboard-mini-icon" aria-hidden="true">◎</span></div>
+        <div class="dashboard-panel-heading"><div><p class="dashboard-kicker">ACCOUNT OVERSIGHT</p><h3>Users & Partners</h3></div><button class="button button-outline" id="refreshAdminUsers" type="button">Refresh</button></div>
         <p id="adminUsersMessage" class="dashboard-note" role="status" aria-live="polite">Loading customer and partner accounts…</p><div id="adminUsersList" class="partner-approval-queue"></div><p class="dashboard-note">This is a read-only account directory. Role changes remain restricted to the secure admin process.</p>
       </article>
       <article class="dashboard-panel" id="adminApprovals">
