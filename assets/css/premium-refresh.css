@@ -254,3 +254,43 @@ body[data-route="explore"] .search-band{display:grid;margin:28px auto 34px}
  .experience-grid>.experience-card{flex-basis:82%}
  body[data-route="explore"] .search-band{display:block;width:calc(100% - 32px);padding:18px;margin:18px auto 24px}
 }
+
+
+/* Focused homepage fixes: transparent hero header and compact trending cards */
+body[data-route="home"] .site-header{
+  position:absolute;top:0;left:0;right:0;width:100%;height:82px;
+  z-index:50;background:rgba(8,30,50,.24);border-bottom:1px solid rgba(255,255,255,.18);
+  box-shadow:none;backdrop-filter:blur(7px);
+}
+body[data-route="home"] .brand,
+body[data-route="home"] .desktop-nav a{color:#fff}
+body[data-route="home"] .brand b{color:#E1BD79}
+body[data-route="home"] .brand small{color:rgba(255,255,255,.78)}
+body[data-route="home"] .brand-mark{color:#fff;border-color:rgba(225,189,121,.75)}
+body[data-route="home"] .desktop-nav .nav-cta{background:var(--gold);color:#fff;border-color:var(--gold)}
+body[data-route="home"] .mobile-menu-toggle{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}
+body[data-route="home"] .hero{height:100svh;min-height:560px;max-height:none}
+body[data-route="home"] .hero-slides,
+body[data-route="home"] .hero-slide{inset:0;width:100%;height:100%}
+body[data-route="home"] .hero-slide{background-size:cover;background-position:center center}
+body[data-route="home"] .hero-inner{padding-top:clamp(125px,16vh,175px)}
+.trending-section .section-heading>p{font-size:10px;line-height:1.4}
+.live-package-grid .experience-card{flex:0 0 clamp(218px,22vw,255px)}
+.live-package-grid .experience-photo{height:132px}
+.live-package-grid .experience-info{padding:11px 12px 13px}
+.live-package-grid .experience-info h3{font-size:16px;line-height:1.25;margin:0 0 4px}
+.live-package-grid .experience-info>p:not(.partner-package-public-meta){display:none}
+.live-package-grid .partner-package-public-meta{font-size:10px;line-height:1.4;margin:5px 0 9px}
+.live-package-grid .package-detail-accordion{margin-top:7px;padding-top:7px}
+.live-package-grid .package-detail-accordion summary{font-size:10px;padding:5px 0}
+.live-package-grid .package-book-button{min-height:35px;padding:8px 11px;font-size:9px;letter-spacing:.04em}
+@media(max-width:640px){
+  body[data-route="home"] .site-header{height:68px;padding:0 18px}
+  body[data-route="home"] .mobile-menu-toggle{display:flex}
+  body[data-route="home"] .hero{height:100svh;min-height:560px}
+  body[data-route="home"] .hero-inner{padding-top:clamp(115px,17vh,150px)}
+  .live-package-grid .experience-card{flex-basis:76%}
+  .live-package-grid .experience-photo{height:120px}
+  .live-package-grid .experience-info{padding:10px 11px 12px}
+  .live-package-grid .experience-info h3{font-size:15px}
+}
