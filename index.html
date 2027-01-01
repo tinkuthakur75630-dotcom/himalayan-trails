@@ -531,7 +531,7 @@
       const categoryMatch=chosen==="all"||card.dataset.category===chosen;
       const textMatch=!term||card.dataset.destination?.includes(term)||card.textContent.toLowerCase().includes(term);
       const durationMatch=durationChoice==="all"||(durationChoice==="short"&&days>=1&&days<=3)||(durationChoice==="medium"&&days>=4&&days<=7)||(durationChoice==="long"&&days>=8);
-      const budgetMatch=budgetChoice==="all"||(budgetChoice==="under5000"&&price<5000)||(budgetChoice==="5000to15000"&&price>=5000&&price<=15000)||(budgetChoice==="over15000"&&price>15000);
+      const budgetMatch=budgetChoice==="all"||(price>0&&budgetChoice==="under5000"&&price<5000)||(price>0&&budgetChoice==="5000to15000"&&price>=5000&&price<=15000)||(price>0&&budgetChoice==="over15000"&&price>15000);
       card.hidden=!(categoryMatch&&textMatch&&durationMatch&&budgetMatch);
       if(!card.hidden) visible++;
     });
