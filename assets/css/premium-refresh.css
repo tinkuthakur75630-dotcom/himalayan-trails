@@ -1138,3 +1138,9 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
 .public-enquiry-form input,.public-enquiry-form select,.public-enquiry-form textarea{
  box-sizing:border-box;max-width:100%;min-width:0;
 }
+
+
+/* Package cards: use two columns at tablet widths before switching to the phone stack. */
+@media(min-width:681px) and (max-width:900px){
+ .live-package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
