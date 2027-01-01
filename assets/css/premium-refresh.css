@@ -347,3 +347,24 @@ body[data-route="home"] .hero-inner{padding-top:clamp(125px,16vh,175px)}
  .live-package-grid .experience-card{flex-basis:72%}
  .live-package-grid .experience-photo{height:116px}
 }
+
+.package-detail-page{padding:28px clamp(18px,6vw,88px) 76px;background:#fff;min-height:65vh}
+.package-detail-back,.package-detail-content{width:min(1120px,100%);margin:0 auto}
+.package-detail-back{margin-bottom:18px}
+.package-detail-back a{color:var(--pine);font-size:13px;font-weight:700;text-decoration:none}
+.package-detail-content{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:22px 42px;align-items:start}
+.package-detail-hero-image{width:100%;height:430px;object-fit:cover;border-radius:7px;grid-row:span 2}
+.package-detail-intro{padding:10px 0}
+.package-detail-intro h1{font:500 clamp(30px,4vw,48px)/1.1 Georgia,serif;color:var(--pine);margin:8px 0}
+.package-detail-destination{font-weight:700;color:var(--gold);font-size:14px}
+.package-detail-summary{font-size:14px;line-height:1.8;color:var(--muted)}
+.package-detail-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.package-detail-meta span{padding:9px 12px;background:#F7F8FA;border:1px solid var(--line);border-radius:5px;color:var(--pine);font-size:12px;font-weight:700}
+.package-detail-information{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.package-detail-panel{padding:20px;background:#F7F8FA;border:1px solid var(--line);border-radius:6px}
+.package-detail-panel h2{font:500 19px Georgia,serif;color:var(--pine);margin:0 0 10px}
+.package-detail-panel p{font-size:13px;line-height:1.75;color:var(--muted);margin:0}
+.package-detail-action{grid-column:1/-1;justify-self:start;text-decoration:none}
+.package-detail-loading,.package-detail-error{color:var(--muted);font-size:14px}
+.package-details-link{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;text-decoration:none;font-size:10px;padding:10px 13px}
+@media(max-width:760px){.package-detail-content{grid-template-columns:1fr;gap:16px}.package-detail-hero-image{height:260px;grid-row:auto}.package-detail-information{grid-template-columns:1fr}.package-detail-action{grid-column:auto}.package-detail-intro{padding:0}.package-detail-page{padding-top:20px}}
