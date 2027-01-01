@@ -581,7 +581,10 @@
       summary.append(image,title,place,meta);
       form.dataset.packageId = item.id;
       const date = document.getElementById("bookingTravelDate");
-      if (date) date.min = new Date().toISOString().slice(0,10);
+      if (date) {
+        const now = new Date();
+        date.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+      }
       // Reuse saved account details so customers do not have to type the same information twice.
       const { data: authData } = await supabaseClient.auth.getUser();
       if (authData?.user) {
@@ -1562,16 +1565,14 @@
         if (roleStatus) roleStatus.textContent = "Customer area";
         await loadCustomerBookings(session.user.id);
 
-        if (partner) {
-          if (partnerDashboard) partnerDashboard.hidden = false;
-          const status = partnerDashboard?.querySelector(".dashboard-status");
-          if (status) {
-            status.textContent = partner.status === "approved"
-              ? "Partner approval recorded · account setup pending"
-              : partner.status === "rejected"
-                ? "Partner application not approved"
-                : "Partner application pending · limited access";
-          }
+        // Keep the customer workspace separate; show partner application status
+        // in the customer role indicator instead of opening a second dashboard.
+        if (partner && roleStatus) {
+          roleStatus.textContent = partner.status === "approved"
+            ? "Partner application approved · access setup pending"
+            : partner.status === "rejected"
+              ? "Partner application not approved"
+              : "Partner application under review";
         }
         return;
       }
