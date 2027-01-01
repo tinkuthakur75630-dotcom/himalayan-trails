@@ -469,3 +469,39 @@ body[data-route="explore"] .journey-more-filters label{min-width:150px}
  body[data-route="explore"] .journey-more-filters summary{font-size:9px}
  body[data-route="explore"] #livePackageSection{padding-top:8px!important}
 }
+
+
+/* Refined package details page: clear hierarchy and mobile-first information. */
+.package-detail-page{padding:24px clamp(16px,5vw,72px) 72px;background:#fff}
+.package-detail-back{margin-bottom:14px}
+.package-detail-content{grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:20px 34px}
+.package-detail-hero-image{height:390px;grid-row:span 1}
+.package-detail-intro{padding:4px 0}
+.package-detail-intro h1{font-size:clamp(30px,3.7vw,46px);margin:7px 0 10px}
+.package-detail-destination{font-size:14px;margin:0 0 10px}
+.package-detail-summary{font-size:14px;line-height:1.7;margin:0}
+.package-detail-meta{gap:9px;margin-top:18px}
+.package-detail-meta span{display:flex;flex-direction:column;gap:4px;min-width:145px;padding:11px 13px}
+.package-detail-meta small{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.package-detail-meta strong{font-size:14px;color:var(--pine)}
+.package-detail-partner{margin:15px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
+.package-detail-information{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.package-detail-panel{padding:17px}
+.package-detail-panel h2{font-size:18px}
+.package-detail-panel p{font-size:12px;line-height:1.7}
+.package-detail-action{min-height:46px;padding:12px 20px}
+@media(max-width:760px){
+ .package-detail-page{padding:16px 16px 64px}
+ .package-detail-back{margin-bottom:12px}
+ .package-detail-content{grid-template-columns:1fr;gap:14px}
+ .package-detail-hero-image{height:230px;grid-row:auto}
+ .package-detail-intro h1{font-size:30px;line-height:1.12}
+ .package-detail-summary{font-size:13px;line-height:1.65}
+ .package-detail-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+ .package-detail-meta span{min-width:0;padding:10px}
+ .package-detail-meta strong{font-size:12px}
+ .package-detail-information{grid-template-columns:1fr;gap:9px}
+ .package-detail-panel{padding:14px}
+ .package-detail-panel h2{font-size:17px}
+ .package-detail-action{width:100%;justify-content:center;text-align:center}
+}
