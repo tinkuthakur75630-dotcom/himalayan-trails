@@ -1156,7 +1156,7 @@
 
   async function loadPartnerProfile(partner){
     const form=document.getElementById("partnerProfileForm");if(!form||!partner)return;
-    const fields={partnerPublicName:partner.full_name,partnerProfileBusinessName:partner.business_name,partnerPublicDescription:partner.description,partnerProfileExperience:partner.experience_years,partnerServiceRegion:partner.service_region,partnerPhotoUrl:partner.profile_photo_url,partnerInstagramUrl:partner.instagram_url,partnerYoutubeUrl:partner.youtube_url,partnerGalleryUrls:(partner.gallery_urls||[]).join("\\n")};
+    const fields={partnerPublicName:partner.full_name,partnerProfileBusinessName:partner.business_name,partnerPublicDescription:partner.description,partnerProfileExperience:partner.experience_years,partnerServiceRegion:partner.service_region,partnerPhotoUrl:partner.profile_photo_url,partnerInstagramUrl:partner.instagram_url,partnerYoutubeUrl:partner.youtube_url,partnerGalleryUrls:(partner.gallery_urls||[]).join("\n")};
     Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value??"";});
     const status=document.getElementById("partnerProfileRequestStatus"),msg=document.getElementById("partnerProfileMessage");
     const {data,error}=await supabaseClient.from("partner_profile_edit_requests").select("id,status,review_note,created_at").eq("partner_id",partner.id).order("created_at",{ascending:false}).limit(5);
@@ -1165,7 +1165,7 @@
     form.addEventListener("submit",async ev=>{
       ev.preventDefault();const button=form.querySelector('button[type="submit"]');button.disabled=true;
       try{
-        const urls=document.getElementById("partnerGalleryUrls").value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+        const urls=document.getElementById("partnerGalleryUrls").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
         const proposed={full_name:document.getElementById("partnerPublicName").value.trim(),business_name:document.getElementById("partnerProfileBusinessName").value.trim(),description:document.getElementById("partnerPublicDescription").value.trim(),experience_years:Number(document.getElementById("partnerProfileExperience").value||0),service_region:document.getElementById("partnerServiceRegion").value.trim(),profile_photo_url:document.getElementById("partnerPhotoUrl").value.trim(),instagram_url:document.getElementById("partnerInstagramUrl").value.trim(),youtube_url:document.getElementById("partnerYoutubeUrl").value.trim(),gallery_urls:urls};
         const {error:rpcError}=await supabaseClient.rpc("submit_partner_profile_changes",{p_proposed_data:proposed});if(rpcError)throw rpcError;
         msg.textContent="Profile changes submitted. They will appear publicly after admin approval.";form.reset();await loadPartnerProfile(partner);
