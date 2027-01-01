@@ -346,12 +346,11 @@
 <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">H</span><span>HIMALAYAN <b>TRAILS</b><small>WHERE EVERY JOURNEY BECOMES A STORY</small></span></a><div class="footer-links"><a href="#/about">Our story</a><a href="#/destinations">Destinations</a><a href="#/explore">Experiences</a><a href="#/partner">Partner with us</a><a href="#/contact">Contact</a><a href="#/contact">Help & Support</a><a href="#/contact">Policies</a></div><p>Discover the Himalayas with us.</p><small>© 2026 Himalayan Trails. All rights reserved.</small></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./assets/js/app.js"></script><script>
 (function(){
-  const main=document.querySelector("main");
   const partnerPage=document.getElementById("partner-registration");
-  if(!main||!partnerPage)return;
+  if(!partnerPage)return;
   function syncPartnerPage(){
     const isPartner=window.location.hash==="#/partner";
-    Array.from(main.children).forEach((section)=>{ if(section===partnerPage){section.hidden=!isPartner;} else {section.hidden=isPartner;} });
+    partnerPage.hidden=!isPartner;
     document.body.dataset.route=isPartner?"partner":"home";
     if(isPartner) window.scrollTo(0,0);
   }
