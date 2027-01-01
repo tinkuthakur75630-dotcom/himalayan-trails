@@ -1391,7 +1391,35 @@
     const list = document.getElementById("customerBookingsList");
     const empty = document.querySelector("#myBookings .dashboard-empty");
     const count = document.getElementById("bookingCount");
+    const reviewList = document.getElementById("customerReviewsList");
+    const reviewCount = document.getElementById("reviewCount");
     if (!list || !supabaseClient || !customerId) return;
+
+    list.replaceChildren();
+    if (empty) empty.hidden = true;
+    if (count) count.textContent = "…";
+    const loading = document.createElement("p");
+    loading.className = "dashboard-note";
+    loading.textContent = "Loading your trips…";
+    list.append(loading);
+
+    const bookingStatusLabels = {
+      requested: "Request received",
+      confirmed: "Confirmed",
+      in_progress: "Trip in progress",
+      completed: "Completed",
+      cancelled: "Cancelled",
+      rejected: "Not accepted"
+    };
+    const paymentStatusLabels = {
+      unpaid: "Not paid",
+      pending: "Payment pending",
+      paid: "Paid",
+      partially_paid: "Partially paid",
+      refunded: "Refunded",
+      failed: "Payment failed"
+    };
+
     try {
       const { data, error } = await supabaseClient
         .from("bookings")
@@ -1409,20 +1437,25 @@
         reviews = reviewData || [];
       }
       const reviewByBooking = new Map(reviews.map((review) => [review.booking_id, review]));
-      const reviewList = document.getElementById("customerReviewsList");
-      const reviewCount = document.getElementById("reviewCount");
       if (reviewCount) reviewCount.textContent = String(reviews.length);
       if (reviewList) {
         reviewList.replaceChildren();
         reviews.forEach((review) => {
-          const row = document.createElement("article"); row.className = "partner-booking-item";
-          const title = document.createElement("strong"); title.textContent = "Your review · " + "★".repeat(Math.max(0, Math.min(5, Number(review.rating) || 0)));
-          const status = document.createElement("span"); status.className = "package-status"; status.textContent = "Moderation: " + (review.status || "pending");
-          const comment = document.createElement("p"); comment.textContent = review.comment || "No written comment.";
-          row.append(title, status, comment); reviewList.append(row);
+          const row = document.createElement("article");
+          row.className = "partner-booking-item";
+          const title = document.createElement("strong");
+          title.textContent = "Your review · " + "★".repeat(Math.max(0, Math.min(5, Number(review.rating) || 0)));
+          const status = document.createElement("span");
+          status.className = "package-status";
+          status.textContent = "Moderation: " + (review.status || "pending");
+          const comment = document.createElement("p");
+          comment.textContent = review.comment || "No written comment.";
+          row.append(title, status, comment);
+          reviewList.append(row);
         });
         if (!reviews.length) reviewList.textContent = "No reviews submitted yet.";
       }
+
       if (count) count.textContent = String(bookings.length);
       list.replaceChildren();
       if (!bookings.length) {
@@ -1430,52 +1463,106 @@
         return;
       }
       if (empty) empty.hidden = true;
+
       bookings.forEach((booking) => {
         const card = document.createElement("article");
-        card.className = "partner-booking-item";
+        card.className = "partner-booking-item customer-trip-card";
+
         const title = document.createElement("strong");
+        title.className = "customer-trip-title";
         title.textContent = booking.packages?.title || "Himalayan journey";
+
         const destination = document.createElement("p");
-        destination.textContent = booking.packages?.destination || "Destination";
-        const date = booking.travel_date
+        destination.className = "customer-trip-destination";
+        destination.textContent = booking.packages?.destination || "Destination to be confirmed";
+
+        const details = document.createElement("div");
+        details.className = "customer-trip-details";
+        const date = document.createElement("span");
+        date.textContent = booking.travel_date
           ? new Date(booking.travel_date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
-          : "Date pending";
-        const details = document.createElement("p");
-        details.textContent = date + " · " + booking.traveller_count + " traveller(s) · ₹" + Number(booking.total_amount || 0).toLocaleString("en-IN");
-        const status = document.createElement("span");
-        status.className = "package-status";
-        status.textContent = "Booking: " + String(booking.status || "requested").replaceAll("_", " ") + " · Payment: " + String(booking.payment_status || "unpaid").replaceAll("_", " ");
-        card.append(title, destination, details, status);
+          : "Travel date pending";
+        const travellers = document.createElement("span");
+        travellers.textContent = (booking.traveller_count || 1) + " traveller(s)";
+        details.append(date, travellers);
+        if (booking.total_amount !== null && booking.total_amount !== undefined) {
+          const amount = document.createElement("span");
+          amount.textContent = "₹" + Number(booking.total_amount).toLocaleString("en-IN");
+          details.append(amount);
+        }
+
+        const statusRow = document.createElement("div");
+        statusRow.className = "customer-trip-statuses";
+        const bookingStatus = document.createElement("span");
+        bookingStatus.className = "package-status customer-trip-status";
+        const rawBookingStatus = String(booking.status || "requested").toLowerCase();
+        bookingStatus.textContent = "Trip: " + (bookingStatusLabels[rawBookingStatus] || rawBookingStatus.replaceAll("_", " "));
+        const paymentStatus = document.createElement("span");
+        paymentStatus.className = "package-status customer-trip-payment";
+        const rawPaymentStatus = String(booking.payment_status || "unpaid").toLowerCase();
+        paymentStatus.textContent = "Payment: " + (paymentStatusLabels[rawPaymentStatus] || rawPaymentStatus.replaceAll("_", " "));
+        statusRow.append(bookingStatus, paymentStatus);
+        card.append(title, destination, details, statusRow);
+
         const existingReview = reviewByBooking.get(booking.id);
-        if (booking.status === "completed" && !existingReview) {
-          const reviewForm = document.createElement("form"); reviewForm.className = "trip-completion-form";
-          const ratingLabel = document.createElement("label"); ratingLabel.textContent = "Rate this trip";
+        if (rawBookingStatus === "completed" && !existingReview) {
+          const reviewForm = document.createElement("form");
+          reviewForm.className = "trip-completion-form";
+          const ratingLabel = document.createElement("label");
+          ratingLabel.textContent = "Rate this trip";
           const ratingSelect = document.createElement("select");
-          [5,4,3,2,1].forEach((value) => { const option = document.createElement("option"); option.value = String(value); option.textContent = value + " / 5"; ratingSelect.append(option); });
+          [5, 4, 3, 2, 1].forEach((value) => {
+            const option = document.createElement("option");
+            option.value = String(value);
+            option.textContent = value + " / 5";
+            ratingSelect.append(option);
+          });
           ratingLabel.append(ratingSelect);
-          const commentLabel = document.createElement("label"); commentLabel.textContent = "Your feedback (optional)";
-          const commentInput = document.createElement("textarea"); commentInput.rows = 3; commentInput.maxLength = 1500; commentInput.placeholder = "Share what went well…"; commentLabel.append(commentInput);
-          const reviewButton = document.createElement("button"); reviewButton.type = "submit"; reviewButton.className = "button button-dark"; reviewButton.textContent = "Submit review";
-          const reviewMessage = document.createElement("p"); reviewMessage.className = "dashboard-note";
+          const commentLabel = document.createElement("label");
+          commentLabel.textContent = "Your feedback (optional)";
+          const commentInput = document.createElement("textarea");
+          commentInput.rows = 3;
+          commentInput.maxLength = 1500;
+          commentInput.placeholder = "Share what went well…";
+          commentLabel.append(commentInput);
+          const reviewButton = document.createElement("button");
+          reviewButton.type = "submit";
+          reviewButton.className = "button button-dark";
+          reviewButton.textContent = "Submit review";
+          const reviewMessage = document.createElement("p");
+          reviewMessage.className = "dashboard-note";
           reviewForm.append(ratingLabel, commentLabel, reviewButton, reviewMessage);
           reviewForm.addEventListener("submit", async (event) => {
-            event.preventDefault(); reviewButton.disabled = true; reviewMessage.textContent = "Submitting review…";
+            event.preventDefault();
+            reviewButton.disabled = true;
+            reviewMessage.textContent = "Submitting review…";
             const { error: reviewInsertError } = await supabaseClient.from("reviews").insert({
-              booking_id: booking.id, customer_id: customerId, package_id: booking.package_id,
-              rating: Number(ratingSelect.value), comment: commentInput.value.trim() || null, status: "pending"
+              booking_id: booking.id,
+              customer_id: customerId,
+              package_id: booking.package_id,
+              rating: Number(ratingSelect.value),
+              comment: commentInput.value.trim() || null,
+              status: "pending"
             });
-            if (reviewInsertError) { reviewMessage.textContent = reviewInsertError.message; reviewButton.disabled = false; return; }
+            if (reviewInsertError) {
+              reviewMessage.textContent = reviewInsertError.message || "Your review could not be submitted.";
+              reviewButton.disabled = false;
+              return;
+            }
             reviewMessage.textContent = "Review submitted. It will appear publicly after admin approval.";
             await loadCustomerBookings(customerId);
           });
           card.append(reviewForm);
         } else if (existingReview) {
-          const reviewStatus = document.createElement("p"); reviewStatus.className = "dashboard-note";
+          const reviewStatus = document.createElement("p");
+          reviewStatus.className = "dashboard-note";
           reviewStatus.textContent = "Review submitted · " + (existingReview.status || "pending") + " moderation";
           card.append(reviewStatus);
         }
+
         if (booking.customer_notes) {
           const note = document.createElement("p");
+          note.className = "customer-trip-note";
           note.textContent = "Your note: " + booking.customer_notes;
           card.append(note);
         }
@@ -1483,7 +1570,13 @@
       });
     } catch (error) {
       if (count) count.textContent = "—";
-      list.textContent = "Your booking history could not be loaded. " + (error.message || "");
+      if (empty) empty.hidden = true;
+      list.replaceChildren();
+      const message = document.createElement("p");
+      message.className = "dashboard-note customer-trip-error";
+      message.setAttribute("role", "alert");
+      message.textContent = "Your trip history could not be loaded. Please try again later.";
+      list.append(message);
     }
   }
 
