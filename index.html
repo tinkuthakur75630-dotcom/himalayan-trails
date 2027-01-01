@@ -92,20 +92,11 @@
           <div class="booking-field"><label for="bookingTravellerCount">Travellers</label><input id="bookingTravellerCount" type="number" min="1" max="30" value="1" required></div>
           <div class="booking-field booking-field-wide"><label for="bookingPickup">Pickup point</label><select id="bookingPickup" required><option value="">Choose pickup point</option><option value="At destination">At destination</option><option value="Shimla">Shimla (additional charges may apply)</option><option value="Other">Other / discuss with partner</option></select></div>
         </div>
-        <div class="booking-form-section-heading booking-contact-heading"><span>STEP 2</span><div><h2>Who should we contact about this trip?</h2><p>These details are only for this journey, not for creating an account.</p></div></div>
-        <div class="booking-contact-details booking-contact-card">
-          <div class="booking-contact-note"><strong>No account or password needed.</strong><span>Already have an account? Your saved details will appear here automatically. You can check or edit them for this trip.</span></div>
-          <div class="booking-form-grid booking-contact-grid">
-            <div class="booking-field"><label for="bookingContactName">Traveller name</label><input id="bookingContactName" type="text" maxlength="120" autocomplete="name" placeholder="Name of the trip contact" required></div>
-            <div class="booking-field"><label for="bookingContactPhone">Mobile number</label><input id="bookingContactPhone" type="tel" maxlength="20" autocomplete="tel" placeholder="Number partner can reach" required></div>
-            <div class="booking-field booking-field-wide"><label for="bookingContactEmail">Email for trip updates</label><input id="bookingContactEmail" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required></div>
-          </div>
-          <p class="booking-contact-hint" id="bookingContactHint">Required so the travel partner can contact you about this trip.</p>
-        </div>
-        <details class="booking-extra-details"><summary>＋ Add a special request <span>(optional)</span></summary><label for="bookingExtraNotes">Anything else the partner should know?</label><textarea id="bookingExtraNotes" rows="2" maxlength="1500" placeholder="Pickup preferences, accessibility needs or other trip requirements"></textarea></details>
-        <button class="button button-gold booking-review-button" type="submit">Review my trip ↗</button>
+        <div class="booking-form-section-heading booking-contact-heading"><span>STEP 2</span><div><h2>Anything else for your trip?</h2><p>Add an optional note for your own planning.</p></div></div>
+        <details class="booking-extra-details"><summary>＋ Add a special request <span>(optional)</span></summary><label for="bookingExtraNotes">Trip preferences or other requirements</label><textarea id="bookingExtraNotes" rows="3" maxlength="1500" placeholder="For example: pickup preference, preferred route or other trip details"></textarea></details>
+        <button class="button button-gold booking-review-button" type="submit">Review trip details ↗</button>
         <p id="bookingEnquiryStatus" role="status" aria-live="polite"></p>
-        <p class="booking-disclaimer">Preview only · This form does not create an account, send or save a booking request, or collect payment yet.</p>
+        <p class="booking-disclaimer">Planning preview only · No account registration, booking request, personal contact details or payment is collected here. Guest booking and secure booking tracking will be added after the website frontend is complete.</p>
       </form>
       <aside class="booking-summary-panel"><p class="eyebrow">YOUR SELECTED JOURNEY</p><div id="bookingPackageSummary"><p>Loading package summary…</p></div><a class="button button-outline" href="#/explore">Choose another package</a></aside>
     </div>
