@@ -1506,15 +1506,27 @@
         const body = document.createElement("p"); body.textContent = item.comment || "No written comment.";
         card.append(title, meta, body);
         if (item.status === "pending") {
+          const reviewDecisionButtons = [];
           ["approved","rejected"].forEach((status) => {
             const button = document.createElement("button"); button.type = "button"; button.className = "button " + (status === "approved" ? "button-dark" : "button-outline");
             button.textContent = status === "approved" ? "Approve review" : "Reject review";
             button.addEventListener("click", async () => {
-              button.disabled = true;
-              const { error: updateError } = await supabaseClient.from("reviews").update({ status }).eq("id", item.id);
-              if (updateError) { button.disabled = false; if (reviewsMessage) reviewsMessage.textContent = updateError.message; return; }
-              await loadAdminSupport();
+              if (reviewDecisionButtons.some((entry) => entry.disabled)) return;
+              reviewDecisionButtons.forEach((entry) => { entry.disabled = true; });
+              button.textContent = "Saving…";
+              try {
+                const { error: updateError } = await supabaseClient.from("reviews").update({ status }).eq("id", item.id);
+                if (updateError) throw updateError;
+                await loadAdminSupport();
+              } catch (updateError) {
+                if (reviewsMessage) reviewsMessage.textContent = updateError.message || "Review moderation could not be saved.";
+                reviewDecisionButtons.forEach((entry, index) => {
+                  entry.disabled = false;
+                  entry.textContent = index === 0 ? "Approve review" : "Reject review";
+                });
+              }
             });
+            reviewDecisionButtons.push(button);
             card.append(button);
           });
         }
