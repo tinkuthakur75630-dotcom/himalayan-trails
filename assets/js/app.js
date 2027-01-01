@@ -941,7 +941,7 @@
 
   function setPartnerRegistrationVisibility(visible) {
     const section = document.getElementById("partner-registration");
-    if (section) section.hidden = !visible;
+    if (section) section.hidden = !visible || window.location.hash !== "#/partner";
     document.querySelectorAll('a[href="#partner-registration"], a[href="#/partner"]').forEach((link) => {
       link.hidden = !visible;
       link.setAttribute("aria-hidden", String(!visible));
