@@ -459,9 +459,9 @@
   function applyRoute(){
     const raw=decodeURIComponent(window.location.hash.slice(1));
     const isRoute=raw.startsWith("/");
-    const routeParts=isRoute?raw.slice(1).split(/[?&]/)[0].split("/"):[ "home" ];
-    const route=(routeParts[0]||"home");
-    const accountTarget=isRoute&&route==="account"?routeParts[1]||null:null;
+    const routePath=(isRoute?raw.slice(1).split(/[?&]/)[0]:"home")||"home";
+    const route=routePath.startsWith("account/")?"account":routePath;
+    const accountTarget=isRoute&&route==="account"?routePath.split("/")[1]||null:null;
     const anchor=!isRoute&&raw?raw:null;
     const anchorTarget=anchor?document.getElementById(anchor):null;
     const anchorSection=anchorTarget?.closest("main > section");
