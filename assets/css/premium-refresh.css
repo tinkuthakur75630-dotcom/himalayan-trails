@@ -1122,3 +1122,13 @@ body[data-route="booking"] .booking-page{background:#f7f8f9}
 @media(max-width:760px){
  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 }
+
+/* Explore filters: prevent narrow-screen overflow and keep the primary action easy to tap. */
+@media(max-width:700px){
+ body[data-route="explore"] section#search .search-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:end}
+ body[data-route="explore"] section#search .search-fields label{min-width:0}
+ body[data-route="explore"] section#search .search-fields input,
+ body[data-route="explore"] section#search .search-fields select{box-sizing:border-box!important;width:100%!important;min-width:0!important}
+ body[data-route="explore"] section#search .search-fields button{grid-column:1/-1!important;width:100%!important;min-width:0}
+ body[data-route="explore"] .journey-more-filters{grid-column:1/-1!important;min-width:0}
+}
