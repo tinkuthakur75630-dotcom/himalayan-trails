@@ -1409,28 +1409,32 @@
     }catch(err){message.textContent="Could not load completion reviews: "+(err.message||"check admin access");}
   }
 
+  let adminFinanceRequestToken=0;
   async function loadAdminFinance(){
+    const requestId=++adminFinanceRequestToken;
     const msg=document.getElementById("adminFinanceMessage"),summary=document.getElementById("adminFinanceSummary"),eligible=document.getElementById("eligibleCommissionsList"),payouts=document.getElementById("adminPayoutsList");
     if(!msg||!summary||!supabaseClient)return;
+    msg.textContent="Loading finance records…";
     try{
       const [setting,comm,pay]=await Promise.all([
         supabaseClient.from("platform_commission_settings").select("commission_rate").eq("id",true).single(),
         supabaseClient.from("commissions").select("id,booking_id,gross_amount,commission_rate,commission_amount,partner_amount,bookings!inner(status,payment_status,packages!inner(partner_id,title))").order("created_at",{ascending:false}),
         supabaseClient.from("payouts").select("id,partner_id,amount,status,payout_reference,created_at").order("created_at",{ascending:false})
       ]);
+      if(requestId!==adminFinanceRequestToken)return;
       if(setting.error)throw setting.error;if(comm.error)throw comm.error;if(pay.error)throw pay.error;
       const rate=document.getElementById("platformCommissionRate");if(rate&&document.activeElement!==rate)rate.value=setting.data.commission_rate??"";
       const totalGross=(comm.data||[]).reduce((a,x)=>a+Number(x.gross_amount||0),0),totalCommission=(comm.data||[]).reduce((a,x)=>a+Number(x.commission_amount||0),0);
       summary.innerHTML="";[["Commission rate",setting.data.commission_rate==null?"Not set":setting.data.commission_rate+"%"],["Gross verified booking value","₹"+totalGross.toLocaleString("en-IN")],["Platform commission","₹"+totalCommission.toLocaleString("en-IN")]].forEach(([k,v])=>{const row=document.createElement("div");row.className="profile-line";const a=document.createElement("span"),b=document.createElement("strong");a.textContent=k;b.textContent=v;row.append(a,b);summary.append(row);});
-      eligible.replaceChildren();const {data:allocated,error:ae}=await supabaseClient.from("partner_payout_items").select("commission_id");if(ae)throw ae;const used=new Set((allocated||[]).map(x=>x.commission_id));
+      eligible.replaceChildren();const {data:allocated,error:ae}=await supabaseClient.from("partner_payout_items").select("commission_id");if(requestId!==adminFinanceRequestToken)return;if(ae)throw ae;const used=new Set((allocated||[]).map(x=>x.commission_id));
       const canPay=(comm.data||[]).filter(x=>x.bookings?.status==="completed"&&x.bookings?.payment_status==="paid"&&!used.has(x.id));
       if(!canPay.length){const e=document.createElement("p");e.textContent="No payout-eligible earnings yet. Payment must be recorded as paid and trip completion verified.";eligible.append(e);}
       canPay.forEach(x=>{const label=document.createElement("label");label.className="payout-select-row";const cb=document.createElement("input");cb.type="checkbox";cb.value=x.id;cb.dataset.partnerId=x.bookings.packages.partner_id;const t=document.createElement("span");t.textContent=(x.bookings.packages.title||"Trip")+" · partner share ₹"+Number(x.partner_amount).toLocaleString("en-IN");label.append(cb,t);eligible.append(label);});
-      payouts.replaceChildren();const pids=[...new Set((pay.data||[]).map(x=>x.partner_id))];const {data:partners,error:perr}=pids.length?await supabaseClient.from("partners").select("id,business_name,full_name").in("id",pids):{data:[],error:null};if(perr)throw perr;const pmap=new Map((partners||[]).map(x=>[x.id,x]));
+      payouts.replaceChildren();const pids=[...new Set((pay.data||[]).map(x=>x.partner_id))];const {data:partners,error:perr}=pids.length?await supabaseClient.from("partners").select("id,business_name,full_name").in("id",pids):{data:[],error:null};if(requestId!==adminFinanceRequestToken)return;if(perr)throw perr;const pmap=new Map((partners||[]).map(x=>[x.id,x]));
       (pay.data||[]).forEach(x=>{const card=document.createElement("article");card.className="partner-approval-card";const title=document.createElement("h4");title.textContent=(pmap.get(x.partner_id)?.business_name||pmap.get(x.partner_id)?.full_name||"Partner")+" · ₹"+Number(x.amount).toLocaleString("en-IN");const info=document.createElement("p");info.className="dashboard-note";info.textContent="Payout "+x.status+(x.payout_reference?" · Ref: "+x.payout_reference:"");card.append(title,info);
         if(x.status==="requested"||x.status==="approved"){const actions=document.createElement("div");actions.className="partner-approval-actions";const payoutButtons=[];(x.status==="requested"?[["approved","Approve"],["rejected","Reject"]]:[["paid","Mark paid"]]).forEach(([st,txt])=>{const btn=document.createElement("button");btn.type="button";btn.className="button button-dark";btn.textContent=txt;btn.addEventListener("click",async()=>{if(payoutButtons.some(item=>item.disabled))return;let ref=null;if(st==="paid"){ref=window.prompt("Enter actual bank/transfer reference");if(!ref)return;ref=ref.trim();if(!ref){msg.textContent="A transfer reference is required to mark a payout paid.";return;}}payoutButtons.forEach(item=>{item.disabled=true;});btn.textContent="Saving…";try{const {error:e}=await supabaseClient.rpc("admin_update_payout_status",{p_payout_id:x.id,p_status:st,p_reference:ref});if(e)throw e;await loadAdminFinance();}catch(err){msg.textContent=err.message||"Could not update payout.";payoutButtons.forEach((item,index)=>{item.disabled=false;item.textContent=(x.status==="requested"?["Approve","Reject"]:["Mark paid"])[index];});}});payoutButtons.push(btn);actions.append(btn);});card.append(actions);}payouts.append(card);});
       msg.textContent="Finance records loaded. No payment gateway or automatic transfer is active.";
-    }catch(err){msg.textContent="Finance data could not load: "+(err.message||"check permissions");}
+    }catch(err){if(requestId!==adminFinanceRequestToken)return;msg.textContent="Finance data could not load: "+(err.message||"check permissions");}
   }
 
   let adminUsersRequest = 0;
@@ -1621,7 +1625,7 @@
       }catch(error){
         if(message)message.textContent=error.message||"Payout could not be created.";
       }finally{
-        if(button){delete button.dataset.busy;button.disabled=false;button.textContent="Create partner payout";}
+        if(button){delete button.dataset.busy;button.disabled=false;button.textContent="Create payout batch for selected";}
       }
     });
     bind("saveCommissionRate",async()=>{
@@ -1647,7 +1651,7 @@
       }catch(error){
         if(message)message.textContent=error.message||"Commission rate could not be saved.";
       }finally{
-        if(button){delete button.dataset.busy;button.disabled=false;button.textContent="Save commission rate";}
+        if(button){delete button.dataset.busy;button.disabled=false;button.textContent="Save rate";}
       }
     });
   }
