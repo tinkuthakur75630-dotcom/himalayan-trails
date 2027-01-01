@@ -39,14 +39,12 @@
   </div>
   <div class="hero-side-note">EXPLORE · EXPERIENCE · ENLIGHTEN</div>
   <div class="hero-controls" aria-label="Hero slideshow controls">
-    <button class="hero-arrow" type="button" data-hero-prev aria-label="Previous slide">←</button>
     <div class="hero-dots" role="group" aria-label="Choose a featured journey">
       <button type="button" class="hero-dot is-active" data-hero-dot="0" aria-label="Show slide 1" aria-pressed="true"></button>
       <button type="button" class="hero-dot" data-hero-dot="1" aria-label="Show slide 2" aria-pressed="false"></button>
       <button type="button" class="hero-dot" data-hero-dot="2" aria-label="Show slide 3" aria-pressed="false"></button>
       <button type="button" class="hero-dot" data-hero-dot="3" aria-label="Show slide 4" aria-pressed="false"></button>
     </div>
-    <button class="hero-arrow" type="button" data-hero-next aria-label="Next slide">→</button>
   </div>
 </section>
 <section class="search-band" id="search" aria-label="Explore journeys">
@@ -381,8 +379,6 @@
       slideTimer=window.setInterval(()=>showSlide(activeSlide+1),5500);
     }
   }
-  document.querySelector("[data-hero-prev]")?.addEventListener("click",()=>{showSlide(activeSlide-1);startSlider();});
-  document.querySelector("[data-hero-next]")?.addEventListener("click",()=>{showSlide(activeSlide+1);startSlider();});
   dots.forEach(dot=>dot.addEventListener("click",()=>{showSlide(Number(dot.dataset.heroDot));startSlider();}));
   if(hero){
     let touchStartX=0;
@@ -399,7 +395,7 @@
   startSlider();
 
   const routeMap = {
-    home:["home","search","quickExplore","livePackageSection","about","trust","destinations","tours","why","quote","gallery","partner-registration","contact","help","policies"],
+    home:["home","search","quickExplore","livePackageSection","destinations","trust"],
     explore:["search","quickExplore","livePackageSection","destinations","tours"],
     destinations:["search","destinations"],
     about:["about","trust","why","quote","gallery"],
