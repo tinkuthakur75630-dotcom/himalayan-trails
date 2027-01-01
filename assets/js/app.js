@@ -1891,13 +1891,20 @@
     });
   });
 
+  function setAuthUnavailable(reason) {
+    showMessage(reason);
+    authArea?.querySelectorAll('form button[type="submit"], #forgotPasswordButton').forEach((button) => {
+      button.disabled = true;
+    });
+  }
+
   if (!window.supabase) {
-    showMessage("Supabase library could not load. Please refresh the page.");
+    setAuthUnavailable("Supabase library could not load. Please refresh the page.");
   } else if (
     !SUPABASE_URL.startsWith("https://") ||
     !SUPABASE_KEY.startsWith("sb_publishable_")
   ) {
-    showMessage("Please add your Supabase Publishable Key in the code.");
+    setAuthUnavailable("Account services are not configured correctly. Please contact support.");
   } else {
     supabaseClient = window.supabase.createClient(
       SUPABASE_URL,
