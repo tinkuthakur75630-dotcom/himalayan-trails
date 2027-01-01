@@ -739,12 +739,35 @@
         meta.className = "partner-package-public-meta";
         meta.textContent = `${item.destination || "Himalayas"} · ${item.duration_days || "—"} day(s) · ₹${Number(item.price_per_person || 0).toLocaleString("en-IN")} per person`;
 
+        const actions = document.createElement("div");
+        actions.className = "experience-card-actions";
         const detailsLink = document.createElement("a");
         detailsLink.className = "button button-outline package-details-link";
         detailsLink.href = "#/package/" + encodeURIComponent(item.id);
         detailsLink.textContent = "View Details";
-
-        info.append(title, meta, detailsLink);
+        const saveButton = document.createElement("button");
+        saveButton.type = "button";
+        saveButton.className = "button button-outline save-tour-button";
+        saveButton.dataset.saveTourId = item.id;
+        const isSaved = readSavedTourIds(currentSavedTourUserId).includes(item.id);
+        saveButton.textContent = isSaved ? "♥ Saved" : "♡ Save";
+        saveButton.setAttribute("aria-pressed", String(isSaved));
+        saveButton.setAttribute("aria-label", (isSaved ? "Remove " : "Save ") + (item.title || "tour"));
+        saveButton.addEventListener("click", () => {
+          const activeUserId = currentSavedTourUserId;
+          const existingIds = readSavedTourIds(activeUserId);
+          const nextIds = existingIds.includes(item.id)
+            ? existingIds.filter((id) => id !== item.id)
+            : [...existingIds, item.id];
+          if (!writeSavedTourIds(activeUserId, nextIds)) {
+            saveButton.textContent = "Try again";
+            return;
+          }
+          updatePublicSaveButtons(activeUserId);
+          if (activeUserId) renderCustomerSavedTours(activeUserId);
+        });
+        actions.append(detailsLink, saveButton);
+        info.append(title, meta, actions);
         card.append(photo, info);
         grid.append(card);
       });
