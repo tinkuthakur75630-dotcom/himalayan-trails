@@ -184,7 +184,9 @@
   }
 
 
+  let adminPackageEditRequestsToken=0;
   async function loadAdminPackageEditRequests() {
+    const requestId=++adminPackageEditRequestsToken;
     const queue = document.getElementById("packageEditRequestQueue");
     const message = document.getElementById("packageEditRequestMessage");
     if (!queue || !message || !supabaseClient) return;
@@ -196,6 +198,7 @@
         .select("id, package_id, partner_id, proposed_data, created_at, status")
         .eq("status", "pending")
         .order("created_at", { ascending: false });
+      if (requestId!==adminPackageEditRequestsToken)return;
       if (error) throw error;
       if (!requests?.length) {
         message.textContent = "No package change requests are waiting for review.";
@@ -213,6 +216,7 @@
         supabaseClient.from("packages").select("id, title, destination").in("id", packageIds),
         supabaseClient.from("partners").select("id, business_name, full_name").in("id", partnerIds)
       ]);
+      if (requestId!==adminPackageEditRequestsToken)return;
       if (packagesError) throw packagesError;
       if (partnersError) throw partnersError;
       const packageMap = new Map((packages || []).map((item) => [item.id, item]));
@@ -263,6 +267,7 @@
         queue.append(card);
       });
     } catch (error) {
+      if(requestId!==adminPackageEditRequestsToken)return;
       message.textContent = "Could not load package change requests. Check admin access and database permissions.";
       const detail = document.createElement("p");
       detail.className = "dashboard-note";
@@ -298,7 +303,9 @@
     }
   }
 
+  let adminPackageApprovalsToken=0;
   async function loadAdminPackageApprovals() {
+    const requestId=++adminPackageApprovalsToken;
     const queue = document.getElementById("packageApprovalQueue");
     const message = document.getElementById("packageApprovalMessage");
     if (!queue || !message || !supabaseClient) return;
@@ -309,6 +316,7 @@
         supabaseClient.from("packages").select("id, partner_id, title, destination, category, price_per_person, duration_days, description, itinerary, inclusions, exclusions, cover_image_url, status, created_at").order("created_at", { ascending: false }),
         supabaseClient.from("partners").select("id, full_name, business_name")
       ]);
+      if(requestId!==adminPackageApprovalsToken)return;
       if (packageError) throw packageError;
       if (partnerError) throw partnerError;
       const partnerMap = new Map((partners || []).map((partner) => [partner.id, partner]));
@@ -354,6 +362,7 @@
         queue.append(card);
       });
     } catch (error) {
+      if(requestId!==adminPackageApprovalsToken)return;
       message.textContent = "Could not load package approvals. Check Admin access and database permissions.";
       const detail = document.createElement("p");
       detail.className = "dashboard-note";
