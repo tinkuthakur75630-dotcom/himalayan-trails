@@ -704,6 +704,7 @@
           : /(yatra|pilgrim|devotional|religious)/.test(categoryKey) ? "devotional"
           : /camp/.test(categoryKey) ? "camping"
           : /adventure/.test(categoryKey) ? "adventure"
+          : /custom/.test(categoryKey) ? "custom"
           : categoryKey.trim();
 
         const photo = document.createElement("div");
